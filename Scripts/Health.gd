@@ -5,3 +5,4 @@ extends Node2D
 
 func set_health(new_health : int):
 	health = clamp(new_health,0,1000)
+	

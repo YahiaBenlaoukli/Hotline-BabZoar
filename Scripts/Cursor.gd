@@ -1,6 +1,6 @@
 extends Area2D
 
-@export var min_distance: float = 100.0
+@export var min_distance: float = 50.0
 @onready var sprite_2d = $Sprite2D
 
 var Player_node : CharacterBody2D

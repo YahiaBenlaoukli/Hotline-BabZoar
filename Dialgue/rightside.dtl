@@ -1,0 +1,3 @@
+Narrator (Boss2): enough talking for now go to the right room
+Narrator (Boss): Your first mission KILL rhe guy right there one bullet should be enough
+[signal arg="rightside_ended"]

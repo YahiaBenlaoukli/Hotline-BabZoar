@@ -1,6 +1,6 @@
 [gd_scene load_steps=9 format=3 uid="uid://b3utbucko082w"]
 
-[ext_resource type="Script" path="res://Scripts/Cursor.gd" id="1_bosnn"]
+[ext_resource type="Script" uid="uid://kwjf4gkoxho" path="res://Scripts/Cursor.gd" id="1_bosnn"]
 [ext_resource type="Texture2D" uid="uid://b5bfjtw174au4" path="res://Assets/Wrold/sprCursor_strip13.png" id="2_7fgk5"]
 
 [sub_resource type="GDScript" id="GDScript_gxx53"]
@@ -110,13 +110,14 @@ tracks/2/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_wnsjr"]
 _data = {
-"Cursor": SubResource("Animation_hphuu"),
-"Idle": SubResource("Animation_80vip"),
-"RESET": SubResource("Animation_o3lwx")
+&"Cursor": SubResource("Animation_hphuu"),
+&"Idle": SubResource("Animation_80vip"),
+&"RESET": SubResource("Animation_o3lwx")
 }
 
 [node name="Cursor" type="Area2D"]
 scale = Vector2(2, 2)
+collision_mask = 7
 script = ExtResource("1_bosnn")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
@@ -129,7 +130,7 @@ shape = SubResource("RectangleShape2D_84ndx")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
-"": SubResource("AnimationLibrary_wnsjr")
+&"": SubResource("AnimationLibrary_wnsjr")
 }
 autoplay = "Cursor"
 

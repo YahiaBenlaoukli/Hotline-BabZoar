@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://duwetpeqctkfs"]
+
+[ext_resource type="Texture2D" uid="uid://gol3vrqk7p8l" path="res://Assets/Guns/M15.png" id="1_2df4a"]
+[ext_resource type="Script" uid="uid://b5avuiyyhthbx" path="res://Scripts/node_2d.gd" id="1_aub4q"]
+
+[node name="Assault" type="Node2D"]
+scale = Vector2(0.6, 0.6)
+script = ExtResource("1_aub4q")
+type = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-20, 3.33333)
+texture = ExtResource("1_2df4a")
+
+[node name="AttackCooldown" type="Timer" parent="."]
+wait_time = 0.1
+one_shot = true

@@ -1,0 +1,2874 @@
+[gd_scene load_steps=151 format=4 uid="uid://nujp214t2glh"]
+
+[ext_resource type="Script" uid="uid://s38gl4fsllbv" path="res://Scenes/level_1.gd" id="1_6444e"]
+[ext_resource type="Texture2D" uid="uid://d3qamp0gob82s" path="res://Assets/Wrold/jawbreaker_tiles.png" id="1_mtaa0"]
+[ext_resource type="Texture2D" uid="uid://bmipqic0pci3v" path="res://Assets/Wrold/jawbreaker_sample.png" id="2_x3clq"]
+[ext_resource type="PackedScene" uid="uid://bwqyjlh2kydkr" path="res://Scenes/player.tscn" id="3_xfk5q"]
+[ext_resource type="PackedScene" uid="uid://bj2llr1tmp1vi" path="res://Scenes/enemy.tscn" id="4_7p6j4"]
+[ext_resource type="FontFile" uid="uid://bgfehxjctmrpv" path="res://Assets/Wrold/Pixellari.ttf" id="6_chwpn"]
+[ext_resource type="Texture2D" uid="uid://b7udth6toh7he" path="res://Assets/Buttons/W.png" id="7_af3po"]
+[ext_resource type="Texture2D" uid="uid://2hg3mwqwdfjj" path="res://Assets/Buttons/D.png" id="8_uy8f0"]
+[ext_resource type="Texture2D" uid="uid://bs0qw00idjomg" path="res://Assets/Buttons/S.png" id="9_6r07y"]
+[ext_resource type="Texture2D" uid="uid://bo1rgmabpttx2" path="res://Assets/Buttons/A.png" id="10_6ioyp"]
+[ext_resource type="PackedScene" uid="uid://nphk7o8xmys5" path="res://Scenes/pick_up_pis.tscn" id="11_af3po"]
+[ext_resource type="Texture2D" uid="uid://dceik76hec44" path="res://Assets/Buttons/MOUSEBUTTONRIGHT.png" id="12_6ioyp"]
+[ext_resource type="PackedScene" uid="uid://il1wt7154x35" path="res://manquin.tscn" id="13_6r07y"]
+[ext_resource type="Texture2D" uid="uid://dgj0wnoqq5ivr" path="res://Assets/Buttons/MOUSEBUTTONMIDDLE.png" id="13_8yhm2"]
+[ext_resource type="FontFile" uid="uid://c0vt2ssmjad0v" path="res://Assets/Wrold/Minecraft.ttf" id="14_6ioyp"]
+[ext_resource type="Texture2D" uid="uid://bsd13raachvrp" path="res://Assets/Wrold/image.png" id="15_8i23i"]
+[ext_resource type="Texture2D" uid="uid://cnrlo54it1lgv" path="res://Assets/Characters/top.png" id="15_oovug"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_qhe7y"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_k045l"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_r8yey"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_nskgu"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_33at7"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_nprc8"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_xj0dh"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_fj0h2"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_ssqsc"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_678b6"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_yjp2k"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_cfaq0"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_oiccj"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_ocepk"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_qij3v"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_qdxil"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_wwcti"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_fv2bb"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_eg6jj"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_xgbrt"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_w5bpg"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_fptjr"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_o2j8x"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tvncn"]
+texture = ExtResource("1_mtaa0")
+texture_region_size = Vector2i(8, 8)
+0:0/0 = 0
+0:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_qhe7y")
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+2:0/0 = 0
+2:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_678b6")
+3:0/0 = 0
+3:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_678b6")
+4:0/0 = 0
+4:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_678b6")
+5:0/0 = 0
+5:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_qij3v")
+6:0/0 = 0
+6:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_qij3v")
+7:0/0 = 0
+7:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_qij3v")
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+3:1/0 = 0
+3:1/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_678b6")
+4:1/0 = 0
+4:1/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_678b6")
+5:1/0 = 0
+5:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+6:1/0 = 0
+6:1/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_qij3v")
+7:1/0 = 0
+7:1/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_qij3v")
+0:2/0 = 0
+0:2/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_k045l")
+1:2/0 = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+2:2/0 = 0
+3:2/0 = 0
+3:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+4:2/0 = 0
+4:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+5:2/0 = 0
+5:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+6:2/0 = 0
+6:2/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_qdxil")
+7:2/0 = 0
+7:2/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_qdxil")
+0:3/0 = 0
+0:3/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_r8yey")
+1:3/0 = 0
+1:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+2:3/0 = 0
+3:3/0 = 0
+3:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+4:3/0 = 0
+4:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+5:3/0 = 0
+5:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+6:3/0 = 0
+6:3/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_qdxil")
+7:3/0 = 0
+7:3/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_qdxil")
+0:4/0 = 0
+0:4/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_nskgu")
+1:4/0 = 0
+1:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+2:4/0 = 0
+2:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+3:4/0 = 0
+3:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+4:4/0 = 0
+4:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+5:4/0 = 0
+5:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+6:4/0 = 0
+6:4/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_wwcti")
+7:4/0 = 0
+7:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+0:5/0 = 0
+0:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+1:5/0 = 0
+1:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+2:5/0 = 0
+2:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+2:5/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_yjp2k")
+3:5/0 = 0
+3:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+3:5/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ocepk")
+4:5/0 = 0
+4:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+5:5/0 = 0
+5:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+6:5/0 = 0
+6:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+6:5/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_fv2bb")
+7:5/0 = 0
+7:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+7:5/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_w5bpg")
+0:6/0 = 0
+0:6/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_33at7")
+1:6/0 = 0
+1:6/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_fj0h2")
+2:6/0 = 0
+2:6/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_cfaq0")
+3:6/0 = 0
+3:6/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_cfaq0")
+4:6/0 = 0
+4:6/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_cfaq0")
+5:6/0 = 0
+5:6/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_cfaq0")
+6:6/0 = 0
+6:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+6:6/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_eg6jj")
+7:6/0 = 0
+7:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+7:6/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_fptjr")
+0:7/0 = 0
+0:7/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_nprc8")
+1:7/0 = 0
+1:7/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ssqsc")
+2:7/0 = 0
+2:7/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_oiccj")
+3:7/0 = 0
+4:7/0 = 0
+4:7/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_cfaq0")
+5:7/0 = 0
+5:7/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_cfaq0")
+6:7/0 = 0
+6:7/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_xgbrt")
+7:7/0 = 0
+7:7/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_o2j8x")
+0:8/0 = 0
+0:8/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_xj0dh")
+1:8/0 = 0
+2:8/0 = 0
+3:8/0 = 0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_v1ces"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_hnb76"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_7xsiv"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_oporv"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_0kxyl"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_y67sh"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_nuutx"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_5rwqj"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_44skb"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_x7djq"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_e70jl"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_53qer"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_ldgj3"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_2xwas"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_tm7ks"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_4u0kk"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_kjklx"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_6qe0c"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_lcj20"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_6af3u"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_n6dsb"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_ktclp"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_frk6n"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_26vc8"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_ua6i5"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_vqxgh"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_cnr4r"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_fw3cj"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_4byye"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_dbng7"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_giuuc"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_qo6f7"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_j7qb1"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_7k0fy"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_yofxe"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_og3w8"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_ww33t"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_ftr23"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_8onqs"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_p0v8q"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_vmuud"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_ehimo"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_5cu31"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_u46sp"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_7b0al"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_3mqqb"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_omsof"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_vgxtu"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_i2w6w"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_gh8no"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_bjp7u"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_oumyh"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_yaed3"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_1exx8"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_ld73o"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_8ub04"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_dsrtr"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_h8bux"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_1ma7o"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_663hb"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_0tte7"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_t4vi7"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_xhk3j"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_1ov3n"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_17haf"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_0q5kq"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_4o8ew"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_x8h78"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_y7eku"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_e1o8g"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_promb"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_3gea6"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_e1oqw"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_atiay"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_2us0k"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_dk0sp"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_cq0u2"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_hv1i8"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_qbvle"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_ftysk"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_uhwiq"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_d1312"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_1blgk"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_yw1ce"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_4yuht"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_xx3hg"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_s3bp0"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_4boei"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_4iqob"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_1il1r"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_oecuc"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_btub7"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_4vv33"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_k8gsq"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_0ll3r"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_ls85k"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_gqane"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_r36a3"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_lq7c4"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_pigdp"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_yv8l1"]
+vertices = PackedVector2Array(4, 4, -4, 4, -4, -4, 4, -4)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)])
+agent_radius = 0.0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kmx3h"]
+texture = ExtResource("2_x3clq")
+texture_region_size = Vector2i(8, 8)
+0:0/0 = 0
+0:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_v1ces")
+1:0/0 = 0
+1:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_v1ces")
+2:0/0 = 0
+2:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_v1ces")
+3:0/0 = 0
+3:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_v1ces")
+4:0/0 = 0
+4:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_v1ces")
+5:0/0 = 0
+5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+6:0/0 = 0
+6:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_x7djq")
+7:0/0 = 0
+7:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_x7djq")
+8:0/0 = 0
+8:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_x7djq")
+9:0/0 = 0
+9:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_x7djq")
+10:0/0 = 0
+10:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_x7djq")
+11:0/0 = 0
+11:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_x7djq")
+12:0/0 = 0
+12:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_x7djq")
+13:0/0 = 0
+13:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_x7djq")
+14:0/0 = 0
+14:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_x7djq")
+15:0/0 = 0
+15:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_x7djq")
+16:0/0 = 0
+16:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_x7djq")
+17:0/0 = 0
+17:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_x7djq")
+18:0/0 = 0
+18:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_x7djq")
+19:0/0 = 0
+19:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_x7djq")
+20:0/0 = 0
+20:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_x7djq")
+21:0/0 = 0
+21:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_x7djq")
+22:0/0 = 0
+22:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_yaed3")
+23:0/0 = 0
+23:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_yaed3")
+24:0/0 = 0
+24:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_yaed3")
+25:0/0 = 0
+25:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_x7djq")
+26:0/0 = 0
+26:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_yaed3")
+27:0/0 = 0
+27:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_yaed3")
+28:0/0 = 0
+28:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_yaed3")
+29:0/0 = 0
+29:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_yaed3")
+30:0/0 = 0
+30:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_x7djq")
+31:0/0 = 0
+31:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_x7djq")
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+3:1/0 = 0
+3:1/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_v1ces")
+4:1/0 = 0
+4:1/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_v1ces")
+5:1/0 = 0
+5:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+6:1/0 = 0
+6:1/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_4u0kk")
+7:1/0 = 0
+7:1/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_4u0kk")
+8:1/0 = 0
+8:1/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_4u0kk")
+9:1/0 = 0
+9:1/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_4u0kk")
+10:1/0 = 0
+10:1/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_e70jl")
+11:1/0 = 0
+11:1/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_4u0kk")
+12:1/0 = 0
+12:1/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_4u0kk")
+13:1/0 = 0
+13:1/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_4u0kk")
+14:1/0 = 0
+14:1/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_4u0kk")
+15:1/0 = 0
+15:1/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_4u0kk")
+16:1/0 = 0
+16:1/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_4u0kk")
+17:1/0 = 0
+17:1/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_n6dsb")
+18:1/0 = 0
+18:1/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_vmuud")
+19:1/0 = 0
+19:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+20:1/0 = 0
+20:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+21:1/0 = 0
+21:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+22:1/0 = 0
+22:1/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_yaed3")
+23:1/0 = 0
+23:1/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_yaed3")
+24:1/0 = 0
+24:1/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_yaed3")
+25:1/0 = 0
+25:1/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_yaed3")
+26:1/0 = 0
+26:1/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_yaed3")
+27:1/0 = 0
+27:1/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_yaed3")
+28:1/0 = 0
+28:1/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_yaed3")
+29:1/0 = 0
+29:1/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_yaed3")
+30:1/0 = 0
+30:1/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_yaed3")
+31:1/0 = 0
+31:1/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_yaed3")
+0:2/0 = 0
+0:2/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_0kxyl")
+1:2/0 = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+2:2/0 = 0
+2:2/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_v1ces")
+3:2/0 = 0
+3:2/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_v1ces")
+4:2/0 = 0
+4:2/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_v1ces")
+5:2/0 = 0
+5:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+6:2/0 = 0
+6:2/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_4u0kk")
+7:2/0 = 0
+7:2/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_4u0kk")
+8:2/0 = 0
+8:2/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_4u0kk")
+9:2/0 = 0
+9:2/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_e70jl")
+10:2/0 = 0
+10:2/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_4u0kk")
+11:2/0 = 0
+11:2/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_4u0kk")
+12:2/0 = 0
+12:2/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_4u0kk")
+13:2/0 = 0
+13:2/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_4u0kk")
+14:2/0 = 0
+14:2/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_4u0kk")
+15:2/0 = 0
+15:2/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_4u0kk")
+16:2/0 = 0
+16:2/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_4u0kk")
+17:2/0 = 0
+17:2/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_n6dsb")
+18:2/0 = 0
+18:2/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_n6dsb")
+19:2/0 = 0
+19:2/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_vmuud")
+20:2/0 = 0
+20:2/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_vmuud")
+21:2/0 = 0
+21:2/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_vmuud")
+22:2/0 = 0
+22:2/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_h8bux")
+23:2/0 = 0
+23:2/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_yaed3")
+24:2/0 = 0
+24:2/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_yaed3")
+25:2/0 = 0
+25:2/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_oumyh")
+26:2/0 = 0
+26:2/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_oumyh")
+27:2/0 = 0
+27:2/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_oumyh")
+28:2/0 = 0
+28:2/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_yaed3")
+29:2/0 = 0
+29:2/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_yaed3")
+30:2/0 = 0
+30:2/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_yaed3")
+31:2/0 = 0
+31:2/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_yaed3")
+0:3/0 = 0
+0:3/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_0kxyl")
+1:3/0 = 0
+1:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+2:3/0 = 0
+2:3/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_qbvle")
+3:3/0 = 0
+3:3/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_qbvle")
+4:3/0 = 0
+4:3/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_qbvle")
+5:3/0 = 0
+5:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+5:3/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ls85k")
+6:3/0 = 0
+6:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+6:3/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_lq7c4")
+7:3/0 = 0
+7:3/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_n6dsb")
+8:3/0 = 0
+8:3/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_n6dsb")
+9:3/0 = 0
+9:3/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_e70jl")
+10:3/0 = 0
+10:3/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_n6dsb")
+11:3/0 = 0
+11:3/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_n6dsb")
+12:3/0 = 0
+12:3/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ktclp")
+13:3/0 = 0
+13:3/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_n6dsb")
+14:3/0 = 0
+14:3/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_n6dsb")
+15:3/0 = 0
+15:3/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_n6dsb")
+16:3/0 = 0
+16:3/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_n6dsb")
+17:3/0 = 0
+17:3/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_n6dsb")
+18:3/0 = 0
+18:3/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_n6dsb")
+19:3/0 = 0
+19:3/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_vmuud")
+20:3/0 = 0
+20:3/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_vmuud")
+21:3/0 = 0
+21:3/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_vmuud")
+22:3/0 = 0
+22:3/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_h8bux")
+23:3/0 = 0
+23:3/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_oumyh")
+24:3/0 = 0
+24:3/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_oumyh")
+25:3/0 = 0
+25:3/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_oumyh")
+26:3/0 = 0
+26:3/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_oumyh")
+27:3/0 = 0
+27:3/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_oumyh")
+28:3/0 = 0
+28:3/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_oumyh")
+29:3/0 = 0
+29:3/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_oumyh")
+30:3/0 = 0
+30:3/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_oumyh")
+31:3/0 = 0
+31:3/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_oumyh")
+0:4/0 = 0
+0:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+1:4/0 = 0
+1:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+2:4/0 = 0
+2:4/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ftysk")
+3:4/0 = 0
+3:4/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_4boei")
+4:4/0 = 0
+4:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+5:4/0 = 0
+5:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+6:4/0 = 0
+6:4/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ktclp")
+7:4/0 = 0
+7:4/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ktclp")
+8:4/0 = 0
+8:4/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ktclp")
+9:4/0 = 0
+9:4/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ktclp")
+10:4/0 = 0
+10:4/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ktclp")
+11:4/0 = 0
+11:4/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ktclp")
+12:4/0 = 0
+12:4/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ktclp")
+13:4/0 = 0
+13:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+14:4/0 = 0
+14:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+15:4/0 = 0
+15:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+16:4/0 = 0
+16:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+17:4/0 = 0
+17:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+18:4/0 = 0
+18:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+19:4/0 = 0
+19:4/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_vmuud")
+20:4/0 = 0
+20:4/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_vmuud")
+21:4/0 = 0
+21:4/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_vmuud")
+22:4/0 = 0
+22:4/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_0tte7")
+23:4/0 = 0
+23:4/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_h8bux")
+24:4/0 = 0
+24:4/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_yaed3")
+25:4/0 = 0
+25:4/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_yaed3")
+26:4/0 = 0
+26:4/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_yaed3")
+27:4/0 = 0
+27:4/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_oumyh")
+28:4/0 = 0
+28:4/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_h8bux")
+29:4/0 = 0
+29:4/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_h8bux")
+30:4/0 = 0
+30:4/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_oumyh")
+31:4/0 = 0
+31:4/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_oumyh")
+0:5/0 = 0
+0:5/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_5rwqj")
+1:5/0 = 0
+1:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+2:5/0 = 0
+2:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+3:5/0 = 0
+3:5/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_uhwiq")
+4:5/0 = 0
+4:5/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_uhwiq")
+5:5/0 = 0
+5:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+6:5/0 = 0
+6:5/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ktclp")
+7:5/0 = 0
+7:5/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ktclp")
+8:5/0 = 0
+8:5/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ktclp")
+9:5/0 = 0
+9:5/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ktclp")
+10:5/0 = 0
+10:5/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ktclp")
+11:5/0 = 0
+11:5/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_frk6n")
+12:5/0 = 0
+12:5/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ktclp")
+13:5/0 = 0
+13:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+14:5/0 = 0
+14:5/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_7k0fy")
+15:5/0 = 0
+15:5/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_7k0fy")
+16:5/0 = 0
+17:5/0 = 0
+17:5/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_7k0fy")
+18:5/0 = 0
+18:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+19:5/0 = 0
+19:5/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_i2w6w")
+20:5/0 = 0
+20:5/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_oumyh")
+21:5/0 = 0
+21:5/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_oumyh")
+22:5/0 = 0
+22:5/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_0tte7")
+23:5/0 = 0
+23:5/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_oumyh")
+24:5/0 = 0
+24:5/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_oumyh")
+25:5/0 = 0
+25:5/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_oumyh")
+26:5/0 = 0
+26:5/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_oumyh")
+27:5/0 = 0
+27:5/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_oumyh")
+28:5/0 = 0
+28:5/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_oumyh")
+29:5/0 = 0
+29:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+30:5/0 = 0
+30:5/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_h8bux")
+31:5/0 = 0
+31:5/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_h8bux")
+0:6/0 = 0
+0:6/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_5rwqj")
+1:6/0 = 0
+1:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+2:6/0 = 0
+2:6/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_uhwiq")
+3:6/0 = 0
+3:6/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_uhwiq")
+4:6/0 = 0
+4:6/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_uhwiq")
+5:6/0 = 0
+5:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+6:6/0 = 0
+6:6/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_pigdp")
+7:6/0 = 0
+7:6/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_pigdp")
+8:6/0 = 0
+8:6/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ktclp")
+9:6/0 = 0
+9:6/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ktclp")
+10:6/0 = 0
+10:6/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_frk6n")
+11:6/0 = 0
+11:6/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_frk6n")
+12:6/0 = 0
+12:6/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ktclp")
+13:6/0 = 0
+13:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+14:6/0 = 0
+14:6/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_7k0fy")
+15:6/0 = 0
+15:6/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_7k0fy")
+16:6/0 = 0
+16:6/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_7k0fy")
+17:6/0 = 0
+17:6/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_7k0fy")
+18:6/0 = 0
+18:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+19:6/0 = 0
+19:6/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_i2w6w")
+20:6/0 = 0
+20:6/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_i2w6w")
+21:6/0 = 0
+21:6/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_i2w6w")
+22:6/0 = 0
+22:6/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_i2w6w")
+23:6/0 = 0
+23:6/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_17haf")
+24:6/0 = 0
+24:6/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_i2w6w")
+25:6/0 = 0
+25:6/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_i2w6w")
+26:6/0 = 0
+26:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+27:6/0 = 0
+27:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+28:6/0 = 0
+28:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+29:6/0 = 0
+29:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+30:6/0 = 0
+30:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+31:6/0 = 0
+31:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+0:7/0 = 0
+0:7/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_44skb")
+1:7/0 = 0
+1:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+2:7/0 = 0
+2:7/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_d1312")
+3:7/0 = 0
+3:7/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_4iqob")
+4:7/0 = 0
+4:7/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_d1312")
+5:7/0 = 0
+5:7/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_frk6n")
+6:7/0 = 0
+6:7/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_frk6n")
+7:7/0 = 0
+7:7/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_frk6n")
+8:7/0 = 0
+8:7/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_frk6n")
+9:7/0 = 0
+9:7/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_frk6n")
+10:7/0 = 0
+10:7/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_26vc8")
+11:7/0 = 0
+11:7/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_frk6n")
+12:7/0 = 0
+12:7/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_frk6n")
+13:7/0 = 0
+13:7/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_dbng7")
+14:7/0 = 0
+14:7/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_dbng7")
+15:7/0 = 0
+15:7/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_7k0fy")
+16:7/0 = 0
+16:7/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_7k0fy")
+17:7/0 = 0
+17:7/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_7k0fy")
+18:7/0 = 0
+18:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+19:7/0 = 0
+19:7/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_i2w6w")
+20:7/0 = 0
+20:7/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_i2w6w")
+21:7/0 = 0
+21:7/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_i2w6w")
+22:7/0 = 0
+22:7/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_i2w6w")
+23:7/0 = 0
+23:7/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_17haf")
+24:7/0 = 0
+24:7/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_i2w6w")
+25:7/0 = 0
+25:7/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_i2w6w")
+26:7/0 = 0
+26:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+27:7/0 = 0
+27:7/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_dk0sp")
+28:7/0 = 0
+28:7/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_dk0sp")
+29:7/0 = 0
+29:7/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_dk0sp")
+30:7/0 = 0
+30:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+31:7/0 = 0
+31:7/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_s3bp0")
+0:8/0 = 0
+0:8/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_44skb")
+1:8/0 = 0
+1:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+2:8/0 = 0
+2:8/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_d1312")
+3:8/0 = 0
+3:8/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_1il1r")
+4:8/0 = 0
+4:8/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_d1312")
+5:8/0 = 0
+5:8/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_frk6n")
+6:8/0 = 0
+6:8/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_frk6n")
+7:8/0 = 0
+7:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+7:8/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_frk6n")
+8:8/0 = 0
+8:8/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_frk6n")
+9:8/0 = 0
+9:8/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_frk6n")
+10:8/0 = 0
+10:8/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_26vc8")
+11:8/0 = 0
+11:8/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_frk6n")
+12:8/0 = 0
+12:8/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_frk6n")
+13:8/0 = 0
+13:8/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_dbng7")
+14:8/0 = 0
+14:8/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_dbng7")
+15:8/0 = 0
+15:8/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_dbng7")
+16:8/0 = 0
+16:8/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_7k0fy")
+17:8/0 = 0
+17:8/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_dbng7")
+18:8/0 = 0
+18:8/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_7k0fy")
+19:8/0 = 0
+19:8/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_i2w6w")
+20:8/0 = 0
+20:8/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_i2w6w")
+21:8/0 = 0
+21:8/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_i2w6w")
+22:8/0 = 0
+22:8/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_t4vi7")
+23:8/0 = 0
+23:8/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_7b0al")
+24:8/0 = 0
+24:8/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_i2w6w")
+25:8/0 = 0
+25:8/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_i2w6w")
+26:8/0 = 0
+26:8/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_e1oqw")
+27:8/0 = 0
+27:8/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_e1oqw")
+28:8/0 = 0
+28:8/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_e1oqw")
+29:8/0 = 0
+29:8/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_e1oqw")
+30:8/0 = 0
+30:8/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_yw1ce")
+31:8/0 = 0
+31:8/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_s3bp0")
+0:9/0 = 0
+0:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+1:9/0 = 0
+1:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+2:9/0 = 0
+2:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+3:9/0 = 0
+3:9/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_1il1r")
+4:9/0 = 0
+4:9/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_oecuc")
+5:9/0 = 0
+5:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+6:9/0 = 0
+6:9/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_frk6n")
+7:9/0 = 0
+7:9/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_frk6n")
+8:9/0 = 0
+8:9/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_frk6n")
+9:9/0 = 0
+9:9/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_frk6n")
+10:9/0 = 0
+10:9/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_53qer")
+11:9/0 = 0
+11:9/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_frk6n")
+12:9/0 = 0
+12:9/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ldgj3")
+13:9/0 = 0
+13:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+14:9/0 = 0
+14:9/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_dbng7")
+15:9/0 = 0
+15:9/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_dbng7")
+16:9/0 = 0
+16:9/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_dbng7")
+17:9/0 = 0
+17:9/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_dbng7")
+18:9/0 = 0
+18:9/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_dbng7")
+19:9/0 = 0
+19:9/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_7b0al")
+20:9/0 = 0
+20:9/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_7b0al")
+21:9/0 = 0
+21:9/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_7b0al")
+22:9/0 = 0
+22:9/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_t4vi7")
+23:9/0 = 0
+23:9/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_7b0al")
+24:9/0 = 0
+24:9/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_7b0al")
+25:9/0 = 0
+25:9/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_7b0al")
+26:9/0 = 0
+26:9/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_e1oqw")
+27:9/0 = 0
+27:9/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_e1oqw")
+28:9/0 = 0
+28:9/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_e1oqw")
+29:9/0 = 0
+29:9/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_e1oqw")
+30:9/0 = 0
+30:9/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_e1oqw")
+31:9/0 = 0
+31:9/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_s3bp0")
+0:10/0 = 0
+0:10/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_hnb76")
+1:10/0 = 0
+1:10/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_hnb76")
+2:10/0 = 0
+2:10/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_hnb76")
+3:10/0 = 0
+3:10/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_hnb76")
+4:10/0 = 0
+4:10/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_hnb76")
+5:10/0 = 0
+5:10/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_hnb76")
+6:10/0 = 0
+6:10/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ldgj3")
+7:10/0 = 0
+7:10/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ldgj3")
+8:10/0 = 0
+8:10/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ldgj3")
+9:10/0 = 0
+9:10/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ldgj3")
+10:10/0 = 0
+10:10/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_53qer")
+11:10/0 = 0
+11:10/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_frk6n")
+12:10/0 = 0
+12:10/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ldgj3")
+13:10/0 = 0
+13:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+14:10/0 = 0
+14:10/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_dbng7")
+15:10/0 = 0
+15:10/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_dbng7")
+16:10/0 = 0
+16:10/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_dbng7")
+17:10/0 = 0
+17:10/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_dbng7")
+18:10/0 = 0
+18:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+19:10/0 = 0
+19:10/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_7b0al")
+20:10/0 = 0
+20:10/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_gh8no")
+21:10/0 = 0
+21:10/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_7b0al")
+22:10/0 = 0
+22:10/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_7b0al")
+23:10/0 = 0
+23:10/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_7b0al")
+24:10/0 = 0
+24:10/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_7b0al")
+25:10/0 = 0
+25:10/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_7b0al")
+26:10/0 = 0
+26:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+27:10/0 = 0
+27:10/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_e1oqw")
+28:10/0 = 0
+28:10/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_e1oqw")
+29:10/0 = 0
+29:10/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_e1oqw")
+30:10/0 = 0
+30:10/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_e1oqw")
+31:10/0 = 0
+31:10/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_e1oqw")
+0:11/0 = 0
+0:11/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_hnb76")
+1:11/0 = 0
+1:11/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_hnb76")
+2:11/0 = 0
+2:11/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_hnb76")
+3:11/0 = 0
+3:11/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_hnb76")
+4:11/0 = 0
+4:11/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_hnb76")
+5:11/0 = 0
+5:11/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_hnb76")
+6:11/0 = 0
+6:11/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ldgj3")
+7:11/0 = 0
+7:11/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ldgj3")
+8:11/0 = 0
+8:11/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ldgj3")
+9:11/0 = 0
+9:11/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ldgj3")
+10:11/0 = 0
+10:11/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ldgj3")
+11:11/0 = 0
+11:11/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_frk6n")
+12:11/0 = 0
+12:11/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ldgj3")
+13:11/0 = 0
+13:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+14:11/0 = 0
+14:11/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_giuuc")
+15:11/0 = 0
+15:11/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_yofxe")
+16:11/0 = 0
+16:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+17:11/0 = 0
+17:11/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_dbng7")
+18:11/0 = 0
+18:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+18:11/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_8onqs")
+19:11/0 = 0
+19:11/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_7b0al")
+20:11/0 = 0
+20:11/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_gh8no")
+21:11/0 = 0
+21:11/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_gh8no")
+22:11/0 = 0
+22:11/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_7b0al")
+23:11/0 = 0
+23:11/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_7b0al")
+24:11/0 = 0
+24:11/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_7b0al")
+25:11/0 = 0
+25:11/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_7b0al")
+26:11/0 = 0
+26:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+27:11/0 = 0
+27:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+28:11/0 = 0
+28:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+29:11/0 = 0
+29:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+30:11/0 = 0
+30:11/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_atiay")
+31:11/0 = 0
+31:11/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_atiay")
+0:12/0 = 0
+0:12/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_hnb76")
+1:12/0 = 0
+1:12/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_hnb76")
+2:12/0 = 0
+2:12/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_hnb76")
+3:12/0 = 0
+3:12/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_hnb76")
+4:12/0 = 0
+4:12/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_hnb76")
+5:12/0 = 0
+5:12/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_hnb76")
+6:12/0 = 0
+6:12/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_btub7")
+7:12/0 = 0
+7:12/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ldgj3")
+8:12/0 = 0
+8:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+9:12/0 = 0
+9:12/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ldgj3")
+10:12/0 = 0
+10:12/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ldgj3")
+11:12/0 = 0
+11:12/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ua6i5")
+12:12/0 = 0
+12:12/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ldgj3")
+13:12/0 = 0
+13:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+14:12/0 = 0
+14:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+15:12/0 = 0
+15:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+16:12/0 = 0
+16:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+17:12/0 = 0
+17:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+18:12/0 = 0
+18:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+18:12/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_8onqs")
+19:12/0 = 0
+19:12/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_3mqqb")
+20:12/0 = 0
+20:12/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_3mqqb")
+21:12/0 = 0
+21:12/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_3mqqb")
+22:12/0 = 0
+22:12/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_3mqqb")
+23:12/0 = 0
+23:12/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_3mqqb")
+24:12/0 = 0
+24:12/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_3mqqb")
+25:12/0 = 0
+25:12/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_3mqqb")
+26:12/0 = 0
+26:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+27:12/0 = 0
+27:12/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_atiay")
+28:12/0 = 0
+28:12/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_atiay")
+29:12/0 = 0
+29:12/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_atiay")
+30:12/0 = 0
+30:12/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_atiay")
+31:12/0 = 0
+31:12/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_4yuht")
+0:13/0 = 0
+0:13/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_7xsiv")
+1:13/0 = 0
+1:13/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_7xsiv")
+2:13/0 = 0
+2:13/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_7xsiv")
+3:13/0 = 0
+3:13/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_7xsiv")
+4:13/0 = 0
+4:13/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_7xsiv")
+5:13/0 = 0
+5:13/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_btub7")
+6:13/0 = 0
+6:13/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_btub7")
+7:13/0 = 0
+7:13/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ldgj3")
+8:13/0 = 0
+8:13/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ldgj3")
+9:13/0 = 0
+9:13/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ua6i5")
+10:13/0 = 0
+10:13/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ldgj3")
+11:13/0 = 0
+11:13/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ua6i5")
+12:13/0 = 0
+12:13/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_vqxgh")
+13:13/0 = 0
+13:13/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_vqxgh")
+14:13/0 = 0
+14:13/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_vqxgh")
+15:13/0 = 0
+15:13/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+16:13/0 = 0
+16:13/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ua6i5")
+17:13/0 = 0
+17:13/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ftr23")
+18:13/0 = 0
+18:13/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_8onqs")
+19:13/0 = 0
+19:13/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_3mqqb")
+20:13/0 = 0
+20:13/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_3mqqb")
+21:13/0 = 0
+21:13/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_3mqqb")
+22:13/0 = 0
+22:13/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_3mqqb")
+23:13/0 = 0
+23:13/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_3mqqb")
+24:13/0 = 0
+24:13/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_3mqqb")
+25:13/0 = 0
+25:13/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_3mqqb")
+26:13/0 = 0
+26:13/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+27:13/0 = 0
+27:13/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_atiay")
+28:13/0 = 0
+28:13/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_atiay")
+29:13/0 = 0
+29:13/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_atiay")
+30:13/0 = 0
+30:13/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_atiay")
+31:13/0 = 0
+31:13/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_4yuht")
+0:14/0 = 0
+0:14/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_7xsiv")
+1:14/0 = 0
+1:14/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_7xsiv")
+2:14/0 = 0
+2:14/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_7xsiv")
+3:14/0 = 0
+3:14/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_7xsiv")
+4:14/0 = 0
+4:14/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_7xsiv")
+5:14/0 = 0
+5:14/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_7xsiv")
+6:14/0 = 0
+6:14/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ldgj3")
+7:14/0 = 0
+7:14/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ldgj3")
+8:14/0 = 0
+8:14/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ldgj3")
+9:14/0 = 0
+9:14/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ldgj3")
+10:14/0 = 0
+10:14/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_2xwas")
+11:14/0 = 0
+11:14/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ua6i5")
+12:14/0 = 0
+12:14/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_2xwas")
+13:14/0 = 0
+13:14/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_fw3cj")
+14:14/0 = 0
+14:14/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_tm7ks")
+15:14/0 = 0
+15:14/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_og3w8")
+16:14/0 = 0
+16:14/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_og3w8")
+17:14/0 = 0
+17:14/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_og3w8")
+18:14/0 = 0
+18:14/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_8onqs")
+19:14/0 = 0
+19:14/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_omsof")
+20:14/0 = 0
+20:14/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_omsof")
+21:14/0 = 0
+21:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+22:14/0 = 0
+22:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+23:14/0 = 0
+23:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+24:14/0 = 0
+24:14/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_0q5kq")
+25:14/0 = 0
+25:14/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_x8h78")
+26:14/0 = 0
+26:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+26:14/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_3gea6")
+27:14/0 = 0
+27:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+28:14/0 = 0
+28:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+29:14/0 = 0
+29:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+30:14/0 = 0
+30:14/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_cq0u2")
+31:14/0 = 0
+31:14/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_cq0u2")
+0:15/0 = 0
+0:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+1:15/0 = 0
+1:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+2:15/0 = 0
+2:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+3:15/0 = 0
+3:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+4:15/0 = 0
+4:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+5:15/0 = 0
+5:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+6:15/0 = 0
+6:15/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_gqane")
+7:15/0 = 0
+7:15/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_yv8l1")
+8:15/0 = 0
+8:15/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_2xwas")
+9:15/0 = 0
+9:15/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ua6i5")
+10:15/0 = 0
+10:15/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_tm7ks")
+11:15/0 = 0
+11:15/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ua6i5")
+12:15/0 = 0
+12:15/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ua6i5")
+13:15/0 = 0
+13:15/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ua6i5")
+14:15/0 = 0
+14:15/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ua6i5")
+15:15/0 = 0
+15:15/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ua6i5")
+16:15/0 = 0
+16:15/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_tm7ks")
+17:15/0 = 0
+17:15/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_tm7ks")
+18:15/0 = 0
+18:15/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_tm7ks")
+19:15/0 = 0
+19:15/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_omsof")
+20:15/0 = 0
+20:15/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_omsof")
+21:15/0 = 0
+21:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+22:15/0 = 0
+22:15/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_1exx8")
+23:15/0 = 0
+23:15/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_1exx8")
+24:15/0 = 0
+24:15/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_4o8ew")
+25:15/0 = 0
+25:15/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_y7eku")
+26:15/0 = 0
+26:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+27:15/0 = 0
+27:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+28:15/0 = 0
+28:15/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_cq0u2")
+29:15/0 = 0
+29:15/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_cq0u2")
+30:15/0 = 0
+30:15/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_cq0u2")
+31:15/0 = 0
+31:15/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_cq0u2")
+0:16/0 = 0
+0:16/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_oporv")
+1:16/0 = 0
+1:16/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_oporv")
+2:16/0 = 0
+2:16/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_oporv")
+3:16/0 = 0
+3:16/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_oporv")
+4:16/0 = 0
+4:16/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_oporv")
+5:16/0 = 0
+5:16/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+5:16/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_4vv33")
+6:16/0 = 0
+6:16/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_tm7ks")
+7:16/0 = 0
+7:16/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_tm7ks")
+8:16/0 = 0
+8:16/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_2xwas")
+9:16/0 = 0
+9:16/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_2xwas")
+10:16/0 = 0
+10:16/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_tm7ks")
+11:16/0 = 0
+11:16/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_tm7ks")
+12:16/0 = 0
+12:16/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_tm7ks")
+13:16/0 = 0
+13:16/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_4byye")
+14:16/0 = 0
+14:16/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_tm7ks")
+15:16/0 = 0
+15:16/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_tm7ks")
+16:16/0 = 0
+16:16/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_tm7ks")
+17:16/0 = 0
+17:16/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_tm7ks")
+18:16/0 = 0
+18:16/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_tm7ks")
+19:16/0 = 0
+19:16/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_omsof")
+20:16/0 = 0
+20:16/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_omsof")
+21:16/0 = 0
+21:16/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+22:16/0 = 0
+22:16/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_1exx8")
+23:16/0 = 0
+23:16/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+24:16/0 = 0
+24:16/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+25:16/0 = 0
+25:16/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+26:16/0 = 0
+26:16/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+27:16/0 = 0
+27:16/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+28:16/0 = 0
+28:16/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+29:16/0 = 0
+29:16/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+30:16/0 = 0
+30:16/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_1blgk")
+31:16/0 = 0
+31:16/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_cq0u2")
+0:17/0 = 0
+0:17/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_oporv")
+1:17/0 = 0
+1:17/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_oporv")
+2:17/0 = 0
+2:17/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_oporv")
+3:17/0 = 0
+3:17/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_oporv")
+4:17/0 = 0
+4:17/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_oporv")
+5:17/0 = 0
+5:17/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+5:17/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_k8gsq")
+6:17/0 = 0
+6:17/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_tm7ks")
+7:17/0 = 0
+7:17/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_2xwas")
+8:17/0 = 0
+8:17/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_2xwas")
+9:17/0 = 0
+9:17/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_tm7ks")
+10:17/0 = 0
+10:17/0/terrain_set = 0
+10:17/0/terrain = 2
+10:17/0/terrains_peering_bit/right_side = 2
+10:17/0/terrains_peering_bit/bottom_right_corner = 2
+10:17/0/terrains_peering_bit/bottom_side = 2
+10:17/0/terrains_peering_bit/bottom_left_corner = 2
+10:17/0/terrains_peering_bit/left_side = 2
+10:17/0/terrains_peering_bit/top_left_corner = 2
+10:17/0/terrains_peering_bit/top_side = 2
+10:17/0/terrains_peering_bit/top_right_corner = 2
+10:17/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_tm7ks")
+11:17/0 = 0
+11:17/0/terrain_set = 0
+11:17/0/terrain = 2
+11:17/0/terrains_peering_bit/right_side = 2
+11:17/0/terrains_peering_bit/bottom_right_corner = 2
+11:17/0/terrains_peering_bit/bottom_side = 2
+11:17/0/terrains_peering_bit/bottom_left_corner = 2
+11:17/0/terrains_peering_bit/left_side = 2
+11:17/0/terrains_peering_bit/top_left_corner = 2
+11:17/0/terrains_peering_bit/top_side = 2
+11:17/0/terrains_peering_bit/top_right_corner = 2
+11:17/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_tm7ks")
+12:17/0 = 0
+12:17/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_tm7ks")
+13:17/0 = 0
+13:17/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_4byye")
+14:17/0 = 0
+14:17/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_tm7ks")
+15:17/0 = 0
+15:17/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_tm7ks")
+16:17/0 = 0
+16:17/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_tm7ks")
+17:17/0 = 0
+17:17/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_8onqs")
+18:17/0 = 0
+18:17/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_8onqs")
+19:17/0 = 0
+19:17/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_omsof")
+20:17/0 = 0
+20:17/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ehimo")
+21:17/0 = 0
+21:17/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+22:17/0 = 0
+22:17/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ld73o")
+23:17/0 = 0
+23:17/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ld73o")
+24:17/0 = 0
+24:17/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ld73o")
+25:17/0 = 0
+25:17/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ld73o")
+26:17/0 = 0
+26:17/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ld73o")
+27:17/0 = 0
+27:17/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ld73o")
+28:17/0 = 0
+28:17/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ld73o")
+29:17/0 = 0
+29:17/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ld73o")
+30:17/0 = 0
+30:17/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ld73o")
+31:17/0 = 0
+31:17/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ld73o")
+0:18/0 = 0
+0:18/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_oporv")
+1:18/0 = 0
+1:18/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_oporv")
+2:18/0 = 0
+2:18/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+3:18/0 = 0
+3:18/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_oporv")
+4:18/0 = 0
+4:18/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_oporv")
+5:18/0 = 0
+5:18/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+5:18/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_0ll3r")
+6:18/0 = 0
+6:18/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_r36a3")
+7:18/0 = 0
+7:18/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_2xwas")
+8:18/0 = 0
+8:18/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_tm7ks")
+9:18/0 = 0
+9:18/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_tm7ks")
+10:18/0 = 0
+10:18/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_tm7ks")
+11:18/0 = 0
+11:18/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_tm7ks")
+12:18/0 = 0
+12:18/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_tm7ks")
+13:18/0 = 0
+13:18/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_tm7ks")
+14:18/0 = 0
+14:18/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_tm7ks")
+15:18/0 = 0
+15:18/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_tm7ks")
+16:18/0 = 0
+16:18/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ww33t")
+17:18/0 = 0
+17:18/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_8onqs")
+18:18/0 = 0
+18:18/0/terrain_set = 0
+18:18/0/terrain = 0
+18:18/0/terrains_peering_bit/right_side = 0
+18:18/0/terrains_peering_bit/bottom_right_corner = 0
+18:18/0/terrains_peering_bit/bottom_side = 0
+18:18/0/terrains_peering_bit/bottom_left_corner = 0
+18:18/0/terrains_peering_bit/left_side = 0
+18:18/0/terrains_peering_bit/top_left_corner = 0
+18:18/0/terrains_peering_bit/top_side = 0
+18:18/0/terrains_peering_bit/top_right_corner = 0
+18:18/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ehimo")
+19:18/0 = 0
+19:18/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ehimo")
+20:18/0 = 0
+20:18/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ehimo")
+21:18/0 = 0
+21:18/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+22:18/0 = 0
+22:18/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+22:18/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_8ub04")
+23:18/0 = 0
+23:18/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_xhk3j")
+24:18/0 = 0
+24:18/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_xhk3j")
+25:18/0 = 0
+25:18/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_xhk3j")
+26:18/0 = 0
+26:18/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_xhk3j")
+27:18/0 = 0
+27:18/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_xhk3j")
+28:18/0 = 0
+28:18/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_xhk3j")
+29:18/0 = 0
+29:18/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_xhk3j")
+30:18/0 = 0
+30:18/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_xhk3j")
+31:18/0 = 0
+31:18/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_xhk3j")
+0:19/0 = 0
+0:19/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_oporv")
+1:19/0 = 0
+1:19/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_oporv")
+2:19/0 = 0
+2:19/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_oporv")
+3:19/0 = 0
+3:19/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_oporv")
+4:19/0 = 0
+4:19/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_oporv")
+5:19/0 = 0
+5:19/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_oporv")
+6:19/0 = 0
+6:19/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_2xwas")
+7:19/0 = 0
+7:19/0/terrain_set = 0
+7:19/0/terrain = 2
+7:19/0/terrains_peering_bit/right_side = 2
+7:19/0/terrains_peering_bit/bottom_right_corner = 2
+7:19/0/terrains_peering_bit/bottom_side = 2
+7:19/0/terrains_peering_bit/bottom_left_corner = 2
+7:19/0/terrains_peering_bit/left_side = 2
+7:19/0/terrains_peering_bit/top_left_corner = 2
+7:19/0/terrains_peering_bit/top_side = 2
+7:19/0/terrains_peering_bit/top_right_corner = 2
+7:19/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_tm7ks")
+8:19/0 = 0
+8:19/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_tm7ks")
+9:19/0 = 0
+9:19/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_tm7ks")
+10:19/0 = 0
+10:19/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_tm7ks")
+11:19/0 = 0
+11:19/0/terrain_set = 0
+11:19/0/terrain = 3
+11:19/0/terrains_peering_bit/right_side = 3
+11:19/0/terrains_peering_bit/bottom_right_corner = 3
+11:19/0/terrains_peering_bit/bottom_side = 3
+11:19/0/terrains_peering_bit/bottom_left_corner = 3
+11:19/0/terrains_peering_bit/left_side = 3
+11:19/0/terrains_peering_bit/top_left_corner = 3
+11:19/0/terrains_peering_bit/top_side = 3
+11:19/0/terrains_peering_bit/top_right_corner = 3
+11:19/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_tm7ks")
+12:19/0 = 0
+12:19/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_tm7ks")
+13:19/0 = 0
+13:19/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_tm7ks")
+14:19/0 = 0
+14:19/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_tm7ks")
+15:19/0 = 0
+15:19/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_tm7ks")
+16:19/0 = 0
+16:19/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_tm7ks")
+17:19/0 = 0
+17:19/0/terrain_set = 0
+17:19/0/terrain = 0
+17:19/0/terrains_peering_bit/right_side = 0
+17:19/0/terrains_peering_bit/bottom_right_corner = 0
+17:19/0/terrains_peering_bit/bottom_side = 0
+17:19/0/terrains_peering_bit/bottom_left_corner = 0
+17:19/0/terrains_peering_bit/left_side = 0
+17:19/0/terrains_peering_bit/top_left_corner = 0
+17:19/0/terrains_peering_bit/top_side = 0
+17:19/0/terrains_peering_bit/top_right_corner = 0
+17:19/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_kjklx")
+18:19/0 = 0
+18:19/0/terrain_set = 0
+18:19/0/terrain = 0
+18:19/0/terrains_peering_bit/right_side = 0
+18:19/0/terrains_peering_bit/bottom_right_corner = 0
+18:19/0/terrains_peering_bit/bottom_side = 0
+18:19/0/terrains_peering_bit/bottom_left_corner = 0
+18:19/0/terrains_peering_bit/left_side = 0
+18:19/0/terrains_peering_bit/top_left_corner = 0
+18:19/0/terrains_peering_bit/top_side = 0
+18:19/0/terrains_peering_bit/top_right_corner = 0
+18:19/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ehimo")
+19:19/0 = 0
+19:19/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_vgxtu")
+20:19/0 = 0
+20:19/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+20:19/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_bjp7u")
+21:19/0 = 0
+21:19/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+22:19/0 = 0
+22:19/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_dsrtr")
+23:19/0 = 0
+23:19/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_1ov3n")
+24:19/0 = 0
+24:19/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_1ma7o")
+25:19/0 = 0
+25:19/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_e1o8g")
+26:19/0 = 0
+26:19/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_1ma7o")
+27:19/0 = 0
+27:19/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_1ma7o")
+28:19/0 = 0
+28:19/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_1ma7o")
+29:19/0 = 0
+29:19/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_1ma7o")
+30:19/0 = 0
+30:19/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_xhk3j")
+31:19/0 = 0
+31:19/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_xhk3j")
+0:20/0 = 0
+0:20/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_y67sh")
+1:20/0 = 0
+1:20/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_y67sh")
+2:20/0 = 0
+2:20/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_y67sh")
+3:20/0 = 0
+3:20/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_y67sh")
+4:20/0 = 0
+4:20/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_y67sh")
+5:20/0 = 0
+5:20/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_y67sh")
+6:20/0 = 0
+6:20/0/terrain_set = 0
+6:20/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_tm7ks")
+7:20/0 = 0
+7:20/0/terrain_set = 0
+7:20/0/terrain = 2
+7:20/0/terrains_peering_bit/right_side = 2
+7:20/0/terrains_peering_bit/bottom_right_corner = 2
+7:20/0/terrains_peering_bit/bottom_side = 2
+7:20/0/terrains_peering_bit/bottom_left_corner = 2
+7:20/0/terrains_peering_bit/left_side = 2
+7:20/0/terrains_peering_bit/top_left_corner = 2
+7:20/0/terrains_peering_bit/top_side = 2
+7:20/0/terrains_peering_bit/top_right_corner = 2
+7:20/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_tm7ks")
+8:20/0 = 0
+8:20/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_tm7ks")
+9:20/0 = 0
+9:20/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_tm7ks")
+10:20/0 = 0
+10:20/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_kjklx")
+11:20/0 = 0
+11:20/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_kjklx")
+12:20/0 = 0
+12:20/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_kjklx")
+13:20/0 = 0
+13:20/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_kjklx")
+14:20/0 = 0
+14:20/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_kjklx")
+15:20/0 = 0
+15:20/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_kjklx")
+16:20/0 = 0
+16:20/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_kjklx")
+17:20/0 = 0
+17:20/0/terrain_set = 0
+17:20/0/terrain = 0
+17:20/0/terrains_peering_bit/right_side = 0
+17:20/0/terrains_peering_bit/bottom_right_corner = 0
+17:20/0/terrains_peering_bit/bottom_side = 0
+17:20/0/terrains_peering_bit/bottom_left_corner = 0
+17:20/0/terrains_peering_bit/left_side = 0
+17:20/0/terrains_peering_bit/top_left_corner = 0
+17:20/0/terrains_peering_bit/top_side = 0
+17:20/0/terrains_peering_bit/top_right_corner = 0
+17:20/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_kjklx")
+18:20/0 = 0
+18:20/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ehimo")
+19:20/0 = 0
+19:20/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_5cu31")
+20:20/0 = 0
+20:20/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_5cu31")
+21:20/0 = 0
+21:20/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+22:20/0 = 0
+22:20/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_1ma7o")
+23:20/0 = 0
+23:20/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_1ma7o")
+24:20/0 = 0
+24:20/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_1ma7o")
+25:20/0 = 0
+25:20/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_1ma7o")
+26:20/0 = 0
+26:20/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_1ma7o")
+27:20/0 = 0
+27:20/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_1ma7o")
+28:20/0 = 0
+28:20/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_1ma7o")
+29:20/0 = 0
+29:20/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_1ma7o")
+30:20/0 = 0
+30:20/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_1ma7o")
+31:20/0 = 0
+31:20/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_1ma7o")
+0:21/0 = 0
+0:21/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_y67sh")
+1:21/0 = 0
+1:21/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_y67sh")
+2:21/0 = 0
+2:21/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+3:21/0 = 0
+3:21/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_y67sh")
+4:21/0 = 0
+4:21/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_y67sh")
+5:21/0 = 0
+5:21/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+6:21/0 = 0
+6:21/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_kjklx")
+7:21/0 = 0
+7:21/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_kjklx")
+8:21/0 = 0
+8:21/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_kjklx")
+9:21/0 = 0
+9:21/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_kjklx")
+10:21/0 = 0
+10:21/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_kjklx")
+11:21/0 = 0
+11:21/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_kjklx")
+12:21/0 = 0
+12:21/0/terrain_set = 0
+12:21/0/terrain = 1
+12:21/0/terrains_peering_bit/right_side = 1
+12:21/0/terrains_peering_bit/bottom_right_corner = 1
+12:21/0/terrains_peering_bit/bottom_side = 1
+12:21/0/terrains_peering_bit/bottom_left_corner = 1
+12:21/0/terrains_peering_bit/left_side = 1
+12:21/0/terrains_peering_bit/top_left_corner = 1
+12:21/0/terrains_peering_bit/top_side = 1
+12:21/0/terrains_peering_bit/top_right_corner = 1
+12:21/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_kjklx")
+13:21/0 = 0
+13:21/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+14:21/0 = 0
+14:21/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_kjklx")
+15:21/0 = 0
+15:21/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_kjklx")
+16:21/0 = 0
+16:21/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_kjklx")
+17:21/0 = 0
+17:21/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_p0v8q")
+18:21/0 = 0
+18:21/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_5cu31")
+19:21/0 = 0
+19:21/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_5cu31")
+20:21/0 = 0
+20:21/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_5cu31")
+21:21/0 = 0
+21:21/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+22:21/0 = 0
+22:21/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_663hb")
+23:21/0 = 0
+23:21/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+24:21/0 = 0
+24:21/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+25:21/0 = 0
+25:21/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+25:21/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_promb")
+26:21/0 = 0
+26:21/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+27:21/0 = 0
+27:21/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+28:21/0 = 0
+28:21/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+29:21/0 = 0
+29:21/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+30:21/0 = 0
+30:21/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_hv1i8")
+31:21/0 = 0
+31:21/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_hv1i8")
+0:22/0 = 0
+0:22/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_y67sh")
+1:22/0 = 0
+1:22/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_y67sh")
+2:22/0 = 0
+2:22/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_y67sh")
+3:22/0 = 0
+3:22/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_y67sh")
+4:22/0 = 0
+4:22/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_y67sh")
+5:22/0 = 0
+5:22/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+6:22/0 = 0
+6:22/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_6qe0c")
+7:22/0 = 0
+7:22/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_6qe0c")
+8:22/0 = 0
+8:22/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_6qe0c")
+9:22/0 = 0
+9:22/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_6qe0c")
+10:22/0 = 0
+10:22/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_6qe0c")
+11:22/0 = 0
+11:22/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_6qe0c")
+12:22/0 = 0
+12:22/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_6qe0c")
+13:22/0 = 0
+13:22/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_6qe0c")
+14:22/0 = 0
+14:22/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_cnr4r")
+15:22/0 = 0
+15:22/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_kjklx")
+16:22/0 = 0
+16:22/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_cnr4r")
+17:22/0 = 0
+17:22/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_p0v8q")
+18:22/0 = 0
+18:22/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_p0v8q")
+19:22/0 = 0
+19:22/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_5cu31")
+20:22/0 = 0
+20:22/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_5cu31")
+21:22/0 = 0
+21:22/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+22:22/0 = 0
+22:22/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_663hb")
+23:22/0 = 0
+23:22/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_663hb")
+24:22/0 = 0
+25:22/0 = 0
+26:22/0 = 0
+27:22/0 = 0
+27:22/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+27:22/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_2us0k")
+28:22/0 = 0
+28:22/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_hv1i8")
+29:22/0 = 0
+29:22/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_hv1i8")
+30:22/0 = 0
+30:22/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_hv1i8")
+31:22/0 = 0
+31:22/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_hv1i8")
+0:23/0 = 0
+0:23/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_y67sh")
+1:23/0 = 0
+1:23/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_y67sh")
+2:23/0 = 0
+2:23/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_y67sh")
+3:23/0 = 0
+3:23/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_y67sh")
+4:23/0 = 0
+4:23/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_y67sh")
+5:23/0 = 0
+5:23/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+6:23/0 = 0
+6:23/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_lcj20")
+7:23/0 = 0
+7:23/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_lcj20")
+8:23/0 = 0
+8:23/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_lcj20")
+9:23/0 = 0
+9:23/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+10:23/0 = 0
+10:23/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+11:23/0 = 0
+11:23/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+12:23/0 = 0
+12:23/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_cnr4r")
+13:23/0 = 0
+13:23/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_cnr4r")
+14:23/0 = 0
+14:23/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_qo6f7")
+15:23/0 = 0
+15:23/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_qo6f7")
+16:23/0 = 0
+16:23/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_qo6f7")
+17:23/0 = 0
+17:23/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_qo6f7")
+18:23/0 = 0
+18:23/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_p0v8q")
+19:23/0 = 0
+19:23/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_5cu31")
+20:23/0 = 0
+20:23/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_5cu31")
+21:23/0 = 0
+21:23/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+22:23/0 = 0
+22:23/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+23:23/0 = 0
+23:23/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+24:23/0 = 0
+24:23/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+25:23/0 = 0
+25:23/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+26:23/0 = 0
+26:23/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+27:23/0 = 0
+27:23/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+28:23/0 = 0
+28:23/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+29:23/0 = 0
+29:23/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+30:23/0 = 0
+30:23/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+31:23/0 = 0
+31:23/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+31:23/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_xx3hg")
+0:24/0 = 0
+0:24/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+1:24/0 = 0
+1:24/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+2:24/0 = 0
+2:24/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+3:24/0 = 0
+3:24/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+4:24/0 = 0
+4:24/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+5:24/0 = 0
+5:24/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+6:24/0 = 0
+6:24/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_lcj20")
+7:24/0 = 0
+7:24/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_lcj20")
+8:24/0 = 0
+8:24/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_lcj20")
+9:24/0 = 0
+9:24/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_lcj20")
+10:24/0 = 0
+10:24/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_lcj20")
+11:24/0 = 0
+11:24/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_lcj20")
+12:24/0 = 0
+12:24/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_lcj20")
+13:24/0 = 0
+13:24/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_lcj20")
+14:24/0 = 0
+14:24/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_j7qb1")
+15:24/0 = 0
+15:24/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_j7qb1")
+16:24/0 = 0
+16:24/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_j7qb1")
+17:24/0 = 0
+17:24/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_j7qb1")
+18:24/0 = 0
+18:24/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_u46sp")
+19:24/0 = 0
+19:24/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_u46sp")
+20:24/0 = 0
+20:24/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_u46sp")
+21:24/0 = 0
+21:24/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_u46sp")
+22:24/0 = 0
+22:24/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_u46sp")
+23:24/0 = 0
+23:24/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_u46sp")
+24:24/0 = 0
+24:24/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_u46sp")
+25:24/0 = 0
+25:24/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_u46sp")
+26:24/0 = 0
+26:24/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_u46sp")
+27:24/0 = 0
+27:24/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_u46sp")
+28:24/0 = 0
+28:24/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_u46sp")
+29:24/0 = 0
+29:24/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_u46sp")
+30:24/0 = 0
+30:24/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_u46sp")
+31:24/0 = 0
+31:24/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_u46sp")
+0:25/0 = 0
+0:25/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_nuutx")
+1:25/0 = 0
+1:25/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_nuutx")
+2:25/0 = 0
+2:25/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_nuutx")
+3:25/0 = 0
+3:25/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_nuutx")
+4:25/0 = 0
+4:25/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_nuutx")
+5:25/0 = 0
+5:25/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_nuutx")
+6:25/0 = 0
+6:25/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_lcj20")
+7:25/0 = 0
+7:25/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_lcj20")
+8:25/0 = 0
+8:25/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_nuutx")
+9:25/0 = 0
+9:25/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_nuutx")
+10:25/0 = 0
+10:25/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_6af3u")
+11:25/0 = 0
+11:25/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_6af3u")
+12:25/0 = 0
+12:25/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_6af3u")
+13:25/0 = 0
+13:25/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_6af3u")
+14:25/0 = 0
+14:25/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_6af3u")
+15:25/0 = 0
+15:25/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_6af3u")
+16:25/0 = 0
+16:25/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_6af3u")
+17:25/0 = 0
+17:25/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_6af3u")
+18:25/0 = 0
+18:25/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_u46sp")
+19:25/0 = 0
+19:25/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_u46sp")
+20:25/0 = 0
+20:25/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_u46sp")
+21:25/0 = 0
+21:25/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_u46sp")
+22:25/0 = 0
+22:25/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_u46sp")
+23:25/0 = 0
+23:25/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_u46sp")
+24:25/0 = 0
+24:25/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_u46sp")
+25:25/0 = 0
+25:25/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_u46sp")
+26:25/0 = 0
+26:25/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_u46sp")
+27:25/0 = 0
+27:25/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_u46sp")
+28:25/0 = 0
+28:25/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_u46sp")
+29:25/0 = 0
+29:25/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_u46sp")
+30:25/0 = 0
+30:25/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_u46sp")
+31:25/0 = 0
+31:25/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_u46sp")
+
+[sub_resource type="TileSet" id="TileSet_q8m4r"]
+tile_size = Vector2i(8, 8)
+physics_layer_0/collision_layer = 3
+terrain_set_0/mode = 0
+terrain_set_0/terrain_0/name = "Terrain 0"
+terrain_set_0/terrain_0/color = Color(0.5, 0.34375, 0.25, 1)
+terrain_set_0/terrain_1/name = "Terrain 1"
+terrain_set_0/terrain_1/color = Color(0.5, 0.4375, 0.25, 1)
+terrain_set_0/terrain_2/name = "Terrain 2"
+terrain_set_0/terrain_2/color = Color(0.46875, 0.5, 0.25, 1)
+terrain_set_0/terrain_3/name = "Terrain 3"
+terrain_set_0/terrain_3/color = Color(0.375, 0.5, 0.25, 1)
+terrain_set_1/mode = 0
+terrain_set_1/terrain_0/name = "Terrain 0"
+terrain_set_1/terrain_0/color = Color(0.68527, 5.53504e-06, 0.444171, 1)
+navigation_layer_0/layers = 1
+sources/1 = SubResource("TileSetAtlasSource_kmx3h")
+sources/0 = SubResource("TileSetAtlasSource_tvncn")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6444e"]
+size = Vector2(196, 59)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_evi0p"]
+size = Vector2(86, 193)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrdnt"]
+size = Vector2(86, 193)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lsmp6"]
+size = Vector2(191, 65)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oovug"]
+size = Vector2(281.5, 53)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8yhm2"]
+size = Vector2(279, 60)
+
+[node name="Level_1" type="Node2D"]
+script = ExtResource("1_6444e")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+position = Vector2(-508, -456)
+scale = Vector2(6, 6)
+tile_map_data = PackedByteArray("AAAJAAkAAQALAA0AAAAKAAkAAQAMAA0AAAALAAkAAQAHAA4AAAAMAAkAAQAKAA4AAAANAAkAAQALAA4AAAAOAAkAAQAKAA8AAAAPAAkAAQALAA8AAAAQAAkAAQAMAA8AAAARAAkAAQAKAA8AAAASAAkAAQALAA8AAAATAAkAAQAMAA8AAAAUAAkAAQAKAA8AAAAVAAkAAQALAA8AAAAWAAkAAQAMAA8AAAAXAAkAAQAKAA8AAAAYAAkAAQALAA8AAAAZAAkAAQAMAA8AAAAaAAkAAQAKAA8AAAAbAAkAAQALAA8AAAAcAAkAAQAMAA8AAAAdAAkAAQAKAA8AAAAeAAkAAQALAA8AAAAfAAkAAQAMAA8AAAAgAAkAAQAKAA8AAAAhAAkAAQALAA8AAAAiAAkAAQAMAA8AAAAjAAkAAQAMAA4AAAAkAAkAAQAKAA4AAAAlAAkAAQALAA4AAAAmAAkAAQAMAA4AAAAnAAkAAQAKAA4AAAAoAAkAAQALAA4AAAApAAkAAQAMAA4AAAAqAAkAAQAKAA4AAAArAAkAAQALAA4AAAAsAAkAAQAMAA4AAAAtAAkAAQAKAA4AAAAuAAkAAQALAA4AAAAvAAkAAQAMAA4AAAAwAAkAAQAKAA4AAAAxAAkAAQALAA4AAAAyAAkAAQAKAA0AAAAzAAkAAQALAA0AAAA0AAkAAQAMAA0AAAA1AAkAAQAKAA0AAAA2AAkAAQALAA0AAAA2AAoAAQALAA4AAAA2AAsAAQALAA8AAAA2AAwAAQALAA0AAAA2AA0AAQALAA4AAAA2AA4AAQALAA8AAAA2AA8AAQALAA0AAAA2ABAAAQALAA4AAAA2ABEAAQALAA8AAAA2ABIAAQALAA0AAAA2ABMAAQALAA4AAAA2ABQAAQALAA8AAAA2ABUAAQALAA0AAAA3ABYAAQAMAA4AAAA3ABcAAQAOAAQAAAA3ABgAAQAcAAwAAAA3ABkAAQAQAAYAAAA3ABoAAQAEABYAAAA3ABsAAQAQAAYAAAA3ABwAAQAQAAYAAAA3AB0AAQAQAAYAAAA3AB4AAQAQAAYAAAA3AB8AAQAQAAYAAAA3ACAAAQAQAAYAAAA3ACEAAQAQAAYAAAA2ACEAAQAQAAYAAAA1ACEAAQAQAAYAAAA0ACEAAQAQAAYAAAAzACEAAQAQAAYAAAAyACEAAQAEABYAAAAxACEAAQAQAAYAAAAwACEAAQAQAAYAAAAvACEAAQAQAAYAAAAuACEAAQAeABQAAAAtACEAAQAdABQAAAAsACEAAQAcABQAAAArACEAAQAbABQAAAAqACEAAQAaABQAAAApACEAAQAZABQAAAAoACEAAQAQAAYAAAAnACEAAQAQAAYAAAAmACEAAQAQAAYAAAAlACEAAQAQAAYAAAAkACEAAQAQAAYAAAAjACEAAQAEABYAAAAiACEAAQAQAAYAAAAhACEAAQAQAAYAAAAgACEAAQAQAAYAAAAfACEAAQAQAAYAAAAeACEAAQAEABYAAAAdACEAAQAQAAYAAAAcACEAAQAQAAYAAAAbACEAAQAOAAYAAAAaACEAAQAFABYAAAAZACEAAQAQAAYAAAAYACEAAQAQAAYAAAAXACEAAQADABcAAAAWACEAAQAQAAYAAAAVACEAAQAQAAYAAAAUACEAAQAQAAYAAAATACEAAQAEABYAAAASACEAAQAQAAYAAAARACEAAQAQAAYAAAAQACEAAQAQAAYAAAAPACEAAQAQAAYAAAAOACEAAQAQAAYAAAANACEAAQAQAAYAAAAMACEAAQACAAcAAAALACEAAQAVABYAAAAKACEAAQAMAA0AAAAJACEAAQALAA0AAAAJACAAAQALAA8AAAAJAB8AAQALAA4AAAAJAB4AAQALAA0AAAAJAB0AAQALAA8AAAAJABwAAQALAA4AAAAJABsAAQALAA0AAAAJABoAAQALAA8AAAAJABkAAQALAA4AAAAJABgAAQALAA0AAAAJABcAAQALAA8AAAAJABYAAQALAA4AAAAJABUAAQALAA0AAAAJABQAAQALAA8AAAAJABMAAQALAA4AAAAJABIAAQALAA0AAAAJABEAAQALAA8AAAAJABAAAQALAA4AAAAJAA8AAQALAA0AAAAJAA4AAQALAA8AAAAJAA0AAQALAA4AAAAJAAwAAQALAA0AAAAJAAsAAQALAA8AAAAJAAoAAQALAA4AAAAfABMAAQAQAAYAAAAfABIAAQAQAAYAAAAfABEAAQAEABYAAAAfABAAAQAQAAYAAAAfAA8AAQAQAAYAAAAfAA4AAQAQAAYAAAAfAA0AAQAQAAYAAAAfAAwAAQAQAAYAAAAfAAsAAQAPAAUAAAAfAAoAAQADAA8AAAAeAAoAAQADAA8AAAAdAAoAAQADAA8AAAAcAAoAAQADAA8AAAAbAAoAAQANAAQAAAAaAAoAAQAMAA8AAAAZAAoAAQALAA8AAAAYAAoAAQAKAA8AAAAXAAoAAQAMAA8AAAAWAAoAAQALAA8AAAAVAAoAAQAKAA8AAAAUAAoAAQAMAA8AAAATAAoAAQALAA8AAAASAAoAAQAKAA8AAAARAAoAAQAMAA8AAAAQAAoAAQALAA8AAAAPAAoAAQAKAA8AAAAOAAoAAQAMAA8AAAANAAoAAQALAA8AAAAMAAoAAQAKAA8AAAALAAoAAQAHAA4AAAAKAAoAAQAMAA4AAAAKAAsAAQAMAA8AAAAKAAwAAQAMAA0AAAAKAA0AAQAMAA4AAAAKAA4AAQAMAA8AAAAKAA8AAQAMAA0AAAAKABAAAQAMAA4AAAAKABEAAQAMAA8AAAAKABIAAQAMAA0AAAAKABMAAQAMAA4AAAAKABQAAQAMAA8AAAAKABUAAQAMAA0AAAAKABYAAQAMAA4AAAAKABcAAQAMAA8AAAAKABgAAQAMAA0AAAAKABkAAQAMAA4AAAAKABoAAQAMAA8AAAAKABsAAQAMAA0AAAAKABwAAQAMAA4AAAAKAB0AAQAMAA8AAAAKAB4AAQAMAA0AAAAKAB8AAQAMAA4AAAAKACAAAQAMAA8AAAALACAAAQAFABEAAAALAB8AAQAVABYAAAALAB4AAQAVABYAAAALAB0AAQAFABEAAAALABwAAQAVABYAAAALABsAAQAVABYAAAALABoAAQAVABYAAAALABkAAQAVABYAAAALABgAAQAVABYAAAALABcAAQANAAQAAAALABYAAQAHAA4AAAALABUAAQAHAA4AAAALABQAAQAHAA4AAAALABMAAQAHAA4AAAALABIAAQAHAA4AAAALABEAAQAHAA4AAAALABAAAQAMAA8AAAALAA8AAQAMAA4AAAALAA4AAQAMAA0AAAALAA0AAQAMAA8AAAALAAwAAQAMAA4AAAALAAsAAQAMAA0AAAAMAAsAAQAKAA0AAAAMAAwAAQAKAA4AAAAMAA0AAQAKAA8AAAAMAA4AAQAKAA0AAAAMAA8AAQAKAA4AAAAMABAAAQAKAA8AAAAMABEAAQAHAA4AAAAMABIAAQAHAA4AAAAMABMAAQAHAA4AAAAMABQAAQAHAA4AAAAMABUAAQAHAA4AAAAMABYAAQAHAA4AAAAMABcAAQAWAA4AAAAMABgAAQAbAAwAAAAMABkAAQACAAcAAAAMABoAAQACAAcAAAAMABsAAQACAAcAAAAMABwAAQACAAcAAAAMAB0AAQACAAcAAAAMAB4AAQACAAcAAAAMAB8AAQACAAcAAAAMACAAAQACAAcAAAANACAAAQAQAAYAAAANAB8AAQAQAAYAAAANAB4AAQAQAAYAAAANAB0AAQAQAAYAAAANABwAAQAQAAYAAAANABsAAQAQAAYAAAANABoAAQAQAAYAAAANABkAAQAEABYAAAANABgAAQAcAAwAAAANABcAAQABAA8AAAANABYAAQAHAA4AAAANABUAAQAHAA4AAAANABQAAQAHAA4AAAANABMAAQAHAA4AAAANABIAAQAHAA4AAAANABEAAQAHAA4AAAANABAAAQALAA8AAAANAA8AAQALAA4AAAANAA4AAQALAA0AAAANAA0AAQALAA8AAAANAAwAAQALAA4AAAANAAsAAQALAA0AAAAOAAsAAQAMAA0AAAAOAAwAAQAMAA4AAAAOAA0AAQAMAA8AAAAOAA4AAQAMAA0AAAAOAA8AAQAMAA4AAAAOABAAAQAMAA8AAAAOABEAAQAHAA4AAAAOABIAAQAHAA4AAAAOABMAAQAHAA4AAAAOABQAAQAHAA4AAAAOABUAAQAHAA4AAAAOABYAAQAHAA4AAAAOABcAAQAWAA4AAAAOABgAAQAcAAwAAAAOABkAAQAQAAYAAAAOABoAAQAQAAYAAAAOABsAAQAQAAYAAAAOABwAAQAQAAYAAAAOAB0AAQAQAAYAAAAOAB4AAQAQAAYAAAAOAB8AAQAQAAYAAAAOACAAAQAQAAYAAAAPACAAAQAQAAYAAAAPAB8AAQADABcAAAAPAB4AAQAQAAYAAAAPAB0AAQAQAAYAAAAPABwAAQAQAAYAAAAPABsAAQAQAAYAAAAPABoAAQAQAAYAAAAPABkAAQAQAAYAAAAPABgAAQAcAAwAAAAPABcAAQAWAA4AAAAPABYAAQAHAA4AAAAPABUAAQAHAA4AAAAPABQAAQAHAA4AAAAPABMAAQAHAA4AAAAPABIAAQAHAA4AAAAPABEAAQAHAA4AAAAPABAAAQAKAA8AAAAPAA8AAQAKAA4AAAAPAA4AAQAKAA0AAAAPAA0AAQAKAA8AAAAPAAwAAQAKAA4AAAAPAAsAAQAKAA0AAAAQAAsAAQALAA0AAAAQAAwAAQALAA4AAAAQAA0AAQALAA8AAAAQAA4AAQALAA0AAAAQAA8AAQALAA4AAAAQABAAAQALAA8AAAAQABEAAQAHAA4AAAAQABIAAQAHAA4AAAAQABMAAQAWAAMAAAAQABQAAQAWAAQAAAAQABUAAQAHAA4AAAAQABYAAQAHAA4AAAAQABcAAQAWAA4AAAAQABgAAQAcAAwAAAAQABkAAQAQAAYAAAAQABoAAQAQAAYAAAAQABsAAQADABcAAAAQABwAAQAQAAYAAAAQAB0AAQAQAAYAAAAQAB4AAQAQAAYAAAAQAB8AAQAQAAYAAAAQACAAAQAQAAYAAAARACAAAQAQAAYAAAARAB8AAQAQAAYAAAARAB4AAQAQAAYAAAARAB0AAQAEABYAAAARABwAAQAQAAYAAAARABsAAQAQAAYAAAARABoAAQAQAAYAAAARABkAAQAQAAYAAAARABgAAQAcAAwAAAARABcAAQAWAA4AAAARABYAAQAHAA4AAAARABUAAQAHAA4AAAARABQAAQAHAA4AAAARABMAAQAXAAMAAAARABIAAQAHAA4AAAARABEAAQAHAA4AAAARABAAAQAMAA8AAAARAA8AAQAMAA4AAAARAA4AAQAMAA0AAAARAA0AAQAMAA8AAAARAAwAAQAMAA4AAAARAAsAAQAMAA0AAAASAAsAAQAYAAMAAAASAAwAAQAKAA4AAAASAA0AAQAKAA8AAAASAA4AAQAKAA0AAAASAA8AAQAKAA4AAAASABAAAQAKAA8AAAASABEAAQAHAA4AAAASABIAAQAHAA4AAAASABMAAQAYAAMAAAASABQAAQAHAA4AAAASABUAAQAHAA4AAAASABYAAQAHAA4AAAASABcAAQAWAA4AAAASABgAAQAcAAwAAAASABkAAQAQAAYAAAASABoAAQAQAAYAAAASABsAAQAQAAYAAAASABwAAQAQAAYAAAASAB0AAQAQAAYAAAASAB4AAQAQAAYAAAASAB8AAQAQAAYAAAASACAAAQAQAAYAAAATACAAAQAQAAYAAAATAB8AAQAQAAYAAAATAB4AAQAQAAYAAAATAB0AAQAQAAYAAAATABwAAQAQAAYAAAATABsAAQAQAAYAAAATABoAAQAQAAYAAAATABkAAQAEABYAAAATABgAAQAcAAwAAAATABcAAQAWAA4AAAATABYAAQAHAA4AAAATABUAAQAHAA4AAAATABQAAQAHAA4AAAATABMAAQAZAAMAAAATABIAAQAZAAIAAAATABEAAQAHAA4AAAATABAAAQALAA8AAAATAA8AAQALAA4AAAATAA4AAQALAA0AAAATAA0AAQALAA8AAAATAAwAAQALAA4AAAATAAsAAQAYAAMAAAAUAAsAAQAMAA0AAAAUAAwAAQAMAA4AAAAUAA0AAQAMAA8AAAAUAA4AAQAMAA0AAAAUAA8AAQAMAA4AAAAUABAAAQAMAA8AAAAUABEAAQAHAA4AAAAUABIAAQAHAA4AAAAUABMAAQAHAA4AAAAUABQAAQAHAA4AAAAUABUAAQAHAA4AAAAUABYAAQAHAA4AAAAUABcAAQAWAA4AAAAUABgAAQAcAAwAAAAUABkAAQAQAAYAAAAUABoAAQAQAAYAAAAUABsAAQAQAAYAAAAUABwAAQAQAAYAAAAUAB0AAQAQAAYAAAAUAB4AAQADABcAAAAUAB8AAQAQAAYAAAAUACAAAQAQAAYAAAAVACAAAQAQAAYAAAAVAB8AAQAQAAYAAAAVAB4AAQAQAAYAAAAVAB0AAQAQAAYAAAAVABwAAQAQAAYAAAAVABsAAQAQAAYAAAAVABoAAQAQAAYAAAAVABkAAQAQAAYAAAAVABgAAQAcAAwAAAAVABcAAQAWAA4AAAAVABYAAQAHAA4AAAAVABUAAQAHAA4AAAAVABQAAQAHAA4AAAAVABMAAQAHAA4AAAAVABIAAQAHAA4AAAAVABEAAQAHAA4AAAAVABAAAQAKAA8AAAAVAA8AAQAKAA4AAAAVAA4AAQAKAA0AAAAVAA0AAQAKAA8AAAAVAAwAAQAKAA4AAAAVAAsAAQAKAA0AAAAWAAsAAQALAA0AAAAWAAwAAQALAA4AAAAWAA0AAQALAA8AAAAWAA4AAQALAA0AAAAWAA8AAQALAA4AAAAWABAAAQALAA8AAAAWABEAAQAHAA4AAAAWABIAAQAHAA4AAAAWABMAAQAHAA4AAAAWABQAAQAHAA4AAAAWABUAAQAHAA4AAAAWABYAAQAHAA4AAAAWABcAAQABAA8AAAAWABgAAQAcAAwAAAAWABkAAQAQAAYAAAAWABoAAQAQAAYAAAAWABsAAQAQAAYAAAAWABwAAQAQAAYAAAAWAB0AAQAQAAYAAAAWAB4AAQAQAAYAAAAWAB8AAQAQAAYAAAAWACAAAQAQAAYAAAAXACAAAQAQAAYAAAAXAB8AAQAZABQAAAAXAB4AAQAZABMAAAAXAB0AAQAZABIAAAAXABwAAQARAAgAAAAXABsAAQAQAAYAAAAXABoAAQAQAAYAAAAXABkAAQAQAAYAAAAXABgAAQAcAAwAAAAXABcAAQAWAA4AAAAXABYAAQAHAA4AAAAXABUAAQAHAA4AAAAXABQAAQAHAA4AAAAXABMAAQAHAA4AAAAXABIAAQAHAA4AAAAXABEAAQAHAA4AAAAXABAAAQAMAA8AAAAXAA8AAQAMAA4AAAAXAA4AAQAMAA0AAAAXAA0AAQAMAA8AAAAXAAwAAQAMAA4AAAAXAAsAAQAMAA0AAAAYAAsAAQAKAA0AAAAYAAwAAQAKAA4AAAAYAA0AAQAKAA8AAAAYAA4AAQAKAA0AAAAYAA8AAQAKAA4AAAAYABAAAQAKAA8AAAAYABEAAQAHAA4AAAAYABIAAQAHAA4AAAAYABMAAQAHAA4AAAAYABQAAQAHAA4AAAAYABUAAQAHAA4AAAAYABYAAQAHAA4AAAAYABcAAQAWAA4AAAAYABgAAQAcAAwAAAAYABkAAQAQAAYAAAAYABoAAQAQAAYAAAAYABsAAQAQAAYAAAAYABwAAQARAAgAAAAYAB0AAQAaABIAAAAYAB4AAQAaABMAAAAYAB8AAQAaABQAAAAYACAAAQAQAAYAAAAZACAAAQAQAAYAAAAZAB8AAQAbABQAAAAZAB4AAQAIAAAAAAAZAB0AAQAbABIAAAAZABwAAQAPAAYAAAAZABsAAQAQAAYAAAAZABoAAQAQAAYAAAAZABkAAQAQAAYAAAAZABgAAQAcAAwAAAAZABcAAQAWAA4AAAAZABYAAQAHAA4AAAAZABUAAQAHAA4AAAAZABQAAQAHAA4AAAAZABMAAQAHAA4AAAAZABIAAQAHAA4AAAAZABEAAQAHAA4AAAAZABAAAQALAA8AAAAZAA8AAQALAA4AAAAZAA4AAQALAA0AAAAZAA0AAQALAA8AAAAZAAwAAQALAA4AAAAZAAsAAQALAA0AAAAaAAsAAQAMAA0AAAAaAAwAAQAMAA4AAAAaAA0AAQAMAA8AAAAaAA4AAQAMAA0AAAAaAA8AAQAMAA4AAAAaABAAAQAMAA8AAAAaABEAAQAHAA4AAAAaABIAAQAHAA4AAAAaABMAAQAHAA4AAAAaABQAAQAHAA4AAAAaABUAAQAHAA4AAAAaABYAAQAHAA4AAAAaABcAAQAbAA4AAAAaABgAAQAFABEAAAAaABkAAQAFABAAAAAaABoAAQAFABAAAAAaABsAAQAFABIAAAAaABwAAQANAAcAAAAaAB0AAQAcABIAAAAaAB4AAQALAAAAAAAaAB8AAQAcABQAAAAaACAAAQAFABUAAAAbACAAAQAOAAkAAAAbAB8AAQAdABQAAAAbAB4AAQAdABMAAAAbAB0AAQAdABIAAAAbABwAAQAOAAcAAAAbABsAAQAOAAYAAAAbABoAAQAbAA0AAAAbABkAAQAbAA0AAAAbABgAAQAbAAwAAAAbABcAAQASAAwAAAAbABYAAQAaAAsAAAAbABUAAQAVABYAAAAbABQAAQAVABYAAAAbABMAAQAVABYAAAAbABIAAQAVABYAAAAbABEAAQAFABEAAAAbABAAAQAVABYAAAAbAA8AAQAVABYAAAAbAA4AAQAVABYAAAAbAA0AAQAVABYAAAAbAAwAAQAVABYAAAAbAAsAAQAVABYAAAAcAAsAAQAOAAUAAAAcAAwAAQAOAAYAAAAcAA0AAQAOAAYAAAAcAA4AAQAOAAYAAAAcAA8AAQAOAAYAAAAcABAAAQAOAAYAAAAcABEAAQAOAAYAAAAcABIAAQAOAAYAAAAcABMAAQAOAAYAAAAcABQAAQAOAAYAAAAcABUAAQAOAAYAAAAcABYAAQAbAAsAAAAcABcAAQAbAAwAAAAcABgAAQAeAAwAAAAcABkAAQAQAAYAAAAcABoAAQAQAAYAAAAcABsAAQAQAAYAAAAcABwAAQAPAAgAAAAcAB0AAQAeABIAAAAcAB4AAQAeABMAAAAcAB8AAQAeABQAAAAcACAAAQAQAAYAAAAdACAAAQAQAAYAAAAdAB8AAQAQAAYAAAAdAB4AAQAQAAYAAAAdAB0AAQAQAAYAAAAdABwAAQAQAAYAAAAdABsAAQAQAAYAAAAdABoAAQAQAAYAAAAdABkAAQAQAAYAAAAdABgAAQAQAAYAAAAdABcAAQAcAAwAAAAdABYAAQAcAAsAAAAdABUAAQAQAAYAAAAdABQAAQAQAAYAAAAdABMAAQAQAAYAAAAdABIAAQAQAAYAAAAdABEAAQAQAAYAAAAdABAAAQAQAAYAAAAdAA8AAQAQAAYAAAAdAA4AAQAQAAYAAAAdAA0AAQAQAAYAAAAdAAwAAQAQAAYAAAAdAAsAAQAPAAUAAAAeAAsAAQAPAAUAAAAeAAwAAQAQAAYAAAAeAA0AAQAQAAYAAAAeAA4AAQAEABYAAAAeAA8AAQAQAAYAAAAeABAAAQAQAAYAAAAeABEAAQAQAAYAAAAeABIAAQADABcAAAAeABMAAQAQAAYAAAAeABQAAQAQAAYAAAAeABUAAQAQAAYAAAAeABYAAQAcAAsAAAAeABcAAQAcAAwAAAAeABgAAQAQAAYAAAAeABkAAQAQAAYAAAAeABoAAQAQAAYAAAAeABsAAQAQAAYAAAAeABwAAQAQAAYAAAAeAB0AAQAQAAYAAAAeAB4AAQAQAAYAAAAeAB8AAQAQAAYAAAAeACAAAQAQAAYAAAAfACAAAQAQAAYAAAAfAB8AAQAQAAYAAAAfAB4AAQAQAAYAAAAfAB0AAQAQAAYAAAAfABwAAQAQAAYAAAAfABsAAQAEABYAAAAfABoAAQAQAAYAAAAfABkAAQAEABYAAAAfABgAAQAQAAYAAAAfABcAAQAcAAwAAAAfABYAAQAcAAsAAAAfABUAAQAQAAYAAAAfABQAAQAQAAYAAAAgABQAAQAQAAYAAAAgABMAAQAQAAYAAAAgABIAAQAQAAYAAAAgABEAAQAQAAYAAAAgABAAAQAQAAYAAAAgAA8AAQAQAAYAAAAgAA4AAQAQAAYAAAAgAA0AAQADABcAAAAgAAwAAQAQAAYAAAAgAAsAAQAPAAUAAAAgAAoAAQADAA8AAAAhAAoAAQADAA8AAAAhAAsAAQAPAAUAAAAhAAwAAQAQAAYAAAAhAA0AAQAQAAYAAAAhAA4AAQAQAAYAAAAhAA8AAQAQAAYAAAAhABAAAQAQAAYAAAAhABEAAQAQAAYAAAAhABIAAQAQAAYAAAAhABMAAQAQAAYAAAAhABQAAQAEABYAAAAhABUAAQAQAAYAAAAgABUAAQAQAAYAAAAgABYAAQAcAAsAAAAgABcAAQAcAAwAAAAgABgAAQAQAAYAAAAgABkAAQAQAAYAAAAgABoAAQAQAAYAAAAgABsAAQAQAAYAAAAgABwAAQAQAAYAAAAgAB0AAQAQAAYAAAAgAB4AAQAQAAYAAAAgAB8AAQAQAAYAAAAgACAAAQAQAAYAAAAhACAAAQAQAAYAAAAhAB8AAQADABcAAAAhAB4AAQAQAAYAAAAhAB0AAQAQAAYAAAAhABwAAQAQAAYAAAAhABsAAQAQAAYAAAAhABoAAQAQAAYAAAAhABkAAQAQAAYAAAAhABgAAQAQAAYAAAAhABcAAQAcAAwAAAAhABYAAQAcAAsAAAAiABYAAQAcAAsAAAAiABUAAQAQAAYAAAAiABQAAQAQAAYAAAAiABMAAQAQAAYAAAAiABIAAQADABcAAAAiABEAAQAQAAYAAAAiABAAAQAQAAYAAAAiAA8AAQAQAAYAAAAiAA4AAQAQAAYAAAAiAA0AAQAQAAYAAAAiAAwAAQAQAAYAAAAiAAsAAQAPAAUAAAAiAAoAAQABAA8AAAAjAAoAAQADAA8AAAAjAAsAAQAPAAUAAAAjAAwAAQAQAAYAAAAjAA0AAQAQAAYAAAAjAA4AAQAQAAYAAAAjAA8AAQAQAAYAAAAjABAAAQAQAAYAAAAjABEAAQAQAAYAAAAjABIAAQAQAAYAAAAjABMAAQAQAAYAAAAjABQAAQAQAAYAAAAjABUAAQAQAAYAAAAjABYAAQAcAAsAAAAjABcAAQAcAAwAAAAiABcAAQAcAAwAAAAiABgAAQAEABYAAAAiABkAAQAEABYAAAAiABoAAQAQAAYAAAAiABsAAQADABcAAAAiABwAAQAQAAYAAAAiAB0AAQAEABYAAAAiAB4AAQAQAAYAAAAiAB8AAQAQAAYAAAAiACAAAQAQAAYAAAAjACAAAQAQAAYAAAAjAB8AAQAQAAYAAAAjAB4AAQAQAAYAAAAjAB0AAQAQAAYAAAAjABwAAQAQAAYAAAAjABsAAQAQAAYAAAAjABoAAQAQAAYAAAAjABkAAQAQAAYAAAAjABgAAQAQAAYAAAAkABgAAQAQAAYAAAAkABcAAQAcAAwAAAAkABYAAQAcAAsAAAAkABUAAQAQAAYAAAAkABQAAQAEABYAAAAkABMAAQAQAAYAAAAkABIAAQAQAAYAAAAkABEAAQAQAAYAAAAkABAAAQAQAAYAAAAkAA8AAQAQAAYAAAAkAA4AAQAEABYAAAAkAA0AAQAQAAYAAAAkAAwAAQAEABYAAAAkAAsAAQAPAAUAAAAkAAoAAQADAA8AAAAlAAoAAQADAA8AAAAlAAsAAQAPAAUAAAAlAAwAAQAQAAYAAAAlAA0AAQAQAAYAAAAlAA4AAQAQAAYAAAAlAA8AAQAQAAYAAAAlABAAAQAQAAYAAAAlABEAAQAQAAYAAAAlABIAAQAQAAYAAAAlABMAAQAQAAYAAAAlABQAAQAQAAYAAAAlABUAAQAQAAYAAAAlABYAAQAdAAsAAAAlABcAAQAcAAwAAAAlABgAAQAQAAYAAAAlABkAAQAQAAYAAAAkABkAAQAQAAYAAAAkABoAAQAQAAYAAAAkABsAAQAQAAYAAAAkABwAAQAQAAYAAAAkAB0AAQAQAAYAAAAkAB4AAQAQAAYAAAAkAB8AAQAQAAYAAAAkACAAAQAQAAYAAAAlACAAAQAQAAYAAAAlAB8AAQAQAAYAAAAlAB4AAQADABcAAAAlAB0AAQAQAAYAAAAlABwAAQAQAAYAAAAlABsAAQAEABYAAAAlABoAAQAQAAYAAAAmABoAAQAQAAYAAAAmABkAAQAQAAYAAAAmABgAAQAQAAYAAAAmABcAAQAeAAwAAAAmABYAAQAeAAsAAAAmABUAAQAQAAYAAAAmABQAAQAQAAYAAAAmABMAAQAQAAYAAAAmABIAAQAQAAYAAAAmABEAAQAEABYAAAAmABAAAQAQAAYAAAAmAA8AAQAQAAYAAAAmAA4AAQAQAAYAAAAmAA0AAQAQAAYAAAAmAAwAAQAQAAYAAAAmAAsAAQAPAAUAAAAmAAoAAQADAA8AAAAnAAoAAQADAA8AAAAnAAsAAQAPAAUAAAAnAAwAAQAQAAYAAAAnAA0AAQAQAAYAAAAnAA4AAQAQAAYAAAAnAA8AAQAQAAYAAAAnABAAAQAQAAYAAAAnABEAAQAQAAYAAAAnABIAAQAQAAYAAAAnABMAAQAQAAYAAAAnABQAAQADABcAAAAnABUAAQAQAAYAAAAnABYAAQAQAAYAAAAnABcAAQAQAAYAAAAnABgAAQAQAAYAAAAnABkAAQAQAAYAAAAnABoAAQAEABYAAAAnABsAAQAQAAYAAAAmABsAAQAQAAYAAAAmABwAAQAQAAYAAAAmAB0AAQAQAAYAAAAmAB4AAQAQAAYAAAAmAB8AAQAQAAYAAAAmACAAAQAQAAYAAAAnACAAAQAQAAYAAAAnAB8AAQAQAAYAAAAnAB4AAQAQAAYAAAAnAB0AAQAQAAYAAAAnABwAAQAQAAYAAAAoABwAAQAQAAYAAAAoABsAAQAQAAYAAAAoABoAAQAQAAYAAAAoABkAAQAQAAYAAAAoABgAAQAQAAYAAAAoABcAAQAQAAYAAAAoABYAAQAQAAYAAAAoABUAAQAQAAYAAAAoABQAAQAQAAYAAAAoABMAAQAQAAYAAAAoABIAAQAQAAYAAAAoABEAAQAQAAYAAAAoABAAAQAQAAYAAAAoAA8AAQAQAAYAAAAoAA4AAQAQAAYAAAAoAA0AAQAQAAYAAAAoAAwAAQADABcAAAAoAAsAAQAPAAUAAAAoAAoAAQADAA8AAAApAAoAAQADAA8AAAApAAsAAQARAAUAAAApAAwAAQAQAAYAAAApAA0AAQAQAAYAAAApAA4AAQAQAAYAAAApAA8AAQAQAAYAAAApABAAAQAQAAYAAAApABEAAQAQAAYAAAApABIAAQAQAAYAAAApABMAAQAQAAYAAAApABQAAQAQAAYAAAApABUAAQAQAAYAAAApABYAAQAQAAYAAAApABcAAQAQAAYAAAApABgAAQAQAAYAAAApABkAAQAQAAYAAAApABoAAQAQAAYAAAApABsAAQAQAAYAAAApABwAAQAQAAYAAAApAB0AAQAQAAYAAAAoAB0AAQAQAAYAAAAoAB4AAQAQAAYAAAAoAB8AAQAQAAYAAAAoACAAAQAQAAYAAAApACAAAQAZABMAAAApAB8AAQAZABIAAAApAB4AAQAfAA8AAAAqAB4AAQAfAA8AAAAqAB0AAQAEABYAAAAqABwAAQAQAAYAAAAqABsAAQAQAAYAAAAqABoAAQAQAAYAAAAqABkAAQAQAAYAAAAqABgAAQAXABEAAAAqABcAAQANAAwAAAAqABYAAQASAAUAAAAqABUAAQAFABEAAAAqABQAAQASAAUAAAAqABMAAQASAAUAAAAqABIAAQASAAUAAAAqABEAAQASAAUAAAAqABAAAQASAAUAAAAqAA8AAQASAAUAAAAqAA4AAQAFABEAAAAqAA0AAQASAAUAAAAqAAwAAQASAAUAAAAqAAsAAQASAAUAAAAqAAoAAQASAAQAAAArAAoAAQATAAQAAAArAAsAAQAGABYAAAArAAwAAQAGABcAAAArAA0AAQAGABgAAAArAA4AAQAGABYAAAArAA8AAQAGABcAAAArABAAAQAGABYAAAArABEAAQAGABcAAAArABIAAQAGABgAAAArABMAAQAGABYAAAArABQAAQAGABcAAAArABUAAQAGABgAAAArABYAAQATAAUAAAArABcAAQAbAA4AAAArABgAAQAFABAAAAArABkAAQAFABAAAAArABoAAQAFABEAAAArABsAAQAFABAAAAArABwAAQAFABAAAAArAB0AAQAFABIAAAArAB4AAQANAAcAAAArAB8AAQAbABIAAAAqAB8AAQAQAAYAAAAqACAAAQAaABMAAAArACAAAQAbABMAAAAsACAAAQAcABMAAAAsAB8AAQAcABIAAAAsAB4AAQAOAAcAAAAsAB0AAQAOAAYAAAAsABwAAQAOAAYAAAAsABsAAQAOAAYAAAAsABoAAQAOAAYAAAAsABkAAQAOAAYAAAAsABgAAQAOAAYAAAAsABcAAQAOAAQAAAAsABYAAQAHAA4AAAAsABUAAQAHAA4AAAAsABQAAQAHAA4AAAAsABMAAQAHAA4AAAAsABIAAQAHAA4AAAAsABEAAQAHAA4AAAAsABAAAQAHAA4AAAAsAA8AAQAHAA4AAAAsAA4AAQAHAA4AAAAsAA0AAQAHAA4AAAAsAAwAAQAHAA4AAAAsAAsAAQAHAA4AAAAsAAoAAQAMAA8AAAAtAAoAAQAKAA8AAAAtAAsAAQAHAA4AAAAtAAwAAQAHAA4AAAAtAA0AAQAHAA4AAAAtAA4AAQAHAA4AAAAtAA8AAQAHAA4AAAAtABAAAQAHAA4AAAAtABEAAQAHAA4AAAAtABIAAQAHAA4AAAAtABMAAQAHAA4AAAAtABQAAQAHAA4AAAAtABUAAQAHAA4AAAAtABYAAQAHAA4AAAAtABcAAQABAA8AAAAtABgAAQAcAAwAAAAtABkAAQAQAAYAAAAtABoAAQAEABYAAAAtABsAAQAQAAYAAAAtABwAAQAQAAYAAAAtAB0AAQAQAAYAAAAtAB4AAQAfAA8AAAAtAB8AAQAdABIAAAAtACAAAQAdABMAAAAuACAAAQAeABMAAAAuAB8AAQAeABIAAAAuAB4AAQAEAAcAAAAuAB0AAQAQAAYAAAAuABwAAQAQAAYAAAAuABsAAQAQAAYAAAAuABoAAQAQAAYAAAAuABkAAQAQAAYAAAAuABgAAQAcAAwAAAAuABcAAQAOAAQAAAAuABYAAQAHAA4AAAAuABUAAQAHAA4AAAAuABQAAQAHAA4AAAAuABMAAQAHAA4AAAAuABIAAQAHAA4AAAAuABEAAQAHAA4AAAAuABAAAQAHAA4AAAAuAA8AAQAHAA4AAAAuAA4AAQAHAA4AAAAuAA0AAQAHAA4AAAAuAAwAAQAHAA4AAAAuAAsAAQAHAA4AAAAuAAoAAQALAA8AAAAvAAoAAQAMAA8AAAAvAAsAAQAHAA4AAAAvAAwAAQAHAA4AAAAvAA0AAQAHAA4AAAAvAA4AAQAHAA4AAAAvAA8AAQAHAA4AAAAvABAAAQAHAA4AAAAvABEAAQAHAA4AAAAvABIAAQAHAA4AAAAvABMAAQAHAA4AAAAvABQAAQAHAA4AAAAvABUAAQAHAA4AAAAvABYAAQAHAA4AAAAvABcAAQAOAAQAAAAvABgAAQAcAAwAAAAvABkAAQAQAAYAAAAvABoAAQAQAAYAAAAvABsAAQADABcAAAAvABwAAQAQAAYAAAAvAB0AAQAQAAYAAAAvAB4AAQAQAAYAAAAvAB8AAQAQAAYAAAAvACAAAQAQAAYAAAAwACAAAQAQAAYAAAAwAB8AAQAQAAYAAAAwAB4AAQAQAAYAAAAwAB0AAQAQAAYAAAAwABwAAQAQAAYAAAAwABsAAQAQAAYAAAAwABoAAQAQAAYAAAAwABkAAQAQAAYAAAAwABgAAQAcAAwAAAAwABcAAQAOAAQAAAAwABYAAQAHAA4AAAAwABUAAQAHAA4AAAAwABQAAQAHAA4AAAAwABMAAQAHAA4AAAAwABIAAQAHAA4AAAAwABEAAQAHAA4AAAAwABAAAQAHAA4AAAAwAA8AAQAHAA4AAAAwAA4AAQAHAA4AAAAwAA0AAQAHAA4AAAAwAAwAAQAHAA4AAAAwAAsAAQAHAA4AAAAwAAoAAQAKAA8AAAAxAAoAAQALAA8AAAAxAAsAAQAYAAMAAAAxAAwAAQAHAA4AAAAxAA0AAQAHAA4AAAAxAA4AAQAHAA4AAAAxAA8AAQAHAA4AAAAxABAAAQAHAA4AAAAxABEAAQAYAAMAAAAxABIAAQAHAA4AAAAxABMAAQAHAA4AAAAxABQAAQAHAA4AAAAxABUAAQAHAA4AAAAxABYAAQAHAA4AAAAxABcAAQAOAAQAAAAxABgAAQAcAAwAAAAxABkAAQAQAAYAAAAxABoAAQAQAAYAAAAxABsAAQAEABYAAAAxABwAAQAQAAYAAAAxAB0AAQAQAAYAAAAxAB4AAQAQAAYAAAAxAB8AAQAQAAYAAAAxACAAAQAQAAYAAAAyACAAAQAQAAYAAAAyAB8AAQAQAAYAAAAyAB4AAQAQAAYAAAAyAB0AAQAQAAYAAAAyABwAAQAQAAYAAAAyABsAAQAQAAYAAAAyABoAAQAQAAYAAAAyABkAAQAQAAYAAAAyABgAAQAcAAwAAAAyABcAAQAOAAQAAAAyABYAAQAHAA4AAAAyABUAAQAHAA4AAAAyABQAAQAHAA4AAAAyABMAAQAHAA4AAAAyABIAAQAHAA4AAAAyABEAAQAHAA4AAAAyABAAAQAHAA4AAAAyAA8AAQAHAA4AAAAyAA4AAQAHAA4AAAAyAA0AAQAHAA4AAAAyAAwAAQAHAA4AAAAyAAsAAQAKAA8AAAAyAAoAAQAKAA4AAAAzAAoAAQALAA4AAAAzAAsAAQALAA8AAAAzAAwAAQAHAA4AAAAzAA0AAQAHAA4AAAAzAA4AAQAHAA4AAAAzAA8AAQAHAA4AAAAzABAAAQAHAA4AAAAzABEAAQAHAA4AAAAzABIAAQAHAA4AAAAzABMAAQAHAA4AAAAzABQAAQAHAA4AAAAzABUAAQAHAA4AAAAzABYAAQAHAA4AAAAzABcAAQAOAAQAAAAzABgAAQAcAAwAAAAzABkAAQAQAAYAAAAzABoAAQAQAAYAAAAzABsAAQAQAAYAAAAzABwAAQAQAAYAAAAzAB0AAQAEABYAAAAzAB4AAQAQAAYAAAAzAB8AAQAQAAYAAAAzACAAAQAQAAYAAAA0ACAAAQAQAAYAAAA0AB8AAQAQAAYAAAA0AB4AAQAQAAYAAAA0AB0AAQAQAAYAAAA0ABwAAQAQAAYAAAA0ABsAAQAQAAYAAAA0ABoAAQAQAAYAAAA0ABkAAQAQAAYAAAA0ABgAAQAcAAwAAAA0ABcAAQAOAAQAAAA0ABYAAQAHAA4AAAA0ABUAAQAHAA4AAAA0ABQAAQAHAA4AAAA0ABMAAQAHAA4AAAA0ABIAAQAHAA4AAAA0ABEAAQAHAA4AAAA0ABAAAQAHAA4AAAA0AA8AAQAHAA4AAAA0AA4AAQAHAA4AAAA0AA0AAQAHAA4AAAA0AAwAAQAHAA4AAAA0AAsAAQAMAA8AAAA0AAoAAQAMAA4AAAA1AAoAAQAKAA4AAAA1AAsAAQAKAA8AAAA1AAwAAQAKAA0AAAA1AA0AAQAKAA4AAAA1AA4AAQAKAA8AAAA1AA8AAQAKAA0AAAA1ABAAAQAKAA4AAAA1ABEAAQAKAA8AAAA1ABIAAQAKAA0AAAA1ABMAAQAKAA4AAAA1ABQAAQAKAA8AAAA1ABUAAQAKAA0AAAA1ABYAAQAKAA4AAAA1ABcAAQAOAAQAAAA1ABgAAQAcAAwAAAA1ABkAAQAQAAYAAAA1ABoAAQADABcAAAA1ABsAAQAQAAYAAAA1ABwAAQAQAAYAAAA1AB0AAQAQAAYAAAA1AB4AAQAQAAYAAAA1AB8AAQAQAAYAAAA1ACAAAQAQAAYAAAA2ACAAAQAQAAYAAAA2AB8AAQAEABYAAAA2AB4AAQADABcAAAA2AB0AAQAQAAYAAAA2ABwAAQAQAAYAAAA2ABsAAQAQAAYAAAA2ABoAAQAQAAYAAAA2ABkAAQAQAAYAAAA2ABgAAQAcAAwAAAA2ABcAAQAOAAQAAAA2ABYAAQALAA4AAAAPAAgAAQALAA4AAAAQAAgAAQAMAA4AAAARAAgAAQAKAA4AAAASAAgAAQALAA4AAAATAAgAAQAMAA4AAAAUAAgAAQAKAA4AAAAMAAgAAQALAA8AAAANAAgAAQAMAA8AAAAOAAgAAQAKAA4AAAAVAAgAAQALAA4AAAAWAAgAAQAMAA4AAAAXAAgAAQAKAA4AAAAYAAgAAQALAA4AAAAZAAgAAQAMAA4AAAAaAAgAAQAKAA4AAAAbAAgAAQALAA4AAAAcAAgAAQAMAA4AAAAdAAgAAQAKAA4AAAAeAAgAAQALAA4AAAAfAAgAAQAMAA4AAAAgAAgAAQAKAA4AAAAhAAgAAQALAA4AAAAiAAgAAQAMAA4AAAAjAAgAAQAKAA8AAAAkAAgAAQALAA8AAAAlAAgAAQAMAA8AAAAmAAgAAQAKAA8AAAAnAAgAAQALAA8AAAAoAAgAAQAMAA8AAAApAAgAAQAKAA8AAAAqAAgAAQALAA8AAAArAAgAAQAMAA8AAAAsAAgAAQAKAA8AAAAtAAgAAQALAA8AAAAuAAgAAQAMAA8AAAAvAAgAAQAKAA8AAAAwAAgAAQALAA8AAAAxAAgAAQAMAA8AAAAyAAgAAQAKAA8AAAAyAAYAAQAKAA8AAAAyAAcAAQAKAA4AAAAzAAYAAQALAA8AAAAzAAcAAQALAA4AAAAzAAgAAQALAA8AAAA0AAYAAQAMAA8AAAA0AAcAAQAMAA4AAAA0AAgAAQAMAA8AAAAvAAYAAQAKAA8AAAAvAAcAAQAKAA4AAAAwAAYAAQALAA8AAAAwAAcAAQALAA4AAAAxAAYAAQAMAA8AAAAxAAcAAQAMAA4AAAAsAAYAAQAKAA8AAAAsAAcAAQAKAA4AAAAtAAYAAQALAA8AAAAtAAcAAQALAA4AAAAuAAYAAQAMAA8AAAAuAAcAAQAMAA4AAAApAAYAAQAKAA8AAAApAAcAAQAKAA4AAAAqAAYAAQALAA8AAAAqAAcAAQALAA4AAAArAAYAAQAMAA8AAAArAAcAAQAMAA4AAAAmAAYAAQAKAA8AAAAmAAcAAQAKAA4AAAAnAAYAAQALAA8AAAAnAAcAAQALAA4AAAAoAAYAAQAMAA8AAAAoAAcAAQAMAA4AAAAjAAYAAQAKAA8AAAAjAAcAAQAKAA4AAAAkAAYAAQALAA8AAAAkAAcAAQALAA4AAAAlAAYAAQAMAA8AAAAlAAcAAQAMAA4AAAAgAAYAAQAKAA8AAAAgAAcAAQAKAA0AAAAhAAYAAQALAA8AAAAhAAcAAQALAA0AAAAiAAYAAQAMAA8AAAAiAAcAAQAMAA0AAAAdAAYAAQAKAA8AAAAdAAcAAQAKAA0AAAAeAAYAAQALAA8AAAAeAAcAAQALAA0AAAAfAAYAAQAMAA8AAAAfAAcAAQAMAA0AAAAaAAYAAQAKAA8AAAAaAAcAAQAKAA0AAAAbAAYAAQALAA8AAAAbAAcAAQALAA0AAAAcAAYAAQAMAA8AAAAcAAcAAQAMAA0AAAAXAAYAAQAKAA8AAAAXAAcAAQAKAA0AAAAYAAYAAQALAA8AAAAYAAcAAQALAA0AAAAZAAYAAQAMAA8AAAAZAAcAAQAMAA0AAAAUAAYAAQAKAA8AAAAUAAcAAQAKAA0AAAAVAAYAAQALAA8AAAAVAAcAAQALAA0AAAAWAAYAAQAMAA8AAAAWAAcAAQAMAA0AAAARAAYAAQAKAA8AAAARAAcAAQAKAA0AAAASAAYAAQALAA8AAAASAAcAAQALAA0AAAATAAYAAQAMAA8AAAATAAcAAQAMAA0AAAAOAAYAAQAKAA8AAAAOAAcAAQAKAA0AAAAPAAYAAQALAA8AAAAPAAcAAQALAA0AAAAQAAYAAQAMAA8AAAAQAAcAAQAMAA0AAAALAAYAAQAKAA8AAAALAAcAAQAKAA4AAAALAAgAAQAKAA8AAAAMAAYAAQALAA8AAAAMAAcAAQALAA4AAAANAAYAAQAMAA8AAAANAAcAAQAMAA4AAAAIAAYAAQAKAA8AAAAIAAcAAQAKAA4AAAAIAAgAAQAKAA8AAAAJAAYAAQALAA8AAAAJAAcAAQALAA4AAAAJAAgAAQALAA8AAAAKAAYAAQAMAA8AAAAKAAcAAQAMAA4AAAAKAAgAAQAMAA8AAAAIAAkAAQAKAA0AAAAIAAoAAQAKAA4AAAAIAAsAAQAKAA8AAAAIAAwAAQAKAA0AAAAIAA0AAQAKAA4AAAAIAA4AAQAKAA8AAAAIAA8AAQAKAA0AAAAIABAAAQAKAA4AAAAIABEAAQAKAA8AAAAIABIAAQAKAA0AAAAIABMAAQAKAA4AAAAIABQAAQAKAA8AAAAIABUAAQAKAA0AAAAIABYAAQAKAA4AAAAIABcAAQAKAA8AAAAIABgAAQAKAA0AAAAIABkAAQAKAA4AAAAIABoAAQAKAA8AAAAIABsAAQAKAA0AAAAIABwAAQAKAA4AAAAIAB0AAQAKAA8AAAAIAB4AAQAKAA0AAAAIAB8AAQAKAA4AAAAIACAAAQAKAA8AAAAIACEAAQAKAA0AAAAIACIAAQAYAAMAAAAIACMAAQAKAA8AAAAJACIAAQALAA4AAAAJACMAAQALAA8AAAAKACIAAQAMAA4AAAAKACMAAQAMAA8AAAALACIAAQAVABYAAAALACMAAQAVABcAAAAMACIAAQACAAcAAAAMACMAAQAAAAkAAAANACIAAQAQAAYAAAANACMAAQAAAAkAAAAOACIAAQAQAAYAAAAOACMAAQAAAAkAAAAPACIAAQAQAAYAAAAPACMAAQABAA8AAAAQACIAAQAQAAYAAAAQACMAAQAAAAkAAAARACIAAQAQAAYAAAARACMAAQAAAAkAAAASACIAAQAQAAYAAAASACMAAQAAAAkAAAATACIAAQAQAAYAAAATACMAAQAAAAkAAAAUACIAAQAQAAYAAAAUACMAAQAAAAkAAAAVACIAAQAQAAYAAAAVACMAAQAAAAkAAAAWACIAAQAQAAYAAAAWACMAAQAAAAkAAAAXACIAAQAQAAYAAAAXACMAAQABAA8AAAAYACIAAQAQAAYAAAAYACMAAQAAAAkAAAAZACIAAQAQAAYAAAAZACMAAQAAAAkAAAAaACIAAQAFABcAAAAaACMAAQAbABAAAAAbACIAAQAOAAYAAAAbACMAAQAFAA8AAAAcACIAAQAQAAYAAAAcACMAAQAbAA0AAAAdACIAAQAQAAYAAAAdACMAAQAQAAYAAAAeACIAAQAQAAYAAAAeACMAAQAQAAYAAAAfACIAAQAQAAYAAAAfACMAAQAQAAYAAAAgACIAAQAQAAYAAAAgACMAAQADABcAAAAhACIAAQAQAAYAAAAhACMAAQAQAAYAAAAiACIAAQAQAAYAAAAiACMAAQAQAAYAAAAjACIAAQAQAAYAAAAjACMAAQAQAAYAAAAkACIAAQAQAAYAAAAkACMAAQAQAAYAAAAlACIAAQAQAAYAAAAlACMAAQAQAAYAAAAmACIAAQAQAAYAAAAmACMAAQAQAAYAAAAnACIAAQAEABYAAAAnACMAAQAQAAYAAAAoACIAAQAQAAYAAAAoACMAAQAQAAYAAAApACIAAQAQAAYAAAApACMAAQAQAAYAAAAqACIAAQAQAAYAAAAqACMAAQAFAAkAAAArACIAAQAFABUAAAArACMAAQAbABAAAAAsACIAAQAOAAkAAAAsACMAAQABAA8AAAAtACIAAQAQAAYAAAAtACMAAQAAAAkAAAAuACIAAQAQAAYAAAAuACMAAQAAAAkAAAAvACIAAQAQAAYAAAAvACMAAQAAAAkAAAAwACIAAQAQAAYAAAAwACMAAQAAAAkAAAAxACIAAQAQAAYAAAAxACMAAQAAAAkAAAAyACIAAQAQAAYAAAAyACMAAQABAA8AAAAzACIAAQAQAAYAAAAzACMAAQAAAAkAAAA0ACIAAQAQAAYAAAA0ACMAAQAAAAkAAAA1ACIAAQAQAAYAAAA1ACMAAQAAAAkAAAA2ACIAAQAQAAYAAAA2ACMAAQAAAAkAAAA3ACIAAQAQAAYAAAA3ACMAAQABAA8AAAA4ACEAAQAQAAYAAAA4ACIAAQAQAAYAAAA4ACMAAQAAAAkAAAA5ACEAAQAQAAYAAAA5ACIAAQAQAAYAAAA5ACMAAQAAAAkAAAA6ACEAAQASAAUAAAA6ACIAAQASAAUAAAA6ACMAAQASAAwAAAA4AB4AAQAQAAYAAAA4AB8AAQAQAAYAAAA4ACAAAQAQAAYAAAA5AB4AAQAQAAYAAAA5AB8AAQAQAAYAAAA5ACAAAQAQAAYAAAA6AB4AAQASAAUAAAA6AB8AAQASAAUAAAA6ACAAAQASAAUAAAA4ABsAAQAQAAYAAAA4ABwAAQAQAAYAAAA4AB0AAQAQAAYAAAA5ABsAAQAQAAYAAAA5ABwAAQAQAAYAAAA5AB0AAQAQAAYAAAA6ABsAAQASAAUAAAA6ABwAAQASAAUAAAA6AB0AAQASAAUAAAA4ABgAAQAcAAwAAAA4ABkAAQAQAAYAAAA4ABoAAQAQAAYAAAA5ABgAAQAEABAAAAA5ABkAAQAQAAYAAAA5ABoAAQAQAAYAAAA6ABgAAQASAAUAAAA6ABkAAQAFABEAAAA6ABoAAQASAAUAAAA4ABUAAQAKAA0AAAA4ABYAAQAKAA4AAAA4ABcAAQAOAAQAAAA5ABUAAQALAA0AAAA5ABYAAQALAA4AAAA5ABcAAQAOAAQAAAA6ABUAAQAMAA0AAAA6ABYAAQAMAA4AAAA6ABcAAQASAAQAAAA4ABIAAQAKAA0AAAA4ABMAAQAKAA4AAAA4ABQAAQAKAA8AAAA5ABIAAQALAA0AAAA5ABMAAQALAA4AAAA5ABQAAQALAA8AAAA6ABIAAQAMAA0AAAA6ABMAAQAMAA4AAAA6ABQAAQAMAA8AAAA4AA8AAQAKAA0AAAA4ABAAAQAKAA4AAAA4ABEAAQAKAA8AAAA5AA8AAQALAA0AAAA5ABAAAQALAA4AAAA5ABEAAQALAA8AAAA6AA8AAQAMAA0AAAA6ABAAAQAMAA4AAAA6ABEAAQAMAA8AAAA4AAwAAQAKAA0AAAA4AA0AAQAKAA4AAAA4AA4AAQAKAA8AAAA5AAwAAQALAA0AAAA5AA0AAQALAA4AAAA5AA4AAQALAA8AAAA6AAwAAQAMAA0AAAA6AA0AAQAMAA4AAAA6AA4AAQAMAA8AAAA4AAkAAQAKAA4AAAA4AAoAAQAKAA8AAAA4AAsAAQAKAA8AAAA5AAkAAQALAA4AAAA5AAoAAQALAA8AAAA5AAsAAQALAA8AAAA6AAkAAQAMAA4AAAA6AAoAAQAMAA8AAAA6AAsAAQAMAA8AAAA4AAYAAQAKAA8AAAA4AAcAAQAKAA8AAAA4AAgAAQAKAA0AAAA5AAYAAQALAA8AAAA5AAcAAQALAA8AAAA5AAgAAQALAA0AAAA6AAYAAQAKAA8AAAA6AAcAAQAMAA8AAAA6AAgAAQAMAA0AAAA1AAYAAQAKAA8AAAA1AAcAAQAKAA4AAAA1AAgAAQAKAA8AAAA2AAYAAQALAA8AAAA2AAcAAQALAA4AAAA2AAgAAQALAA8AAAA3AAYAAQAMAA8AAAA3AAcAAQAMAA4AAAA3AAgAAQAMAA8AAAA3AAkAAQAMAA0AAAA3AAoAAQAMAA4AAAA3AAsAAQAMAA8AAAA3AAwAAQAMAA0AAAA3AA0AAQAMAA4AAAA3AA4AAQAMAA8AAAA3AA8AAQAMAA0AAAA3ABAAAQAYAAMAAAA3ABEAAQAMAA8AAAA3ABIAAQAMAA0AAAA3ABMAAQAMAA4AAAA3ABQAAQAMAA8AAAA3ABUAAQAMAA0AAAAbACQAAQAaAAsAAAAbACUAAQAFABEAAAAbACYAAQAVABYAAAAbACcAAQAVABYAAAAbACgAAQAVABYAAAAbACkAAQAVABYAAAAbACoAAQAVABYAAAAbACsAAQAVABYAAAAbACwAAQAVABYAAAAbAC0AAQAFABEAAAAbAC4AAQAVABYAAAAbAC8AAQAVABYAAAAbADAAAQANAAwAAAAcACQAAQAbAAsAAAAcACUAAQAbAAwAAAAcACYAAQAbAA0AAAAcACcAAQAbAA0AAAAcACgAAQAbAA0AAAAcACkAAQAbAA0AAAAcACoAAQAbAA0AAAAcACsAAQAbAA0AAAAcACwAAQAbAA0AAAAcAC0AAQAbAA0AAAAcAC4AAQAbAA0AAAAcAC8AAQAbAA0AAAAcADAAAQAAAAkAAAAdACQAAQAcAAsAAAAdACUAAQAcAAwAAAAdACYAAQAQAAYAAAAdACcAAQADABcAAAAdACgAAQAQAAYAAAAdACkAAQAQAAYAAAAdACoAAQAQAAYAAAAdACsAAQAQAAYAAAAdACwAAQAQAAYAAAAdAC0AAQAQAAYAAAAdAC4AAQAQAAYAAAAdAC8AAQAQAAYAAAAdADAAAQAAAAkAAAAeACQAAQAcAAsAAAAeACUAAQAcAAwAAAAeACYAAQAQAAYAAAAeACcAAQAQAAYAAAAeACgAAQAQAAYAAAAeACkAAQAQAAYAAAAeACoAAQAQAAYAAAAeACsAAQAQAAYAAAAeACwAAQAQAAYAAAAeAC0AAQAQAAYAAAAeAC4AAQAQAAYAAAAeAC8AAQAQAAYAAAAeADAAAQABAA8AAAAfACQAAQAcAAsAAAAfACUAAQAcAAwAAAAfACYAAQAQAAYAAAAfACcAAQAQAAYAAAAfACgAAQAQAAYAAAAfACkAAQAQAAYAAAAfACoAAQAQAAYAAAAfACsAAQADABcAAAAfACwAAQAQAAYAAAAfAC0AAQAQAAYAAAAfAC4AAQAEABYAAAAfAC8AAQAQAAYAAAAfADAAAQAAAAkAAAAgACQAAQAcAAsAAAAgACUAAQAcAAwAAAAgACYAAQAQAAYAAAAgACcAAQAQAAYAAAAgACgAAQAEABYAAAAgACkAAQAQAAYAAAAgACoAAQAQAAYAAAAgACsAAQAQAAYAAAAgACwAAQAQAAYAAAAgAC0AAQAQAAYAAAAgAC4AAQAQAAYAAAAgAC8AAQAQAAYAAAAgADAAAQAAAAkAAAAhACQAAQAcAAsAAAAhACUAAQAcAAwAAAAhACYAAQAQAAYAAAAhACcAAQAQAAYAAAAhACgAAQAQAAYAAAAhACkAAQAQAAYAAAAhACoAAQAQAAYAAAAhACsAAQAQAAYAAAAhACwAAQAQAAYAAAAhAC0AAQAQAAYAAAAhAC4AAQAQAAYAAAAhAC8AAQAQAAYAAAAhADAAAQAAAAkAAAAiACQAAQAcAAsAAAAiACUAAQAcAAwAAAAiACYAAQAQAAYAAAAiACcAAQAQAAYAAAAiACgAAQADABcAAAAiACkAAQAQAAYAAAAiACoAAQAEABYAAAAiACsAAQAQAAYAAAAiACwAAQAQAAYAAAAiAC0AAQAQAAYAAAAiAC4AAQADABcAAAAiAC8AAQAQAAYAAAAiADAAAQAAAAkAAAAjACQAAQAcAAsAAAAjACUAAQAcAAwAAAAjACYAAQAQAAYAAAAjACcAAQAQAAYAAAAjACgAAQAQAAYAAAAjACkAAQAQAAYAAAAjACoAAQAQAAYAAAAjACsAAQAQAAYAAAAjACwAAQAQAAYAAAAjAC0AAQAQAAYAAAAjAC4AAQAQAAYAAAAjAC8AAQAQAAYAAAAjADAAAQAAAAkAAAAkACQAAQAcAAsAAAAkACUAAQAcAAwAAAAkACYAAQAQAAYAAAAkACcAAQAQAAYAAAAkACgAAQAQAAYAAAAkACkAAQAQAAYAAAAkACoAAQAQAAYAAAAkACsAAQAQAAYAAAAkACwAAQAQAAYAAAAkAC0AAQAQAAYAAAAkAC4AAQAQAAYAAAAkAC8AAQAQAAYAAAAkADAAAQABAA8AAAAlACQAAQAdAAsAAAAlACUAAQAcAAwAAAAlACYAAQAQAAYAAAAlACcAAQAQAAYAAAAlACgAAQAQAAYAAAAlACkAAQAQAAYAAAAlACoAAQAQAAYAAAAlACsAAQAQAAYAAAAlACwAAQAQAAYAAAAlAC0AAQAQAAYAAAAlAC4AAQAQAAYAAAAlAC8AAQAQAAYAAAAlADAAAQAAAAkAAAAmACQAAQAeAAsAAAAmACUAAQAeAAwAAAAmACYAAQAQAAYAAAAmACcAAQADABcAAAAmACgAAQAQAAYAAAAmACkAAQAQAAYAAAAmACoAAQAQAAYAAAAmACsAAQAEABYAAAAmACwAAQAEABYAAAAmAC0AAQAQAAYAAAAmAC4AAQAQAAYAAAAmAC8AAQAQAAYAAAAmADAAAQAAAAkAAAAnACQAAQAQAAYAAAAnACUAAQAQAAYAAAAnACYAAQAQAAYAAAAnACcAAQAQAAYAAAAnACgAAQAQAAYAAAAnACkAAQAQAAYAAAAnACoAAQAQAAYAAAAnACsAAQAQAAYAAAAnACwAAQAQAAYAAAAnAC0AAQADABcAAAAnAC4AAQAQAAYAAAAnAC8AAQAQAAYAAAAnADAAAQAAAAkAAAAoACQAAQAQAAYAAAAoACUAAQAQAAYAAAAoACYAAQAQAAYAAAAoACcAAQAQAAYAAAAoACgAAQAQAAYAAAAoACkAAQAQAAYAAAAoACoAAQAQAAYAAAAoACsAAQAQAAYAAAAoACwAAQAQAAYAAAAoAC0AAQAQAAYAAAAoAC4AAQAQAAYAAAAoAC8AAQAQAAYAAAAoADAAAQAAAAkAAAApACQAAQAEAAMAAAApACUAAQAEAAQAAAApACYAAQAQAAYAAAApACcAAQAQAAYAAAApACgAAQAQAAYAAAApACkAAQAQAAYAAAApACoAAQAQAAYAAAApACsAAQAQAAYAAAApACwAAQAQAAYAAAApAC0AAQAQAAYAAAApAC4AAQAQAAYAAAApAC8AAQAQAAYAAAApADAAAQAAAAkAAAAqACQAAQAFAAMAAAAqACUAAQAFAAQAAAAqACYAAQAFAAUAAAAqACcAAQAFABEAAAAqACgAAQAFABAAAAAqACkAAQAFABAAAAAqACoAAQAFABAAAAAqACsAAQAFABEAAAAqACwAAQAFABAAAAAqAC0AAQAFABAAAAAqAC4AAQAFABAAAAAqAC8AAQAFABAAAAAqADAAAQASAAwAAAA7ABcAAQATAAQAAAA7ABgAAQATAAUAAAA7ABkAAQATAAUAAAA8ABcAAQALAA0AAAA8ABgAAQALAA4AAAA8ABkAAQALAA8AAAA9ABcAAQAMAA0AAAA9ABgAAQAMAA4AAAA9ABkAAQAMAA8AAAA7ABQAAQAKAA0AAAA7ABUAAQAKAA4AAAA7ABYAAQAKAA8AAAA8ABQAAQALAA0AAAA8ABUAAQALAA4AAAA8ABYAAQALAA8AAAA9ABQAAQAMAA0AAAA9ABUAAQAMAA4AAAA9ABYAAQAMAA8AAAA7ABEAAQAKAA0AAAA7ABIAAQAKAA4AAAA7ABMAAQAKAA8AAAA8ABEAAQALAA0AAAA8ABIAAQALAA4AAAA8ABMAAQALAA8AAAA9ABEAAQAMAA0AAAA9ABIAAQAMAA4AAAA9ABMAAQAMAA8AAAA7AA4AAQAKAA0AAAA7AA8AAQAKAA4AAAA7ABAAAQAKAA8AAAA8AA4AAQALAA0AAAA8AA8AAQALAA4AAAA8ABAAAQALAA8AAAA9AA4AAQAMAA0AAAA9AA8AAQAMAA4AAAA9ABAAAQAMAA8AAAA7AAsAAQAKAA0AAAA7AAwAAQAKAA4AAAA7AA0AAQAKAA8AAAA8AAsAAQALAA0AAAA8AAwAAQALAA4AAAA8AA0AAQALAA8AAAA9AAsAAQAMAA0AAAA9AAwAAQAMAA4AAAA9AA0AAQAMAA8AAAA7AAgAAQAKAA0AAAA7AAkAAQAKAA4AAAA7AAoAAQAKAA8AAAA8AAgAAQALAA0AAAA8AAkAAQALAA4AAAA8AAoAAQALAA8AAAA9AAgAAQAMAA0AAAA9AAkAAQAMAA4AAAA9AAoAAQAMAA8AAAA4AAUAAQAKAA4AAAA5AAUAAQALAA4AAAA6AAUAAQAKAA4AAAA7AAUAAQALAA4AAAA7AAYAAQALAA8AAAA7AAcAAQAKAA8AAAA8AAUAAQAMAA4AAAA8AAYAAQAMAA8AAAA8AAcAAQALAA8AAAA9AAUAAQAKAA4AAAA9AAYAAQAKAA8AAAA9AAcAAQAMAA8AAAA+AAUAAQALAA4AAAA+AAYAAQALAA8AAAA+AAcAAQAKAA8AAAA/AAUAAQAMAA4AAAA/AAYAAQAMAA8AAAA/AAcAAQALAA8AAABAAAUAAQAKAA4AAABAAAYAAQAKAA8AAABAAAcAAQAMAA8AAABBAAUAAQAKAA4AAABBAAYAAQAKAA8AAABBAAcAAQAKAA8AAABCAAUAAQALAA4AAABCAAYAAQALAA8AAABCAAcAAQALAA8AAABDAAUAAQAMAA4AAABDAAYAAQAMAA8AAABDAAcAAQAMAA8AAAA+AAgAAQAKAA0AAAA+AAkAAQAKAA4AAAA+AAoAAQAKAA8AAAA/AAgAAQALAA0AAAA/AAkAAQALAA4AAAA/AAoAAQALAA8AAABAAAgAAQAMAA0AAABAAAkAAQAMAA4AAABAAAoAAQAMAA8AAAA+AAsAAQAKAA0AAAA+AAwAAQAKAA4AAAA+AA0AAQAKAA8AAAA/AAsAAQALAA0AAAA/AAwAAQALAA4AAAA/AA0AAQALAA8AAABAAAsAAQAMAA0AAABAAAwAAQAMAA4AAABAAA0AAQAMAA8AAABBAAgAAQAKAA0AAABBAAkAAQAKAA4AAABBAAoAAQAKAA8AAABCAAgAAQALAA0AAABCAAkAAQALAA4AAABCAAoAAQALAA8AAABDAAgAAQAMAA0AAABDAAkAAQAMAA4AAABDAAoAAQAMAA8AAABBAAsAAQAKAA0AAABBAAwAAQAKAA4AAABBAA0AAQAKAA8AAABCAAsAAQALAA0AAABCAAwAAQALAA4AAABCAA0AAQALAA8AAABDAAsAAQAMAA0AAABDAAwAAQAMAA4AAABDAA0AAQAMAA8AAABBAA4AAQAKAA0AAABBAA8AAQAKAA4AAABBABAAAQAKAA8AAABCAA4AAQALAA0AAABCAA8AAQALAA4AAABCABAAAQALAA8AAABDAA4AAQAMAA0AAABDAA8AAQAMAA4AAABDABAAAQAMAA8AAAA+AA4AAQAKAA0AAAA+AA8AAQAKAA4AAAA+ABAAAQAKAA8AAAA/AA4AAQALAA0AAAA/AA8AAQALAA4AAAA/ABAAAQALAA8AAABAAA4AAQAMAA0AAABAAA8AAQAMAA4AAABAABAAAQAMAA8AAAA+ABEAAQAKAA0AAAA+ABIAAQAKAA4AAAA+ABMAAQAKAA8AAAA/ABEAAQALAA0AAAA/ABIAAQALAA4AAAA/ABMAAQALAA8AAABAABEAAQAMAA0AAABAABIAAQAMAA4AAABAABMAAQAMAA8AAAA+ABQAAQAKAA0AAAA+ABUAAQAKAA4AAAA+ABYAAQAKAA8AAAA/ABQAAQALAA0AAAA/ABUAAQALAA4AAAA/ABYAAQALAA8AAABAABQAAQAMAA0AAABAABUAAQAMAA4AAABAABYAAQAMAA8AAAA+ABcAAQAKAA0AAAA+ABgAAQAKAA4AAAA+ABkAAQAKAA8AAAA/ABcAAQALAA0AAAA/ABgAAQALAA4AAAA/ABkAAQALAA8AAABAABcAAQAMAA0AAABAABgAAQAMAA4AAABAABkAAQAMAA8AAABBABEAAQAKAA0AAABBABIAAQAKAA4AAABBABMAAQAKAA8AAABCABEAAQALAA0AAABCABIAAQALAA4AAABCABMAAQALAA8AAABDABEAAQAMAA0AAABDABIAAQAMAA4AAABDABMAAQAMAA8AAABBABQAAQAKAA0AAABBABUAAQAKAA4AAABBABYAAQAKAA8AAABCABQAAQALAA0AAABCABUAAQALAA4AAABCABYAAQALAA8AAABDABQAAQAMAA0AAABDABUAAQAMAA4AAABDABYAAQAMAA8AAABBABcAAQAKAA0AAABBABgAAQAKAA4AAABBABkAAQAKAA8AAABCABcAAQALAA0AAABCABgAAQALAA4AAABCABkAAQALAA8AAABDABcAAQAMAA0AAABDABgAAQAMAA4AAABDABkAAQAMAA8AAABBABoAAQAKAA0AAABBABsAAQAKAA4AAABBABwAAQAKAA8AAABCABoAAQALAA0AAABCABsAAQALAA4AAABCABwAAQALAA8AAABDABoAAQAMAA0AAABDABsAAQAMAA4AAABDABwAAQAMAA8AAAA+ABoAAQAKAA0AAAA+ABsAAQAKAA4AAAA+ABwAAQAKAA8AAAA/ABoAAQALAA0AAAA/ABsAAQALAA4AAAA/ABwAAQALAA8AAABAABoAAQAMAA0AAABAABsAAQAMAA4AAABAABwAAQAMAA8AAAA+AB0AAQAKAA0AAAA+AB4AAQAKAA4AAAA+AB8AAQAKAA8AAAA/AB0AAQALAA0AAAA/AB4AAQALAA4AAAA/AB8AAQALAA8AAABAAB0AAQAMAA0AAABAAB4AAQAMAA4AAABAAB8AAQAMAA8AAAA7AB0AAQATAAUAAAA7AB4AAQATAAUAAAA7AB8AAQATAAUAAAA8AB0AAQALAA0AAAA8AB4AAQALAA4AAAA8AB8AAQALAA8AAAA9AB0AAQAMAA0AAAA9AB4AAQAMAA4AAAA9AB8AAQAMAA8AAAA7ABoAAQATAAUAAAA7ABsAAQATAAUAAAA7ABwAAQATAAUAAAA8ABoAAQALAA0AAAA8ABsAAQALAA4AAAA8ABwAAQALAA8AAAA9ABoAAQAMAA0AAAA9ABsAAQAMAA4AAAA9ABwAAQAMAA8AAAA7ACAAAQATAAUAAAA7ACEAAQATAAUAAAA7ACIAAQATAAUAAAA8ACAAAQALAA0AAAA8ACEAAQALAA4AAAA8ACIAAQALAA0AAAA9ACAAAQAMAA0AAAA9ACEAAQAMAA4AAAA9ACIAAQAMAA0AAABBAB0AAQAKAA0AAABBAB4AAQAKAA4AAABBAB8AAQAKAA8AAABCAB0AAQALAA0AAABCAB4AAQALAA4AAABCAB8AAQALAA8AAABDAB0AAQAMAA0AAABDAB4AAQAMAA4AAABDAB8AAQAMAA8AAABBACAAAQAKAA0AAABBACEAAQAKAA4AAABBACIAAQAKAA0AAABCACAAAQALAA0AAABCACEAAQALAA4AAABCACIAAQALAA0AAABDACAAAQAMAA0AAABDACEAAQAMAA4AAABDACIAAQAMAA0AAAA+ACAAAQAKAA0AAAA+ACEAAQAKAA4AAAA+ACIAAQAKAA0AAAA/ACAAAQALAA0AAAA/ACEAAQALAA4AAAA/ACIAAQALAA0AAABAACAAAQAMAA0AAABAACEAAQAMAA4AAABAACIAAQAMAA0AAAA7ACMAAQATAAwAAAA7ACQAAQATAA0AAAA8ACMAAQALAA4AAAA8ACQAAQALAA8AAAA9ACMAAQAMAA4AAAA9ACQAAQAMAA8AAAA+ACMAAQAKAA4AAAA+ACQAAQAKAA8AAAA/ACMAAQALAA4AAAA/ACQAAQALAA8AAABAACMAAQAMAA4AAABAACQAAQAMAA8AAABBACMAAQAKAA4AAABBACQAAQAKAA8AAABCACMAAQALAA4AAABCACQAAQALAA8AAABDACMAAQAMAA4AAABDACQAAQAMAA8AAABBACUAAQAKAA0AAABBACYAAQAKAA4AAABBACcAAQAKAA8AAABCACUAAQALAA0AAABCACYAAQALAA4AAABCACcAAQALAA8AAABDACUAAQAMAA0AAABDACYAAQAMAA4AAABDACcAAQAMAA8AAABBACgAAQAKAA0AAABBACkAAQAKAA4AAABBACoAAQAKAA8AAABCACgAAQALAA0AAABCACkAAQALAA4AAABCACoAAQALAA8AAABDACgAAQAMAA0AAABDACkAAQAMAA4AAABDACoAAQAMAA8AAABBACsAAQAKAA0AAABBACwAAQAKAA4AAABBAC0AAQAKAA8AAABCACsAAQALAA0AAABCACwAAQALAA4AAABCAC0AAQALAA8AAABDACsAAQAMAA0AAABDACwAAQAMAA4AAABDAC0AAQAMAA8AAABBAC4AAQAKAA0AAABBAC8AAQAKAA4AAABBADAAAQAKAA8AAABCAC4AAQALAA0AAABCAC8AAQALAA4AAABCADAAAQALAA8AAABDAC4AAQAMAA0AAABDAC8AAQAMAA4AAABDADAAAQAMAA8AAABBADEAAQAKAA0AAABBADIAAQAKAA4AAABBADMAAQAKAA8AAABCADEAAQALAA0AAABCADIAAQALAA4AAABCADMAAQALAA8AAABDADEAAQAMAA0AAABDADIAAQAMAA4AAABDADMAAQAMAA8AAABBADQAAQAKAA0AAABBADUAAQAKAA4AAABBADYAAQAKAA8AAABCADQAAQALAA0AAABCADUAAQALAA4AAABCADYAAQALAA8AAABDADQAAQAMAA0AAABDADUAAQAMAA4AAABDADYAAQAMAA8AAAA+ADQAAQAKAA0AAAA+ADUAAQAKAA4AAAA+ADYAAQAKAA8AAAA/ADQAAQALAA0AAAA/ADUAAQALAA4AAAA/ADYAAQALAA8AAABAADQAAQAMAA0AAABAADUAAQAMAA4AAABAADYAAQAMAA8AAAA7ADQAAQAKAA0AAAA7ADUAAQAKAA4AAAA7ADYAAQAKAA8AAAA8ADQAAQALAA0AAAA8ADUAAQALAA4AAAA8ADYAAQALAA8AAAA9ADQAAQAMAA0AAAA9ADUAAQAMAA4AAAA9ADYAAQAMAA8AAAA4ADQAAQAKAA0AAAA4ADUAAQAKAA4AAAA4ADYAAQAKAA8AAAA5ADQAAQALAA0AAAA5ADUAAQALAA4AAAA5ADYAAQALAA8AAAA6ADQAAQAMAA0AAAA6ADUAAQAMAA4AAAA6ADYAAQAMAA8AAAA1ADQAAQAKAA0AAAA1ADUAAQAKAA4AAAA1ADYAAQAKAA8AAAA2ADQAAQALAA0AAAA2ADUAAQALAA4AAAA2ADYAAQALAA8AAAA3ADQAAQAMAA0AAAA3ADUAAQAMAA4AAAA3ADYAAQAMAA8AAAAyADQAAQAKAA0AAAAyADUAAQAKAA4AAAAyADYAAQAKAA8AAAAzADQAAQALAA0AAAAzADUAAQALAA4AAAAzADYAAQALAA8AAAA0ADQAAQAMAA0AAAA0ADUAAQAMAA4AAAA0ADYAAQAMAA8AAAAvADQAAQAKAA0AAAAvADUAAQAKAA4AAAAvADYAAQAKAA8AAAAwADQAAQALAA0AAAAwADUAAQALAA4AAAAwADYAAQALAA8AAAAxADQAAQAMAA0AAAAxADUAAQAMAA4AAAAxADYAAQAMAA8AAAAsADQAAQALAA4AAAAsADUAAQALAA8AAAAsADYAAQAKAA8AAAAtADQAAQAMAA4AAAAtADUAAQAMAA8AAAAtADYAAQALAA8AAAAuADQAAQAMAA0AAAAuADUAAQAMAA4AAAAuADYAAQAMAA8AAAApADQAAQAKAA0AAAApADUAAQAKAA4AAAApADYAAQAKAA8AAAAqADQAAQALAA0AAAAqADUAAQALAA4AAAAqADYAAQALAA8AAAArADQAAQAKAA4AAAArADUAAQAKAA8AAAArADYAAQAMAA8AAAAmADQAAQAKAA0AAAAmADUAAQAKAA4AAAAmADYAAQAKAA8AAAAnADQAAQALAA0AAAAnADUAAQALAA4AAAAnADYAAQALAA8AAAAoADQAAQAMAA0AAAAoADUAAQAMAA4AAAAoADYAAQAMAA8AAAAjADQAAQAKAA0AAAAjADUAAQAKAA4AAAAjADYAAQAKAA8AAAAkADQAAQALAA0AAAAkADUAAQALAA4AAAAkADYAAQALAA8AAAAlADQAAQAMAA0AAAAlADUAAQAMAA4AAAAlADYAAQAMAA8AAAAgADQAAQAKAA0AAAAgADUAAQAKAA4AAAAgADYAAQAKAA8AAAAhADQAAQALAA0AAAAhADUAAQALAA4AAAAhADYAAQALAA8AAAAiADQAAQAMAA0AAAAiADUAAQAMAA4AAAAiADYAAQAMAA8AAAAdADQAAQAKAA0AAAAdADUAAQAKAA4AAAAdADYAAQAKAA8AAAAeADQAAQALAA0AAAAeADUAAQALAA4AAAAeADYAAQALAA8AAAAfADQAAQAMAA0AAAAfADUAAQAMAA4AAAAfADYAAQAMAA8AAAAaADQAAQAMAA4AAAAaADUAAQAMAA8AAAAaADYAAQAKAA8AAAAbADQAAQALAA0AAAAbADUAAQALAA4AAAAbADYAAQALAA8AAAAcADQAAQAMAA0AAAAcADUAAQAMAA4AAAAcADYAAQAMAA8AAAAXADQAAQAMAA4AAAAXADUAAQAMAA8AAAAXADYAAQAKAA8AAAAYADQAAQAKAA4AAAAYADUAAQAKAA8AAAAYADYAAQALAA8AAAAZADQAAQALAA4AAAAZADUAAQALAA8AAAAZADYAAQAMAA8AAAAUADQAAQAMAA4AAAAUADUAAQAMAA8AAAAUADYAAQAKAA8AAAAVADQAAQAKAA4AAAAVADUAAQAKAA8AAAAVADYAAQALAA8AAAAWADQAAQALAA4AAAAWADUAAQALAA8AAAAWADYAAQAMAA8AAAARADQAAQAMAA4AAAARADUAAQAMAA8AAAARADYAAQAKAA8AAAASADQAAQAKAA4AAAASADUAAQAKAA8AAAASADYAAQALAA8AAAATADQAAQALAA4AAAATADUAAQALAA8AAAATADYAAQAMAA8AAAAOADQAAQAMAA4AAAAOADUAAQAMAA8AAAAOADYAAQAKAA8AAAAPADQAAQAKAA4AAAAPADUAAQAKAA8AAAAPADYAAQALAA8AAAAQADQAAQALAA4AAAAQADUAAQALAA8AAAAQADYAAQAMAA8AAAALADQAAQAMAA4AAAALADUAAQAMAA8AAAALADYAAQAKAA8AAAAMADQAAQAKAA4AAAAMADUAAQAKAA8AAAAMADYAAQALAA8AAAANADQAAQALAA4AAAANADUAAQALAA8AAAANADYAAQAMAA8AAAAIADQAAQAMAA4AAAAIADUAAQAMAA8AAAAIADYAAQAKAA8AAAAJADQAAQAKAA4AAAAJADUAAQAKAA8AAAAJADYAAQALAA8AAAAKADQAAQALAA4AAAAKADUAAQALAA8AAAAKADYAAQAMAA8AAAAFADQAAQAKAA0AAAAFADUAAQAKAA4AAAAFADYAAQAKAA8AAAAGADQAAQAKAA4AAAAGADUAAQAKAA8AAAAGADYAAQALAA8AAAAHADQAAQALAA4AAAAHADUAAQALAA8AAAAHADYAAQAMAA8AAAAFADEAAQAKAA0AAAAFADIAAQAKAA4AAAAFADMAAQAKAA8AAAAGADEAAQAKAA4AAAAGADIAAQAKAA8AAAAGADMAAQAKAA0AAAAHADEAAQALAA4AAAAHADIAAQALAA8AAAAHADMAAQALAA0AAAAFAC4AAQAKAA0AAAAFAC8AAQAKAA4AAAAFADAAAQAKAA8AAAAGAC4AAQAKAA4AAAAGAC8AAQAKAA8AAAAGADAAAQAKAA0AAAAHAC4AAQALAA4AAAAHAC8AAQALAA8AAAAHADAAAQALAA0AAAAFACsAAQAKAA0AAAAFACwAAQAKAA4AAAAFAC0AAQAKAA8AAAAGACsAAQAKAA4AAAAGACwAAQAKAA8AAAAGAC0AAQAKAA0AAAAHACsAAQALAA4AAAAHACwAAQALAA8AAAAHAC0AAQALAA0AAAAFACgAAQAKAA0AAAAFACkAAQAKAA4AAAAFACoAAQAKAA8AAAAGACgAAQAKAA4AAAAGACkAAQAKAA8AAAAGACoAAQAKAA0AAAAHACgAAQALAA4AAAAHACkAAQALAA8AAAAHACoAAQALAA0AAAAFACUAAQAKAA0AAAAFACYAAQAKAA4AAAAFACcAAQAKAA8AAAAGACUAAQAKAA4AAAAGACYAAQAKAA8AAAAGACcAAQAKAA0AAAAHACUAAQALAA4AAAAHACYAAQALAA8AAAAHACcAAQALAA0AAAAFACIAAQAKAA0AAAAFACMAAQAKAA4AAAAFACQAAQAKAA8AAAAGACIAAQALAA0AAAAGACMAAQALAA4AAAAGACQAAQAKAA0AAAAHACIAAQAMAA0AAAAHACMAAQAMAA4AAAAHACQAAQALAA0AAAAFAB8AAQAKAA0AAAAFACAAAQAKAA4AAAAFACEAAQAKAA8AAAAGAB8AAQALAA0AAAAGACAAAQALAA4AAAAGACEAAQALAA8AAAAHAB8AAQAMAA0AAAAHACAAAQAMAA4AAAAHACEAAQAMAA8AAAAFABwAAQAKAA0AAAAFAB0AAQAKAA4AAAAFAB4AAQAKAA8AAAAGABwAAQALAA0AAAAGAB0AAQALAA4AAAAGAB4AAQALAA8AAAAHABwAAQAMAA0AAAAHAB0AAQAMAA4AAAAHAB4AAQAMAA8AAAAFABkAAQAKAA0AAAAFABoAAQAKAA4AAAAFABsAAQAKAA8AAAAGABkAAQALAA0AAAAGABoAAQALAA4AAAAGABsAAQALAA8AAAAHABkAAQAMAA0AAAAHABoAAQAMAA4AAAAHABsAAQAMAA8AAAAFABYAAQAKAA0AAAAFABcAAQAKAA4AAAAFABgAAQAKAA8AAAAGABYAAQALAA0AAAAGABcAAQALAA4AAAAGABgAAQALAA8AAAAHABYAAQAMAA0AAAAHABcAAQAMAA4AAAAHABgAAQAMAA8AAAAFABMAAQAKAA0AAAAFABQAAQAKAA4AAAAFABUAAQAKAA8AAAAGABMAAQALAA0AAAAGABQAAQALAA4AAAAGABUAAQALAA8AAAAHABMAAQAMAA0AAAAHABQAAQAMAA4AAAAHABUAAQAMAA8AAAAFABAAAQAKAA0AAAAFABEAAQAKAA4AAAAFABIAAQAKAA8AAAAGABAAAQALAA0AAAAGABEAAQALAA4AAAAGABIAAQALAA8AAAAHABAAAQAMAA0AAAAHABEAAQAMAA4AAAAHABIAAQAMAA8AAAAFAA0AAQAKAA0AAAAFAA4AAQAKAA4AAAAFAA8AAQAKAA8AAAAGAA0AAQALAA0AAAAGAA4AAQALAA4AAAAGAA8AAQALAA8AAAAHAA0AAQAMAA0AAAAHAA4AAQAMAA4AAAAHAA8AAQAMAA8AAAAFAAoAAQAKAA0AAAAFAAsAAQAKAA4AAAAFAAwAAQAKAA8AAAAGAAoAAQALAA0AAAAGAAsAAQALAA4AAAAGAAwAAQALAA8AAAAHAAoAAQAMAA0AAAAHAAsAAQAMAA4AAAAHAAwAAQAMAA8AAAAFAAcAAQAKAA0AAAAFAAgAAQAKAA4AAAAFAAkAAQAKAA8AAAAGAAcAAQALAA0AAAAGAAgAAQALAA4AAAAGAAkAAQALAA8AAAAHAAcAAQAMAA0AAAAHAAgAAQAMAA4AAAAHAAkAAQAMAA8AAAAFAAQAAQAKAA0AAAAFAAUAAQAKAA4AAAAFAAYAAQAKAA8AAAAGAAQAAQALAA0AAAAGAAUAAQALAA4AAAAGAAYAAQALAA8AAAAHAAQAAQAMAA0AAAAHAAUAAQAMAA4AAAAHAAYAAQAMAA8AAAAIAAQAAQAKAA0AAAAIAAUAAQAKAA4AAAAJAAQAAQALAA0AAAAJAAUAAQALAA4AAAAKAAQAAQAMAA0AAAAKAAUAAQAMAA4AAAALAAQAAQAKAA0AAAALAAUAAQAKAA4AAAAMAAQAAQALAA0AAAAMAAUAAQALAA4AAAANAAQAAQAMAA0AAAANAAUAAQAMAA4AAAAaAAQAAQAKAA0AAAAaAAUAAQAKAA4AAAAbAAQAAQALAA0AAAAbAAUAAQALAA4AAAAcAAQAAQAMAA0AAAAcAAUAAQAMAA4AAAAXAAQAAQAKAA0AAAAXAAUAAQAKAA4AAAAYAAQAAQALAA0AAAAYAAUAAQALAA4AAAAZAAQAAQAMAA0AAAAZAAUAAQAMAA4AAAAUAAQAAQAKAA0AAAAUAAUAAQAKAA4AAAAVAAQAAQALAA0AAAAVAAUAAQALAA4AAAAWAAQAAQAMAA0AAAAWAAUAAQAMAA4AAAARAAQAAQAKAA0AAAARAAUAAQAKAA4AAAASAAQAAQALAA0AAAASAAUAAQALAA4AAAATAAQAAQAMAA0AAAATAAUAAQAMAA4AAAAOAAQAAQAKAA0AAAAOAAUAAQAKAA4AAAAPAAQAAQALAA0AAAAPAAUAAQALAA4AAAAQAAQAAQAMAA0AAAAQAAUAAQAMAA4AAAAdAAQAAQAKAA0AAAAdAAUAAQAKAA4AAAAeAAQAAQALAA0AAAAeAAUAAQALAA4AAAAfAAQAAQAMAA0AAAAfAAUAAQAMAA4AAAAgAAQAAQAKAA0AAAAgAAUAAQAKAA4AAAAhAAQAAQALAA0AAAAhAAUAAQALAA4AAAAiAAQAAQAMAA0AAAAiAAUAAQAMAA4AAAAjAAQAAQAKAA0AAAAjAAUAAQAKAA4AAAAkAAQAAQALAA0AAAAkAAUAAQALAA4AAAAlAAQAAQAMAA0AAAAlAAUAAQAMAA4AAAAmAAQAAQAKAA0AAAAmAAUAAQAKAA4AAAAnAAQAAQALAA0AAAAnAAUAAQALAA4AAAAoAAQAAQAMAA0AAAAoAAUAAQAMAA4AAAApAAQAAQAKAA0AAAApAAUAAQAKAA4AAAAqAAQAAQALAA0AAAAqAAUAAQALAA4AAAArAAQAAQAMAA0AAAArAAUAAQAMAA4AAAAsAAQAAQAKAA0AAAAsAAUAAQAKAA4AAAAtAAQAAQALAA0AAAAtAAUAAQALAA4AAAAuAAQAAQAMAA0AAAAuAAUAAQAMAA4AAAAvAAQAAQAKAA0AAAAvAAUAAQAKAA4AAAAwAAQAAQALAA0AAAAwAAUAAQALAA4AAAAxAAQAAQAMAA0AAAAxAAUAAQAMAA4AAAAyAAQAAQAKAA0AAAAyAAUAAQAKAA4AAAAzAAQAAQALAA0AAAAzAAUAAQALAA4AAAA0AAQAAQAMAA0AAAA0AAUAAQAMAA4AAAA1AAQAAQAKAA0AAAA1AAUAAQAKAA4AAAA2AAQAAQALAA0AAAA2AAUAAQALAA4AAAA3AAQAAQAMAA0AAAA3AAUAAQAMAA4AAAA4AAQAAQAKAA0AAAA5AAQAAQALAA0AAAA6AAQAAQAKAA0AAAA7AAQAAQALAA0AAAA8AAQAAQAMAA0AAAA9AAQAAQAKAA0AAAA+AAQAAQALAA0AAAA/AAQAAQAMAA0AAABAAAQAAQAKAA0AAABBAAQAAQAKAA0AAABCAAQAAQALAA0AAABDAAQAAQAMAA0AAAAIACQAAQAMAA0AAAAIACUAAQAMAA4AAAAIACYAAQAMAA8AAAAJACQAAQALAA0AAAAJACUAAQALAA4AAAAJACYAAQALAA8AAAAKACQAAQAMAA0AAAAKACUAAQAMAA4AAAAKACYAAQAMAA8AAAALACQAAQAVABgAAAALACUAAQAKAA4AAAALACYAAQAKAA8AAAAMACQAAQAAABkAAAAMACUAAQALAA4AAAAMACYAAQALAA8AAAANACQAAQABABkAAAANACUAAQAMAA4AAAANACYAAQAMAA8AAAAOACQAAQACABkAAAAOACUAAQAKAA4AAAAOACYAAQAKAA8AAAAPACQAAQADABkAAAAPACUAAQAKAA4AAAAPACYAAQAKAA8AAAAQACQAAQAAABkAAAAQACUAAQALAA4AAAAQACYAAQALAA8AAAARACQAAQABABkAAAARACUAAQAMAA4AAAARACYAAQAMAA8AAAASACQAAQACABkAAAASACUAAQALAA4AAAASACYAAQALAA8AAAATACQAAQADABkAAAATACUAAQAMAA4AAAATACYAAQAMAA8AAAAUACQAAQAEABkAAAAUACUAAQAKAA4AAAAUACYAAQAKAA8AAAAVACQAAQADABkAAAAVACUAAQALAA4AAAAVACYAAQALAA8AAAAWACQAAQAEABkAAAAWACUAAQAMAA4AAAAWACYAAQAMAA8AAAAXACQAAQABABkAAAAXACUAAQAKAA4AAAAXACYAAQAKAA8AAAAYACQAAQACABkAAAAYACUAAQAKAA4AAAAYACYAAQAKAA8AAAAZACQAAQADABkAAAAZACUAAQALAA4AAAAZACYAAQALAA8AAAAaACQAAQAEABkAAAAaACUAAQAUABYAAAAaACYAAQAUABYAAAAYACcAAQAKAA0AAAAYACgAAQAKAA4AAAAYACkAAQAKAA8AAAAZACcAAQALAA0AAAAZACgAAQALAA4AAAAZACkAAQALAA8AAAAaACcAAQAUABYAAAAaACgAAQAUABYAAAAaACkAAQAUABYAAAAYACoAAQAKAA0AAAAYACsAAQAKAA4AAAAYACwAAQAKAA8AAAAZACoAAQALAA0AAAAZACsAAQALAA4AAAAZACwAAQALAA8AAAAaACoAAQAUABYAAAAaACsAAQAUABYAAAAaACwAAQAUABYAAAAYAC0AAQAKAA0AAAAYAC4AAQAKAA4AAAAYAC8AAQAKAA8AAAAZAC0AAQALAA0AAAAZAC4AAQALAA4AAAAZAC8AAQALAA8AAAAaAC0AAQAUABYAAAAaAC4AAQAUABYAAAAaAC8AAQAUABYAAAAYADAAAQAKAA0AAAAYADEAAQAKAA4AAAAYADIAAQAKAA8AAAAZADAAAQALAA0AAAAZADEAAQALAA4AAAAZADIAAQALAA8AAAAaADAAAQAMAA0AAAAaADEAAQAKAA0AAAAaADIAAQAKAA4AAAAVADAAAQAKAA0AAAAVADEAAQAKAA4AAAAVADIAAQAKAA8AAAAWADAAAQALAA0AAAAWADEAAQALAA4AAAAWADIAAQALAA8AAAAXADAAAQAMAA0AAAAXADEAAQAMAA4AAAAXADIAAQAMAA8AAAASADAAAQAKAA0AAAASADEAAQAKAA4AAAASADIAAQAKAA8AAAATADAAAQALAA0AAAATADEAAQALAA4AAAATADIAAQALAA8AAAAUADAAAQAMAA0AAAAUADEAAQAMAA4AAAAUADIAAQAMAA8AAAAPADAAAQAKAA0AAAAPADEAAQAKAA4AAAAPADIAAQAKAA8AAAAQADAAAQALAA0AAAAQADEAAQALAA4AAAAQADIAAQALAA8AAAARADAAAQAMAA0AAAARADEAAQAMAA4AAAARADIAAQAMAA8AAAAMADAAAQAKAA0AAAAMADEAAQAKAA4AAAAMADIAAQAKAA8AAAANADAAAQALAA0AAAANADEAAQALAA4AAAANADIAAQALAA8AAAAOADAAAQAMAA0AAAAOADEAAQAMAA4AAAAOADIAAQAMAA8AAAAJADAAAQAKAA0AAAAJADEAAQAKAA4AAAAJADIAAQAKAA8AAAAKADAAAQALAA0AAAAKADEAAQALAA4AAAAKADIAAQALAA8AAAALADAAAQAMAA0AAAALADEAAQAMAA4AAAALADIAAQAMAA8AAAAVADMAAQAKAA0AAAAWADMAAQALAA0AAAAXADMAAQAMAA0AAAAYADMAAQAKAA0AAAAZADMAAQALAA0AAAAaADMAAQAKAA8AAAASADMAAQAKAA0AAAATADMAAQALAA0AAAAUADMAAQAMAA0AAAAPADMAAQAKAA0AAAAQADMAAQALAA0AAAARADMAAQAMAA0AAAAMADMAAQAKAA0AAAANADMAAQALAA0AAAAOADMAAQAMAA0AAAAJADMAAQAKAA0AAAAKADMAAQALAA0AAAALADMAAQAMAA0AAAAIADAAAQAMAA0AAAAIADEAAQAMAA4AAAAIADIAAQAMAA8AAAAIAC0AAQAMAA0AAAAIAC4AAQAMAA4AAAAIAC8AAQAMAA8AAAAIACoAAQAMAA0AAAAIACsAAQAMAA4AAAAIACwAAQAMAA8AAAAIACcAAQAMAA0AAAAIACgAAQAMAA4AAAAIACkAAQAMAA8AAAAJACoAAQAKAA0AAAAJACsAAQAKAA4AAAAJACwAAQAKAA8AAAAKACoAAQALAA0AAAAKACsAAQALAA4AAAAKACwAAQALAA8AAAALACoAAQAMAA0AAAALACsAAQAMAA4AAAALACwAAQAMAA8AAAAJACcAAQAKAA0AAAAJACgAAQAKAA4AAAAJACkAAQAKAA8AAAAKACcAAQALAA0AAAAKACgAAQALAA4AAAAKACkAAQALAA8AAAALACcAAQAMAA0AAAALACgAAQAMAA4AAAALACkAAQAMAA8AAAAJAC0AAQAKAA0AAAAJAC4AAQAKAA4AAAAJAC8AAQAKAA8AAAAKAC0AAQALAA0AAAAKAC4AAQALAA4AAAAKAC8AAQALAA8AAAALAC0AAQAMAA0AAAALAC4AAQAMAA4AAAALAC8AAQAMAA8AAAAIADMAAQAMAA0AAAAMACoAAQAKAA0AAAAMACsAAQAKAA4AAAAMACwAAQAKAA8AAAANACoAAQALAA0AAAANACsAAQALAA4AAAANACwAAQALAA8AAAAOACoAAQAMAA0AAAAOACsAAQAMAA4AAAAOACwAAQAMAA8AAAAMACcAAQAKAA0AAAAMACgAAQAKAA4AAAAMACkAAQAKAA8AAAANACcAAQALAA0AAAANACgAAQALAA4AAAANACkAAQALAA8AAAAOACcAAQAMAA0AAAAOACgAAQAMAA4AAAAOACkAAQAMAA8AAAAPAC0AAQAWAAQAAAAPAC4AAQAYAAMAAAAPAC8AAQAKAA8AAAAQAC0AAQALAA0AAAAQAC4AAQAWAAQAAAAQAC8AAQALAA8AAAARAC0AAQAMAA0AAAARAC4AAQAMAA4AAAARAC8AAQAMAA8AAAAPACoAAQAJAAMAAAAPACsAAQAJAAQAAAAPACwAAQAKAA8AAAAQACoAAQAKAAMAAAAQACsAAQAKAAQAAAAQACwAAQALAA8AAAARACoAAQAMAA0AAAARACsAAQAMAA4AAAARACwAAQAMAA8AAAAPACcAAQAKAA0AAAAPACgAAQAKAA4AAAAPACkAAQAJAAIAAAAQACcAAQALAA0AAAAQACgAAQALAA4AAAAQACkAAQAKAAIAAAARACcAAQAMAA0AAAARACgAAQAMAA4AAAARACkAAQALAAIAAAAMAC0AAQAKAA0AAAAMAC4AAQAKAA4AAAAMAC8AAQAKAA8AAAANAC0AAQALAA0AAAANAC4AAQALAA4AAAANAC8AAQALAA8AAAAOAC0AAQAMAA0AAAAOAC4AAQAMAA4AAAAOAC8AAQAMAA8AAAASACcAAQAKAA0AAAASACgAAQAMAAEAAAASACkAAQAMAAIAAAATACcAAQALAA0AAAATACgAAQALAA4AAAATACkAAQALAA8AAAAUACcAAQAMAA0AAAAUACgAAQAYAAMAAAAUACkAAQAYAAMAAAAVACcAAQAKAA0AAAAVACgAAQAKAA4AAAAVACkAAQAKAA8AAAAWACcAAQALAA0AAAAWACgAAQALAA4AAAAWACkAAQALAA8AAAAXACcAAQAMAA0AAAAXACgAAQAMAA4AAAAXACkAAQAMAA8AAAASACoAAQAKAA0AAAASACsAAQAKAA4AAAASACwAAQAKAA8AAAATACoAAQALAA0AAAATACsAAQALAA4AAAATACwAAQALAA8AAAAUACoAAQAMAA0AAAAUACsAAQAMAA4AAAAUACwAAQAMAA8AAAASAC0AAQAKAA0AAAASAC4AAQAKAA4AAAASAC8AAQAKAA8AAAATAC0AAQALAA0AAAATAC4AAQALAA4AAAATAC8AAQALAA8AAAAUAC0AAQAMAA0AAAAUAC4AAQAMAA4AAAAUAC8AAQAMAA8AAAAVACoAAQAKAA0AAAAVACsAAQAKAA4AAAAVACwAAQAKAA8AAAAWACoAAQALAA0AAAAWACsAAQALAA4AAAAWACwAAQALAA8AAAAXACoAAQAMAA0AAAAXACsAAQAMAA4AAAAXACwAAQAMAA8AAAAVAC0AAQAKAA0AAAAVAC4AAQAKAA4AAAAVAC8AAQAKAA8AAAAWAC0AAQALAA0AAAAWAC4AAQALAA4AAAAWAC8AAQALAA8AAAAXAC0AAQAMAA0AAAAXAC4AAQAMAA4AAAAXAC8AAQAMAA8AAAArACQAAQAGAAMAAAArACUAAQAGAAQAAAArACYAAQAGABAAAAAsACQAAQAAABkAAAAsACUAAQAKAA0AAAAsACYAAQAKAA4AAAAtACQAAQABABkAAAAtACUAAQALAA0AAAAtACYAAQALAA4AAAArACcAAQAGABYAAAArACgAAQAGABcAAAArACkAAQAGABgAAAAsACcAAQAKAA8AAAAsACgAAQAKAA0AAAAsACkAAQAKAA4AAAAtACcAAQALAA8AAAAtACgAAQAKAA0AAAAtACkAAQAKAA4AAAArACoAAQAGABYAAAArACsAAQAGABcAAAArACwAAQAGABgAAAAsACoAAQAKAA8AAAAsACsAAQAKAA0AAAAsACwAAQAKAA4AAAAtACoAAQAKAA8AAAAtACsAAQALAA0AAAAtACwAAQALAA4AAAArAC0AAQAGABYAAAArAC4AAQAGABYAAAArAC8AAQAGABcAAAAsAC0AAQAKAA8AAAAsAC4AAQAKAA0AAAAsAC8AAQAKAA4AAAAtAC0AAQALAA8AAAAtAC4AAQALAA0AAAAtAC8AAQALAA4AAAArADAAAQAGABgAAAArADEAAQATAA0AAAArADIAAQAMAA4AAAAsADAAAQAKAA8AAAAsADEAAQAKAA0AAAAsADIAAQAKAA4AAAAtADAAAQALAA8AAAAtADEAAQALAA0AAAAtADIAAQALAA4AAAArADMAAQAMAA8AAAAsADMAAQAKAA8AAAAtADMAAQALAA8AAAAgADEAAQACABkAAAAgADIAAQAKAA4AAAAgADMAAQAKAA8AAAAhADEAAQAAAAoAAAAhADIAAQALAA4AAAAhADMAAQALAA8AAAAiADEAAQACABkAAAAiADIAAQAMAA4AAAAiADMAAQAMAA8AAAAdADEAAQAAAAoAAAAdADIAAQAKAA4AAAAdADMAAQAKAA8AAAAeADEAAQACABkAAAAeADIAAQALAA4AAAAeADMAAQALAA8AAAAfADEAAQAAAAoAAAAfADIAAQAMAA4AAAAfADMAAQAMAA8AAAAbADEAAQANAA0AAAAbADIAAQALAA4AAAAbADMAAQALAA8AAAAcADEAAQACABkAAAAcADIAAQAMAA4AAAAcADMAAQAMAA8AAAAjADEAAQAAAAoAAAAjADIAAQAKAA4AAAAjADMAAQAKAA8AAAAkADEAAQACABkAAAAkADIAAQALAA4AAAAkADMAAQALAA8AAAAlADEAAQAAAAoAAAAlADIAAQAMAA4AAAAlADMAAQAMAA8AAAAmADEAAQACABkAAAAmADIAAQAKAA4AAAAmADMAAQAKAA8AAAAnADEAAQAAAAoAAAAnADIAAQALAA4AAAAnADMAAQALAA8AAAAoADEAAQACABkAAAAoADIAAQAMAA4AAAAoADMAAQAMAA8AAAApADEAAQAAAAoAAAApADIAAQAKAA4AAAApADMAAQAKAA8AAAAqADEAAQACABkAAAAqADIAAQALAA4AAAAqADMAAQALAA8AAAAuADEAAQAMAA0AAAAuADIAAQAMAA4AAAAuADMAAQAMAA8AAAAvADEAAQAKAA0AAAAvADIAAQAKAA4AAAAvADMAAQAKAA8AAAAwADEAAQALAA0AAAAwADIAAQALAA4AAAAwADMAAQALAA8AAAAxADEAAQAMAA0AAAAxADIAAQAMAA4AAAAxADMAAQAMAA8AAAAyADEAAQAKAA0AAAAyADIAAQAKAA4AAAAyADMAAQAKAA8AAAAzADEAAQALAA0AAAAzADIAAQALAA4AAAAzADMAAQALAA8AAAA0ADEAAQAMAA0AAAA0ADIAAQAMAA4AAAA0ADMAAQAMAA8AAAA1ADEAAQAKAA0AAAA1ADIAAQAKAA4AAAA1ADMAAQAKAA8AAAA2ADEAAQALAA0AAAA2ADIAAQALAA4AAAA2ADMAAQALAA8AAAA3ADEAAQAMAA0AAAA3ADIAAQAMAA4AAAA3ADMAAQAMAA8AAAA4ADEAAQAKAA0AAAA4ADIAAQAKAA4AAAA4ADMAAQAKAA8AAAA5ADEAAQALAA0AAAA5ADIAAQALAA4AAAA5ADMAAQALAA8AAAA6ADEAAQAMAA0AAAA6ADIAAQAMAA4AAAA6ADMAAQAMAA8AAAA7ADEAAQAKAA0AAAA7ADIAAQAKAA4AAAA7ADMAAQAKAA8AAAA8ADEAAQALAA0AAAA8ADIAAQALAA4AAAA8ADMAAQALAA8AAAA9ADEAAQAMAA0AAAA9ADIAAQAMAA4AAAA9ADMAAQAMAA8AAAA+ADEAAQAKAA0AAAA+ADIAAQAKAA4AAAA+ADMAAQAKAA8AAAA/ADEAAQALAA0AAAA/ADIAAQALAA4AAAA/ADMAAQALAA8AAABAADEAAQAMAA0AAABAADIAAQAMAA4AAABAADMAAQAMAA8AAAA+AC4AAQAKAA0AAAA+AC8AAQAKAA4AAAA+ADAAAQAKAA8AAAA/AC4AAQALAA0AAAA/AC8AAQALAA4AAAA/ADAAAQALAA8AAABAAC4AAQAMAA0AAABAAC8AAQAMAA4AAABAADAAAQAMAA8AAAA+ACsAAQAKAA0AAAA+ACwAAQAKAA4AAAA+AC0AAQAKAA8AAAA/ACsAAQALAA0AAAA/ACwAAQALAA4AAAA/AC0AAQALAA8AAABAACsAAQAMAA0AAABAACwAAQAMAA4AAABAAC0AAQAMAA8AAAA7ACsAAQAMAA0AAAA7ACwAAQAMAA4AAAA7AC0AAQAMAA8AAAA8ACsAAQALAA0AAAA8ACwAAQALAA4AAAA8AC0AAQALAA8AAAA9ACsAAQAMAA0AAAA9ACwAAQAMAA4AAAA9AC0AAQAMAA8AAAA7ACgAAQAMAA0AAAA7ACkAAQAMAA4AAAA7ACoAAQAMAA8AAAA8ACgAAQALAA0AAAA8ACkAAQALAA4AAAA8ACoAAQALAA8AAAA9ACgAAQAMAA0AAAA9ACkAAQAMAA4AAAA9ACoAAQAMAA8AAAA7ACUAAQAMAA4AAAA7ACYAAQAMAA8AAAA7ACcAAQAMAA8AAAA8ACUAAQALAA0AAAA8ACYAAQALAA4AAAA8ACcAAQALAA8AAAA9ACUAAQAMAA0AAAA9ACYAAQAMAA4AAAA9ACcAAQAMAA8AAAA+ACUAAQAKAA0AAAA+ACYAAQAKAA4AAAA+ACcAAQAKAA8AAAA/ACUAAQALAA0AAAA/ACYAAQALAA4AAAA/ACcAAQALAA8AAABAACUAAQAMAA0AAABAACYAAQAMAA4AAABAACcAAQAMAA8AAAA+ACgAAQAKAA0AAAA+ACkAAQAKAA4AAAA+ACoAAQAKAA8AAAA/ACgAAQALAA0AAAA/ACkAAQALAA4AAAA/ACoAAQALAA8AAABAACgAAQAMAA0AAABAACkAAQAMAA4AAABAACoAAQAMAA8AAAA7AC4AAQAKAA0AAAA7AC8AAQAKAA4AAAA7ADAAAQAKAA8AAAA8AC4AAQALAA0AAAA8AC8AAQALAA4AAAA8ADAAAQALAA8AAAA9AC4AAQAMAA0AAAA9AC8AAQAMAA4AAAA9ADAAAQAMAA8AAAA4AC4AAQAWAAQAAAA4AC8AAQAMAA4AAAA4ADAAAQAMAA8AAAA5AC4AAQALAA0AAAA5AC8AAQALAA4AAAA5ADAAAQALAA8AAAA6AC4AAQAMAA0AAAA6AC8AAQAMAA4AAAA6ADAAAQAMAA8AAAA1AC4AAQAKAA0AAAA1AC8AAQAKAA4AAAA1ADAAAQAKAA8AAAA2AC4AAQAKAA0AAAA2AC8AAQAKAA4AAAA2ADAAAQAKAA8AAAA3AC4AAQAWAAQAAAA3AC8AAQALAA4AAAA3ADAAAQALAA8AAAAyAC4AAQAKAA0AAAAyAC8AAQAKAA4AAAAyADAAAQAKAA8AAAAzAC4AAQALAA0AAAAzAC8AAQALAA4AAAAzADAAAQALAA8AAAA0AC4AAQAMAA0AAAA0AC8AAQAMAA4AAAA0ADAAAQAMAA8AAAAvAC4AAQAKAA0AAAAvAC8AAQAKAA4AAAAvADAAAQAKAA8AAAAwAC4AAQALAA0AAAAwAC8AAQALAA4AAAAwADAAAQALAA8AAAAxAC4AAQAMAA0AAAAxAC8AAQAMAA4AAAAxADAAAQAMAA8AAAAvACsAAQAJAAQAAAAvACwAAQAKAA4AAAAvAC0AAQAKAA8AAAAwACsAAQAKAAQAAAAwACwAAQAKAA4AAAAwAC0AAQAKAA8AAAAxACsAAQALAA0AAAAxACwAAQALAA4AAAAxAC0AAQALAA8AAAAuACsAAQAMAA0AAAAuACwAAQAMAA4AAAAuAC0AAQAMAA8AAAAuAC4AAQAMAA0AAAAuAC8AAQAMAA4AAAAuADAAAQAMAA8AAAAuACgAAQALAA0AAAAuACkAAQALAA4AAAAuACoAAQALAA8AAAAuACUAAQAKAA4AAAAuACYAAQAKAA8AAAAuACcAAQAKAA8AAAAvACUAAQALAA4AAAAvACYAAQALAA8AAAAvACcAAQALAA8AAAAwACUAAQAMAA4AAAAwACYAAQAMAA8AAAAwACcAAQAMAA8AAAAxACUAAQAKAA4AAAAxACYAAQAKAA8AAAAxACcAAQAKAA8AAAAyACUAAQALAA4AAAAyACYAAQALAA8AAAAyACcAAQALAA8AAAAzACUAAQAMAA4AAAAzACYAAQAMAA8AAAAzACcAAQAMAA8AAAA0ACUAAQAKAA4AAAA0ACYAAQAKAA8AAAA0ACcAAQAKAA8AAAA1ACUAAQALAA4AAAA1ACYAAQALAA8AAAA1ACcAAQALAA8AAAA2ACUAAQAMAA4AAAA2ACYAAQAMAA8AAAA2ACcAAQAMAA8AAAA3ACUAAQAKAA4AAAA3ACYAAQAKAA8AAAA3ACcAAQAKAA8AAAA4ACUAAQALAA4AAAA4ACYAAQALAA8AAAA4ACcAAQALAA8AAAA5ACUAAQAKAA4AAAA5ACYAAQAKAA8AAAA5ACcAAQAKAA8AAAA3ACgAAQAYAAUAAAA3ACkAAQAZAAIAAAA3ACoAAQAWAAQAAAA4ACgAAQAWAAQAAAA4ACkAAQAXAAQAAAA4ACoAAQAWAAQAAAA5ACgAAQAWAAMAAAA5ACkAAQAXAAQAAAA5ACoAAQAKAA8AAAA3ACsAAQALAA0AAAA3ACwAAQALAA4AAAA3AC0AAQAYAAMAAAA4ACsAAQAMAA0AAAA4ACwAAQAMAA4AAAA4AC0AAQAMAA8AAAA5ACsAAQAKAA0AAAA5ACwAAQAKAA4AAAA5AC0AAQAKAA8AAAA6ACUAAQALAA4AAAA6ACYAAQALAA8AAAA6ACcAAQALAA8AAAA6ACgAAQALAA0AAAA6ACkAAQAWAAQAAAA6ACoAAQALAA8AAAA6ACsAAQALAA0AAAA6ACwAAQALAA4AAAA6AC0AAQALAA8AAAA2ACsAAQAKAA0AAAA2ACwAAQAKAA4AAAA2AC0AAQAWAAQAAAAzACsAAQAKAA0AAAAzACwAAQAKAA4AAAAzAC0AAQAKAA8AAAA0ACsAAQALAA0AAAA0ACwAAQALAA4AAAA0AC0AAQALAA8AAAA1ACsAAQAMAA0AAAA1ACwAAQAMAA4AAAA1AC0AAQAMAA8AAAAyACsAAQAMAA0AAAAyACwAAQAMAA4AAAAyAC0AAQAMAA8AAAAwACgAAQAKAA0AAAAwACkAAQAKAAIAAAAwACoAAQAKAAMAAAAxACgAAQALAA0AAAAxACkAAQALAAIAAAAxACoAAQALAA8AAAAyACgAAQAMAAEAAAAyACkAAQAMAAIAAAAyACoAAQAMAA8AAAAzACgAAQAKAA0AAAAzACkAAQAKAA4AAAAzACoAAQAKAA8AAAA0ACgAAQALAA0AAAA0ACkAAQALAA4AAAA0ACoAAQALAA8AAAA1ACgAAQAMAA0AAAA1ACkAAQAMAA4AAAA1ACoAAQAMAA8AAAAvACgAAQAMAA0AAAAvACkAAQAJAAIAAAAvACoAAQAJAAMAAAA2ACgAAQAKAA0AAAA2ACkAAQAKAA4AAAA2ACoAAQAKAA8AAAAuACQAAQACABkAAAAvACQAAQADABkAAAAwACQAAQAEABkAAAAxACQAAQACABkAAAAyACQAAQADABkAAAAzACQAAQAEABkAAAA0ACQAAQACABkAAAA1ACQAAQADABkAAAA2ACQAAQAEABkAAAA3ACQAAQACABkAAAA4ACQAAQADABkAAAA5ACQAAQAEABkAAAA6ACQAAQASAA0AAAA=")
+tile_set = SubResource("TileSet_q8m4r")
+
+[node name="Player" parent="." instance=ExtResource("3_xfk5q")]
+position = Vector2(1196, 962)
+
+[node name="enimiescntainer" type="Node" parent="."]
+
+[node name="Enemy" parent="enimiescntainer" instance=ExtResource("4_7p6j4")]
+position = Vector2(598, 854)
+
+[node name="Enemy2" parent="enimiescntainer" instance=ExtResource("4_7p6j4")]
+position = Vector2(314, 1120)
+
+[node name="up" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="up"]
+position = Vector2(1413, 618.5)
+shape = SubResource("RectangleShape2D_6444e")
+
+[node name="right" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="right"]
+position = Vector2(1598, 1081.5)
+shape = SubResource("RectangleShape2D_evi0p")
+
+[node name="left" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="left"]
+position = Vector2(745, 983)
+shape = SubResource("RectangleShape2D_xrdnt")
+
+[node name="down" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="down"]
+position = Vector2(1412.5, 1305.5)
+shape = SubResource("RectangleShape2D_lsmp6")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_left = -676.0
+offset_top = -529.0
+offset_right = 3470.0
+offset_bottom = 2546.0
+color = Color(0, 0, 0, 0.176471)
+metadata/_edit_lock_ = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer"]
+visible = false
+offset_left = 362.0
+offset_top = 15.0
+offset_right = 842.0
+offset_bottom = 55.0
+
+[node name="Label" type="Label" parent="CanvasLayer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("6_chwpn")
+theme_override_font_sizes/font_size = 40
+text = "Use                   "
+
+[node name="w" type="Sprite2D" parent="CanvasLayer/HBoxContainer"]
+position = Vector2(106, 17)
+scale = Vector2(3, 3)
+texture = ExtResource("7_af3po")
+
+[node name="D" type="Sprite2D" parent="CanvasLayer/HBoxContainer"]
+position = Vector2(286.5, 16.5)
+scale = Vector2(3, 3)
+texture = ExtResource("8_uy8f0")
+
+[node name="S" type="Sprite2D" parent="CanvasLayer/HBoxContainer"]
+position = Vector2(226, 17)
+scale = Vector2(3, 3)
+texture = ExtResource("9_6r07y")
+
+[node name="A" type="Sprite2D" parent="CanvasLayer/HBoxContainer"]
+position = Vector2(166, 17)
+scale = Vector2(3, 3)
+texture = ExtResource("10_6ioyp")
+
+[node name="Label2" type="Label" parent="CanvasLayer/HBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_chwpn")
+theme_override_font_sizes/font_size = 40
+text = "To Move"
+
+[node name="Label" type="Label" parent="CanvasLayer"]
+visible = false
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -48.0
+offset_top = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("14_6ioyp")
+theme_override_font_sizes/font_size = 40
+
+[node name="Ammo status" type="Label" parent="CanvasLayer"]
+visible = false
+offset_left = 364.0
+offset_top = 17.0
+offset_right = 756.0
+offset_bottom = 57.0
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("14_6ioyp")
+theme_override_font_sizes/font_size = 40
+text = "Gun Out Of Ammo !!"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="CanvasLayer"]
+visible = false
+offset_left = 244.0
+offset_top = -10.0
+offset_right = 917.0
+offset_bottom = 78.0
+
+[node name="Mousebuttonright" type="Sprite2D" parent="CanvasLayer/HBoxContainer2"]
+position = Vector2(712, 44)
+scale = Vector2(3, 3)
+texture = ExtResource("12_6ioyp")
+
+[node name="Label" type="Label" parent="CanvasLayer/HBoxContainer2"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_chwpn")
+theme_override_font_sizes/font_size = 40
+text = "Go On Top of The Weapon Then Press"
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="CanvasLayer"]
+visible = false
+offset_left = 237.0
+offset_top = -5.0
+offset_right = 922.0
+offset_bottom = 69.0
+
+[node name="Label" type="Label" parent="CanvasLayer/HBoxContainer3"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_chwpn")
+theme_override_font_sizes/font_size = 40
+text = "Press Mouse Scroolwheel to Lock On"
+
+[node name="Mousebuttonmiddle" type="Sprite2D" parent="CanvasLayer/HBoxContainer3"]
+position = Vector2(701, 36)
+scale = Vector2(3, 3)
+texture = ExtResource("13_8yhm2")
+
+[node name="controltimer" type="Timer" parent="."]
+wait_time = 5.0
+one_shot = true
+
+[node name="weaponcontainer" type="Node2D" parent="."]
+
+[node name="Pick_up_pis" parent="weaponcontainer" instance=ExtResource("11_af3po")]
+position = Vector2(1169, 291)
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(1383.75, 573.5)
+shape = SubResource("RectangleShape2D_oovug")
+
+[node name="manquincontainer" type="Node2D" parent="."]
+
+[node name="Manquin" parent="manquincontainer" instance=ExtResource("13_6r07y")]
+position = Vector2(1972, 971)
+
+[node name="easteregg" type="Node" parent="."]
+
+[node name="Image" type="Sprite2D" parent="easteregg"]
+position = Vector2(1671, 2029)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("15_8i23i")
+
+[node name="Top" type="Sprite2D" parent="easteregg"]
+position = Vector2(1725, 2027)
+rotation = -3.14159
+scale = Vector2(4, 4)
+texture = ExtResource("15_oovug")
+
+[node name="easterlocation" type="Area2D" parent="easteregg"]
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="easteregg/easterlocation"]
+position = Vector2(1370, 1816)
+shape = SubResource("RectangleShape2D_8yhm2")
+
+[node name="deathCamera2D" type="Camera2D" parent="."]
+
+[node name="respawntimer" type="Timer" parent="."]
+wait_time = 4.0
+one_shot = true
+
+[connection signal="timeout" from="controltimer" to="." method="_on_controltimer_timeout"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="easteregg/easterlocation" to="." method="_on_easterlocation_body_entered"]
+[connection signal="timeout" from="respawntimer" to="." method="_on_respawntimer_timeout"]

@@ -1,0 +1,6 @@
+Narrator (Boss): Lets's start with the basics then rookie,
+Narrator (Boss2): Use the good old WASD to move arround, Step lightly. The ground here? It remembers blood.
+Narrator (Boss2): note that the controls arent changeable we hadn't enough time to fix that
+Narrator (Boss): how about you move around a little just to get the hang of it
+[signal arg="Shooting"]
+[end_timeline]

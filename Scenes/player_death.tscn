@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://y16w3ucpprst"]
+
+[ext_resource type="Texture2D" uid="uid://c7e88def4ush" path="res://Assets/Mc/mc-death.png" id="1_cb3vf"]
+
+[node name="player_death" type="Sprite2D"]
+scale = Vector2(3, 3)
+texture = ExtResource("1_cb3vf")

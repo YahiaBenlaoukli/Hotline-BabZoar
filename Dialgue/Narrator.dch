@@ -1,0 +1,60 @@
+{
+"@path": "res://addons/dialogic/Resources/character.gd",
+"@subpath": NodePath(""),
+&"_translation_id": "",
+&"color": Color(1, 1, 1, 1),
+&"custom_info": {
+"sound_mood_default": "",
+"sound_moods": {},
+"style": "Style1"
+},
+&"default_portrait": "Boss",
+&"description": "",
+&"display_name": "Boss",
+&"mirror": false,
+&"nicknames": ["Nari-Chan"],
+&"offset": Vector2(0, 0),
+&"portraits": {
+"Boss": {
+"export_overrides": {
+"image": "\"res://Assets/Characters/boss1.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": "res://addons/dialogic/Modules/Character/default_portrait.tscn",
+"sound_mood": "Mood 1"
+},
+"Boss2": {
+"export_overrides": {
+"image": "\"res://Assets/Characters/boss2.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": "res://addons/dialogic/Modules/Character/default_portrait.tscn",
+"sound_mood": "Mood 1"
+},
+"boss3": {
+"export_overrides": {
+"image": "\"res://Assets/Characters/boss3.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": "",
+"sound_mood": "Mood 1"
+},
+"boss4": {
+"export_overrides": {
+"image": "\"res://Assets/Characters/boss4.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": "",
+"sound_mood": "Mood 1"
+}
+},
+&"scale": 1.0
+}

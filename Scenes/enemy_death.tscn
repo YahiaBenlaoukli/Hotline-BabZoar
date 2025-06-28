@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://dg42xfb1r5itj"]
+
+[ext_resource type="Texture2D" uid="uid://cmlnd6mxie82r" path="res://Assets/Enemies/Enemie1/enemy-death.png" id="1_x1jjj"]
+
+[node name="enemy_death" type="Sprite2D"]
+scale = Vector2(3, 3)
+texture = ExtResource("1_x1jjj")

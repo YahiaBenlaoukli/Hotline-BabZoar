@@ -1,0 +1,67 @@
+[gd_scene load_steps=7 format=3 uid="uid://dnuy2u6e5dv60"]
+
+[ext_resource type="Script" uid="uid://cdwxnjmukr3w2" path="res://Scripts/pick_up_pistol.gd" id="1_siajw"]
+[ext_resource type="Texture2D" uid="uid://bnlyir275y5nj" path="res://Assets/Guns/M92.png" id="2_88atn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4vglv"]
+size = Vector2(25, 25)
+
+[sub_resource type="Animation" id="Animation_fh2nq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_e40xj"]
+resource_name = "Waiting"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.233333, 0.6, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 6), Vector2(0, -6), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_swjv5"]
+_data = {
+&"RESET": SubResource("Animation_fh2nq"),
+&"Waiting": SubResource("Animation_e40xj")
+}
+
+[node name="PickUpPistol" type="Area2D"]
+scale = Vector2(2, 2)
+collision_mask = 3
+script = ExtResource("1_siajw")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_88atn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_4vglv")
+metadata/_edit_lock_ = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_swjv5")
+}
+autoplay = "Waiting"
+speed_scale = 0.5
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
