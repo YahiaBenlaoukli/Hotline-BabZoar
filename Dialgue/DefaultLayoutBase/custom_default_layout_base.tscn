@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://drcgie6e2iroi"]
+[gd_scene format=3 uid="uid://drcgie6e2iroi"]
 
 [ext_resource type="Script" uid="uid://bfhtyqwsnhycl" path="res://Dialgue/DefaultLayoutBase/default_layout_base.gd" id="1_ifsho"]
 
-[node name="DefaultLayoutBase" type="CanvasLayer"]
+[node name="DefaultLayoutBase" type="CanvasLayer" unique_id=43741421]
 script = ExtResource("1_ifsho")

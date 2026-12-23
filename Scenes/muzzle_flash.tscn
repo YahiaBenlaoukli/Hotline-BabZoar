@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" uid="uid://bx1xofyqulh15" path="res://Assets/Bullets/All_Fire_Bullet_Pixel_16x16_00.png" id="1_fire"]
+
+[node name="MuzzleFlash" type="Sprite2D"]
+z_index = 11
+scale = Vector2(3, 3)
+texture = ExtResource("1_fire")
+hframes = 4
+region_enabled = true
+region_rect = Rect2(96, 80, 64, 16)

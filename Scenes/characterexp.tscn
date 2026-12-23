@@ -1,7 +1,7 @@
-[gd_scene load_steps=8 format=3 uid="uid://4p3hoh58nhxw"]
+[gd_scene format=3 uid="uid://4p3hoh58nhxw"]
 
 [ext_resource type="Texture2D" uid="uid://crkf8drq3fst4" path="res://Assets/Wrold/intanstance.png" id="1_nyn7o"]
-[ext_resource type="Script" uid="uid://buyybjahuweey" path="res://Scenes/characterexp.gd" id="2_l565b"]
+[ext_resource type="Script" uid="uid://buyybjahuweey" path="res://Scripts/characterexp.gd" id="2_l565b"]
 
 [sub_resource type="Gradient" id="Gradient_krl5t"]
 offsets = PackedFloat32Array(0.530864, 1)
@@ -29,7 +29,7 @@ scale_max = 10.0
 scale_curve = SubResource("CurveTexture_qm4mv")
 color_ramp = SubResource("GradientTexture1D_nyn7o")
 
-[node name="characterexp" type="GPUParticles2D"]
+[node name="characterexp" type="GPUParticles2D" unique_id=536586450]
 self_modulate = Color(1, 0, 0, 1)
 emitting = false
 amount = 50

@@ -1,7 +1,7 @@
-[gd_scene load_steps=9 format=3 uid="uid://b3utbucko082w"]
+[gd_scene format=3 uid="uid://b3utbucko082w"]
 
 [ext_resource type="Script" uid="uid://kwjf4gkoxho" path="res://Scripts/Cursor.gd" id="1_bosnn"]
-[ext_resource type="Texture2D" uid="uid://b5bfjtw174au4" path="res://Assets/Wrold/sprCursor_strip13.png" id="2_7fgk5"]
+[ext_resource type="Texture2D" uid="uid://b5bfjtw174au4" path="res://Assets/UI/sprCursor_strip13.png" id="2_7fgk5"]
 
 [sub_resource type="GDScript" id="GDScript_gxx53"]
 script/source = "extends Sprite2D
@@ -115,23 +115,21 @@ _data = {
 &"RESET": SubResource("Animation_o3lwx")
 }
 
-[node name="Cursor" type="Area2D"]
+[node name="Cursor" type="Area2D" unique_id=1362227723]
 scale = Vector2(2, 2)
 collision_mask = 7
 script = ExtResource("1_bosnn")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=653306760]
 texture = ExtResource("2_7fgk5")
 hframes = 13
 script = SubResource("GDScript_gxx53")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=662825254]
 shape = SubResource("RectangleShape2D_84ndx")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_wnsjr")
-}
-autoplay = "Cursor"
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1620125619]
+libraries/ = SubResource("AnimationLibrary_wnsjr")
+autoplay = &"Cursor"
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

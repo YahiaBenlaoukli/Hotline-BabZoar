@@ -13,9 +13,11 @@ var original_material: Material
 
 var pistol_pickup_scene = preload("res://Scenes/pick_up_pistol.tscn")
 var assulat_pickup_scene = preload("res://Scenes/pick_up_assualt.tscn")
-var stun_shader = preload("res://sprite.gdshader")  # Adjust path
+var crowbar_pickup_scene = preload("res://Scenes/pick_up_crowbar.tscn")
+var stun_shader = preload("res://Assets/Shaders/sprite.gdshader")  # Adjust path
 var blood_stain_scene = preload("res://Scenes/blood_stain.tscn")
 var actor_death_scene = preload("res://Scenes/enemy_death.tscn")
+var headless_scene = preload("res://Scenes/enemy_headless.tscn")
 func _ready():
 	ai.initialize(self,weapon,team.team)
 	weapon.initialize(team.team,10)
@@ -43,13 +45,15 @@ func shoot_at_target(target: CharacterBody2D,wait_time : float):
 func get_team() -> int:
 	return team.team
 
-func _process(delta):
+func _physics_process(_delta):
 	move_and_slide()
 
-func handle_hit(bullet_position : Vector2):
+func handle_hit(bullet_position : Vector2, by_crowbar := false):
+	if is_queued_for_deletion():
+		return  # two bullets in the same frame
 	var blood_stain = blood_stain_scene.instantiate()
 	blood_stain.global_position = global_position
-	var actor_dead = actor_death_scene.instantiate()
+	var actor_dead = (headless_scene if by_crowbar else actor_death_scene).instantiate()
 	actor_dead.global_position = global_position
 	
 	# Calculate the direction from the actor to the bullet source
@@ -63,20 +67,30 @@ func handle_hit(bullet_position : Vector2):
 	var rotation_angle = hit_direction.angle()
 	blood_stain.rotation = rotation_angle
 	actor_dead.rotation = rotation_angle
+	actor_dead.global_position += wall_push(rotation_angle)
 	
 	get_tree().current_scene.add_child(blood_stain)
 	get_tree().current_scene.add_child(actor_dead)
 	actor_death()
-func rotate_toward(location : Vector2):
-	rotation = lerp(rotation,global_position.direction_to(location).angle(),0.1)
-	
+	if by_crowbar:
+		Globals.shake(16.0)
+## Keeps the lying body off nearby walls. It reaches 72 px behind the enemy and 40 px to the sides
+func wall_push(angle: float) -> Vector2:
+	var push := Vector2.ZERO
+	for reach in [Vector2(-72, 0), Vector2(0, -40), Vector2(0, 40)]:
+		var end: Vector2 = global_position + reach.rotated(angle)
+		var hit := get_world_2d().direct_space_state.intersect_ray(PhysicsRayQueryParameters2D.create(global_position, end, 1))
+		if hit:
+			push += hit.position - end
+	return push
+
 func actor_death() -> void:
-	if weapon.type == Globals.WeaponType.PISTOL:
-		var pickup = pistol_pickup_scene.instantiate()
+	if weapon.type in [Globals.WeaponType.PISTOL, Globals.WeaponType.MELEE]:
+		var pickup = (pistol_pickup_scene if weapon.type == Globals.WeaponType.PISTOL else crowbar_pickup_scene).instantiate()
 		pickup.position = global_position
-		get_tree().current_scene.add_child(pickup)
-	print(weapon.type)
+		get_tree().current_scene.add_child.call_deferred(pickup)
 	queue_free()
+	Globals.enemy_killed.emit(global_position)
 
 func apply_stun_effect():
 	# Only apply to this specific enemy instance

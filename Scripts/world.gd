@@ -15,8 +15,6 @@ func _ready():
 
 func _physics_process(delta: float) -> void:
 	show_bullets()
-	if Input.is_action_just_pressed("respawn"):
-		get_tree().change_scene_to_file("res://Scenes/world.tscn")
 	if player:
 		death_camera.position = player.global_position
 
@@ -25,7 +23,7 @@ func _exit_tree():
 
 func show_bullets() -> void:
 	if player:
-		if is_instance_valid(player.weapon):
+		if is_instance_valid(player.weapon) and player.weapon.type != Globals.WeaponType.MELEE:
 			label.visible = true
 			label.text = str(player.weapon.current_ammo) + " / " + str(player.weapon.max_ammo) 
 			if player.weapon.current_ammo == 0:
@@ -34,3 +32,4 @@ func show_bullets() -> void:
 				ammo_status.visible = false
 		else:
 			label.visible = false
+			ammo_status.visible = false

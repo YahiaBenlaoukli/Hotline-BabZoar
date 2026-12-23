@@ -1,12 +1,12 @@
-[gd_scene load_steps=3 format=3 uid="uid://djfclig0h5rxn"]
+[gd_scene format=3 uid="uid://djfclig0h5rxn"]
 
 [ext_resource type="Texture2D" uid="uid://crkf8drq3fst4" path="res://Assets/Wrold/intanstance.png" id="1_k7wy1"]
-[ext_resource type="Script" uid="uid://7u47t42eqsgf" path="res://Scenes/blood_stain.gd" id="2_ubn4m"]
+[ext_resource type="Script" uid="uid://7u47t42eqsgf" path="res://Scripts/blood_stain.gd" id="2_ubn4m"]
 
-[node name="blood_stain" type="CPUParticles2D"]
+[node name="blood_stain" type="CPUParticles2D" unique_id=1626637842]
 amount = 24
 texture = ExtResource("1_k7wy1")
-lifetime = 0.2
+lifetime = 1.0
 explosiveness = 1.0
 gravity = Vector2(0, 0)
 initial_velocity_min = 100.0
@@ -15,7 +15,7 @@ scale_amount_min = 0.0
 scale_amount_max = 3.0
 script = ExtResource("2_ubn4m")
 
-[node name="Timer" type="Timer" parent="."]
+[node name="Timer" type="Timer" parent="." unique_id=256299977]
 wait_time = 0.15
 one_shot = true
 autostart = true

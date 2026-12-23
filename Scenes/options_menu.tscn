@@ -1,0 +1,135 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/options_menu.gd" id="1_script"]
+[ext_resource type="Theme" uid="uid://k28mxdd2m3w8" path="res://Assets/UI/theme.tres" id="2_theme"]
+[ext_resource type="FontFile" uid="uid://c0vt2ssmjad0v" path="res://Assets/Fonts/Minecraft.ttf" id="3_font"]
+
+[ext_resource type="Texture2D" path="res://Assets/UI/slider_grabber.png" id="4_grabber"]
+
+[sub_resource type="StyleBoxFlat" id="track"]
+content_margin_top = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.25, 0.25, 0.3, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.08, 0.08, 0.1, 1)
+
+[sub_resource type="StyleBoxFlat" id="filled"]
+content_margin_top = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.85, 0.85, 0.9, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.08, 0.08, 0.1, 1)
+
+[node name="OptionsMenu" type="VBoxContainer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -140.0
+offset_right = 260.0
+offset_bottom = 140.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+theme_override_constants/separation = 20
+alignment = 1
+script = ExtResource("1_script")
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 40
+text = "Options"
+horizontal_alignment = 1
+
+[node name="WindowMode" type="HBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="WindowMode"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 28
+text = "Display"
+
+[node name="OptionButton" type="OptionButton" parent="WindowMode"]
+custom_minimum_size = Vector2(260, 60)
+theme_override_constants/arrow_margin = 16
+layout_mode = 2
+alignment = 1
+
+[node name="Resolution" type="HBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Resolution"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 28
+text = "Resolution"
+
+[node name="OptionButton" type="OptionButton" parent="Resolution"]
+custom_minimum_size = Vector2(260, 60)
+theme_override_constants/arrow_margin = 16
+layout_mode = 2
+alignment = 1
+
+[node name="Music" type="HBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Music"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 28
+text = "Music"
+
+[node name="Slider" type="HSlider" parent="Music"]
+custom_minimum_size = Vector2(260, 36)
+layout_mode = 2
+theme_override_icons/grabber = ExtResource("4_grabber")
+theme_override_icons/grabber_highlight = ExtResource("4_grabber")
+theme_override_styles/slider = SubResource("track")
+theme_override_styles/grabber_area = SubResource("filled")
+theme_override_styles/grabber_area_highlight = SubResource("filled")
+max_value = 1.0
+step = 0.05
+
+[node name="Effects" type="HBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Effects"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 28
+text = "Effects"
+
+[node name="Slider" type="HSlider" parent="Effects"]
+custom_minimum_size = Vector2(260, 36)
+layout_mode = 2
+theme_override_icons/grabber = ExtResource("4_grabber")
+theme_override_icons/grabber_highlight = ExtResource("4_grabber")
+theme_override_styles/slider = SubResource("track")
+theme_override_styles/grabber_area = SubResource("filled")
+theme_override_styles/grabber_area_highlight = SubResource("filled")
+max_value = 1.0
+step = 0.05
+
+[node name="Back" type="Button" parent="."]
+custom_minimum_size = Vector2(190, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Back"
+
+[connection signal="item_selected" from="WindowMode/OptionButton" to="." method="_on_window_mode_selected"]
+[connection signal="item_selected" from="Resolution/OptionButton" to="." method="_on_resolution_selected"]
+[connection signal="pressed" from="Back" to="." method="_on_back_pressed"]
