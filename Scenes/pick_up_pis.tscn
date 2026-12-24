@@ -52,6 +52,8 @@ _data = {
 collision_layer = 8
 gravity_scale = 0.0
 script = ExtResource("1_cyd7m")
+weapon_type = 6
+weapon_ammo = 6
 
 [node name="Area2D" type="Area2D" parent="." unique_id=2009074857]
 collision_mask = 7

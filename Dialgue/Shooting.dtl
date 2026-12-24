@@ -1,4 +1,4 @@
 Narrator (Boss): it looks like you started to getting the hang of it  rookie
 Narrator (Boss2): so now lets start the importatn thing which is the Shooting
-Narrator (Boss): but before that you need a weapon , for that meet me at the upside room
+Narrator (Boss): but before that you need a weapon , for that go inside, walk through the hall and meet me at the upside room
 [signal arg="upside"]

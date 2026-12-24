@@ -1,0 +1,89 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/bus_ride.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://Assets/Wrold/Road.png" id="2_road"]
+[ext_resource type="Texture2D" path="res://Assets/Wrold/Bus.png" id="3_bus"]
+[ext_resource type="FontFile" path="res://Assets/Fonts/Minecraft.ttf" id="4_font"]
+
+[node name="BusRide" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Road" type="Parallax2D" parent="."]
+repeat_size = Vector2(1152, 0)
+autoscroll = Vector2(950, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Road"]
+scale = Vector2(3, 3)
+texture = ExtResource("2_road")
+centered = false
+
+[node name="Bus" type="Sprite2D" parent="."]
+position = Vector2(576, 250)
+scale = Vector2(3, 3)
+texture = ExtResource("3_bus")
+vframes = 2
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Title" type="Label" parent="CanvasLayer"]
+offset_top = 350.0
+offset_right = 1152.0
+offset_bottom = 420.0
+theme_override_colors/font_color = Color(1, 0.72, 0.2, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 56
+text = "NEXT STOP..."
+horizontal_alignment = 1
+
+[node name="Panel" type="ColorRect" parent="CanvasLayer"]
+offset_left = 80.0
+offset_top = 422.0
+offset_right = 1072.0
+offset_bottom = 632.0
+color = Color(0.03, 0.02, 0.06, 0.75)
+
+[node name="Rows" type="Control" parent="CanvasLayer"]
+anchors_preset = 0
+
+[node name="Grade" type="Label" parent="CanvasLayer"]
+visible = false
+offset_left = 840.0
+offset_top = 396.0
+offset_right = 1060.0
+offset_bottom = 596.0
+rotation = 0.1
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 20
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 180
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Word" type="Label" parent="CanvasLayer"]
+visible = false
+offset_left = 830.0
+offset_top = 584.0
+offset_right = 1070.0
+offset_bottom = 628.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 36
+horizontal_alignment = 1
+
+[node name="Flash" type="ColorRect" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+
+[node name="Fade" type="ColorRect" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)

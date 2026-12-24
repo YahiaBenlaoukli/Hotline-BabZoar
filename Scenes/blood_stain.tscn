@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://crkf8drq3fst4" path="res://Assets/Wrold/intanstance.png" id="1_k7wy1"]
 [ext_resource type="Script" uid="uid://7u47t42eqsgf" path="res://Scripts/blood_stain.gd" id="2_ubn4m"]
 
-[node name="blood_stain" type="CPUParticles2D" unique_id=1626637842]
+[node name="blood_stain" type="CPUParticles2D" unique_id=1626637842 groups=["blood"]]
 amount = 24
 texture = ExtResource("1_k7wy1")
 lifetime = 1.0

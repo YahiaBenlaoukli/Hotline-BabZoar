@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://xblrh5kcyqgk"]
 
+[ext_resource type="PackedScene" path="res://Scenes/shadow.tscn" id="shadow"]
 [ext_resource type="Script" uid="uid://cxh3lmel5wrjf" path="res://Scripts/Weapon.gd" id="1_cki3k"]
 [ext_resource type="Texture2D" path="res://Assets/Guns/Pistol-TopDown.png" id="3_8n0kr"]
 
@@ -133,6 +134,8 @@ position = Vector2(-20, 5)
 scale = Vector2(5, 5)
 texture = ExtResource("3_8n0kr")
 hframes = 5
+
+[node name="Shadow" parent="Sprite2D" instance=ExtResource("shadow")]
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=670629217]
 libraries/ = SubResource("AnimationLibrary_do1id")

@@ -3,6 +3,20 @@
 [ext_resource type="Script" uid="uid://58n7o1jdycrw" path="res://Scripts/main_screen.gd" id="1_b1vw1"]
 [ext_resource type="Theme" uid="uid://k28mxdd2m3w8" path="res://Assets/UI/theme.tres" id="1_p8vjv"]
 [ext_resource type="PackedScene" path="res://Scenes/options_menu.tscn" id="3_options"]
+[ext_resource type="PackedScene" path="res://Scenes/levels_menu.tscn" id="4_levels"]
+[ext_resource type="Texture2D" path="res://Assets/Wrold/Road.png" id="5_road"]
+[ext_resource type="Texture2D" path="res://Assets/Wrold/Bus.png" id="6_bus"]
+[ext_resource type="Texture2D" path="res://Assets/Characters/boss1.png" id="7_boss"]
+[ext_resource type="FontFile" path="res://Assets/Fonts/Minecraft.ttf" id="8_font"]
+
+[sub_resource type="Gradient" id="Gradient_night"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(0.05, 0.01, 0.12, 0.92, 0.16, 0.02, 0.24, 0.35, 0.75, 0.05, 0.4, 0.4)
+
+[sub_resource type="GradientTexture2D" id="Texture_night"]
+gradient = SubResource("Gradient_night")
+width = 256
+height = 8
 
 [node name="MainScreen" type="Control" unique_id=392291182]
 layout_mode = 3
@@ -13,56 +27,101 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_b1vw1")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=378292957]
+[node name="Road" type="Parallax2D" parent="."]
+modulate = Color(0.5, 0.42, 0.85, 1)
+repeat_size = Vector2(1152, 0)
+autoscroll = Vector2(500, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Road"]
+scale = Vector2(3, 3)
+texture = ExtResource("5_road")
+centered = false
+
+[node name="Bus" type="Sprite2D" parent="."]
+modulate = Color(0.8, 0.7, 0.95, 1)
+position = Vector2(600, 330)
+scale = Vector2(3, 3)
+texture = ExtResource("6_bus")
+vframes = 2
+
+[node name="Night" type="TextureRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.0352941, 0, 0, 1)
+mouse_filter = 2
+texture = SubResource("Texture_night")
+expand_mode = 1
+
+[node name="Boss" type="Sprite2D" parent="."]
+position = Vector2(900, 404)
+scale = Vector2(8, 8)
+texture = ExtResource("7_boss")
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 22.0
+offset_right = 850.0
+offset_bottom = 122.0
+theme_override_colors/font_color = Color(1, 0.25, 0.55, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0.1, 0.85, 0.95, 1)
+theme_override_constants/outline_size = 12
+theme_override_constants/shadow_offset_x = 6
+theme_override_constants/shadow_offset_y = 6
+theme_override_fonts/font = ExtResource("8_font")
+theme_override_font_sizes/font_size = 84
+text = "HOTLINE BABZOAR"
 
 [node name="BoxContainer" type="BoxContainer" parent="." unique_id=1645734127]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -96.0
-offset_top = -210.0
-offset_right = 97.0
-offset_bottom = 210.0
-grow_horizontal = 2
-grow_vertical = 2
-alignment = 1
+layout_mode = 0
+offset_left = 60.0
+offset_top = 140.0
+offset_right = 290.0
+offset_bottom = 628.0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="BoxContainer" unique_id=770539640]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="StartGame" type="Button" parent="BoxContainer/VBoxContainer" unique_id=1262114126]
+[node name="Continue" type="Button" parent="BoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 74)
 layout_mode = 2
-size_flags_vertical = 3
+theme = ExtResource("1_p8vjv")
+text = "Continue"
+
+[node name="StartGame" type="Button" parent="BoxContainer/VBoxContainer" unique_id=1262114126]
+custom_minimum_size = Vector2(0, 74)
+layout_mode = 2
 theme = ExtResource("1_p8vjv")
 text = "Start Game"
 
-[node name="Tutorial" type="Button" parent="BoxContainer/VBoxContainer" unique_id=107501743]
+[node name="Levels" type="Button" parent="BoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 74)
 layout_mode = 2
-size_flags_vertical = 3
+theme = ExtResource("1_p8vjv")
+text = "Levels"
+
+[node name="Tutorial" type="Button" parent="BoxContainer/VBoxContainer" unique_id=107501743]
+custom_minimum_size = Vector2(0, 74)
+layout_mode = 2
 theme = ExtResource("1_p8vjv")
 text = "Tutorial"
 
 [node name="Options" type="Button" parent="BoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 74)
 layout_mode = 2
-size_flags_vertical = 3
 theme = ExtResource("1_p8vjv")
 text = "Options"
 
 [node name="Quit" type="Button" parent="BoxContainer/VBoxContainer" unique_id=1783459249]
+custom_minimum_size = Vector2(0, 74)
 layout_mode = 2
-size_flags_vertical = 3
 theme = ExtResource("1_p8vjv")
 text = "Quit"
 
@@ -70,6 +129,13 @@ text = "Quit"
 visible = false
 layout_mode = 1
 
+[node name="LevelsMenu" parent="." instance=ExtResource("4_levels")]
+visible = false
+layout_mode = 1
+
+[connection signal="pressed" from="BoxContainer/VBoxContainer/Continue" to="." method="_on_continue_pressed"]
+[connection signal="pressed" from="BoxContainer/VBoxContainer/Levels" to="." method="_on_levels_pressed"]
+[connection signal="closed" from="LevelsMenu" to="." method="_on_levels_menu_closed"]
 [connection signal="pressed" from="BoxContainer/VBoxContainer/StartGame" to="." method="_on_start_game_pressed"]
 [connection signal="pressed" from="BoxContainer/VBoxContainer/Tutorial" to="." method="_on_tutorial_pressed"]
 [connection signal="pressed" from="BoxContainer/VBoxContainer/Options" to="." method="_on_options_pressed"]

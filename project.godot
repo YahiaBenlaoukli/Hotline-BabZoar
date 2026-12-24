@@ -29,17 +29,23 @@ directories/dch_directory={
 directories/dtl_directory={
 "Level_1": "res://Dialgue/Level_1.dtl",
 "Shooting": "res://Dialgue/Shooting.dtl",
+"adrenaline": "res://Dialgue/adrenaline.dtl",
 "controls": "res://Dialgue/controls.dtl",
+"crowbar": "res://Dialgue/crowbar.dtl",
+"dash": "res://Dialgue/dash.dtl",
 "easteregg": "res://Dialgue/easteregg.dtl",
 "ending_tuto": "res://Dialgue/ending_tuto.dtl",
+"heavy": "res://Dialgue/heavy.dtl",
 "leftside": "res://Dialgue/leftside.dtl",
 "leftside2": "res://Dialgue/leftside2.dtl",
 "pickup": "res://Dialgue/pickup.dtl",
+"revolver": "res://Dialgue/revolver.dtl",
 "rightside": "res://Dialgue/rightside.dtl",
+"strike": "res://Dialgue/strike.dtl",
 "upside": "res://Dialgue/upside.dtl"
 }
 glossary/default_case_sensitive=true
-text/letter_speed=0.01
+text/letter_speed=0.015
 audio/max_channels=4.0
 choices/autofocus_first=true
 choices/delay=0.2
@@ -56,9 +62,9 @@ text/text_reveal_skip_delay=0.1
 text/advance_delay=0.1
 text/autoadvance_per_character_delay=0.1
 text/autoadvance_ignored_characters_enabled=true
-animations/join_default_length=0.5
+animations/join_default_length=0.0
 animations/join_default_wait=true
-animations/leave_default_length=0.5
+animations/leave_default_length=0.0
 animations/leave_default_wait=true
 animations/cross_fade_default_length=0.5
 variables={}
@@ -66,6 +72,7 @@ layout/style_directory={
 "": "res://Dialgue/Style1.tres",
 "Style1": "res://Dialgue/Style1.tres"
 }
+portraits/default_portrait="res://Dialgue/talking_portrait.tscn"
 
 [dotnet]
 

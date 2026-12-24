@@ -82,6 +82,21 @@ theme_override_constants/arrow_margin = 16
 layout_mode = 2
 alignment = 1
 
+[node name="Flashing" type="HBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Flashing"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 28
+text = "Shake + flashes"
+
+[node name="Button" type="Button" parent="Flashing"]
+custom_minimum_size = Vector2(260, 60)
+layout_mode = 2
+text = "On"
+
 [node name="Music" type="HBoxContainer" parent="."]
 layout_mode = 2
 
@@ -132,4 +147,5 @@ text = "Back"
 
 [connection signal="item_selected" from="WindowMode/OptionButton" to="." method="_on_window_mode_selected"]
 [connection signal="item_selected" from="Resolution/OptionButton" to="." method="_on_resolution_selected"]
+[connection signal="pressed" from="Flashing/Button" to="." method="_on_flashing_pressed"]
 [connection signal="pressed" from="Back" to="." method="_on_back_pressed"]

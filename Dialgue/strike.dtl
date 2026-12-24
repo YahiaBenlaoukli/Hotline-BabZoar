@@ -1,0 +1,5 @@
+Narrator (Boss): Fast little thing, aren't you? One last trick, and it is a nasty one.
+Narrator (Boss2): Hold the crowbar, lock on to someone with the scroll wheel button, then press E.
+Narrator (Boss): You will be standing in front of him before he can blink. It needs a full bar and no walls in the way.
+[signal arg="lesson"]
+[end_timeline]

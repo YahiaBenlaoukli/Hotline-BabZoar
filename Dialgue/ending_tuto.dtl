@@ -1,2 +1,3 @@
 Narrator (Boss2): Excellent rookie that wrap it up
 Narrator (Boss): you are ready now for the battle filed go now and make me proud
+[signal arg="tuto_ended"]

@@ -19,7 +19,9 @@ func _ready():
 	original_mask = collision_mask
 	contact_monitor = true
 	max_contacts_reported = 4
-	if weapon_type == Globals.WeaponType.ASSAULT:
+	if weapon_type == Globals.WeaponType.PISTOL:
+		$Sprite2D.texture = preload("res://Assets/Guns/M92.png")
+	elif weapon_type == Globals.WeaponType.ASSAULT:
 		$Sprite2D.texture = preload("res://Assets/Guns/M15.png")
 	elif weapon_type == Globals.WeaponType.MELEE:
 		$Sprite2D.texture = preload("res://Assets/Guns/Crowbar.png")

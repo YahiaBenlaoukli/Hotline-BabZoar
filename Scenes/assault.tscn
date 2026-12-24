@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://duwetpeqctkfs"]
 
+[ext_resource type="PackedScene" path="res://Scenes/shadow.tscn" id="shadow"]
 [ext_resource type="Texture2D" path="res://Assets/Guns/Rifle-TopDown.png" id="1_2df4a"]
 [ext_resource type="Script" uid="uid://b5avuiyyhthbx" path="res://Scripts/node_2d.gd" id="1_aub4q"]
 
@@ -33,6 +34,8 @@ type = 2
 position = Vector2(-13.3333, 0.833333)
 scale = Vector2(1.66667, 1.66667)
 texture = ExtResource("1_2df4a")
+
+[node name="Shadow" parent="Sprite2D" instance=ExtResource("shadow")]
 
 [node name="AttackCooldown" type="Timer" parent="." unique_id=1179462038]
 wait_time = 0.1

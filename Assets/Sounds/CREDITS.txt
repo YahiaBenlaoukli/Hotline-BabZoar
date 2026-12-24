@@ -5,11 +5,17 @@ pickup_gun.wav   "LowerGunCock" by woodmoose, CC BY 4.0, https://freesound.org/s
 kill.wav         "Intense Gore Sound: Opening Chest Cavity" by MinecraftGamerLR, CC BY-NC 4.0 (NON-COMMERCIAL ONLY), https://freesound.org/s/728695/
 rifle.wav        "AssaultRifle1" by SuperPhat, CC0, https://freesound.org/s/404562/
 pistol.wav       "Pocket Pistol gunshot 2 (Outside of room)" by mahecic, CC0, https://freesound.org/s/803497/
+revolver.wav     made from the same "Pocket Pistol gunshot 2" by mahecic, CC0, https://freesound.org/s/803497/
 hit.wav          "Tube hit 08, high+ringing" by dersinnsspace, CC0, https://freesound.org/s/435223/
 hurt.wav         "Grunt2 - Death Pain" by tonsil5, CC0, https://freesound.org/s/416838/
 swing.wav        "Swinging staff whoosh (strong) 04" by Nightflame, CC0, https://freesound.org/s/422513/
 step_floor.wav   "StepOnWood-014" by kretopi, CC0, https://freesound.org/s/406750/
 step_grass*.wav  "SlowStepsOnGrass10" by falcospizaetus, CC0, https://freesound.org/s/489956/
+
+Music by LoudKevin, CC BY 4.0, looped and volume-adjusted for this game
+Main menu        "Warmth (140BPM/LOOP)", https://freesound.org/s/861789/
+Tutorial         "Home (140BPM/Loop)", https://freesound.org/s/857237/
+Levels           "Oncoming (Loop/140BPM)", https://freesound.org/s/866845/
 
 CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
 CC BY-NC 4.0: https://creativecommons.org/licenses/by-nc/4.0/

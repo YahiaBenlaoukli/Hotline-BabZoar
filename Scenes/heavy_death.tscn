@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/enemy_death.tscn" id="base"]
+[ext_resource type="Texture2D" path="res://Assets/Enemies/Enemie1/heavy-death.png" id="body"]
+
+[node name="heavy_death" instance=ExtResource("base")]
+scale = Vector2(4, 4)
+texture = ExtResource("body")

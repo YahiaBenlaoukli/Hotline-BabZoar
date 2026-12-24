@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bj2llr1tmp1vi"]
 
+[ext_resource type="PackedScene" path="res://Scenes/shadow.tscn" id="shadow"]
 [ext_resource type="Shader" uid="uid://cak0a06jik7rg" path="res://Assets/Shaders/sprite.gdshader" id="1_8uf12"]
 [ext_resource type="Script" uid="uid://mgne7pn6ecbh" path="res://Scripts/Actor.gd" id="1_cfqk8"]
 [ext_resource type="Texture2D" uid="uid://dssglxwkbwvnl" path="res://Assets/Mc/main_character-Idle-Sheet.png" id="2_simp5"]
@@ -224,6 +225,8 @@ material = SubResource("ShaderMaterial_8uf12")
 position = Vector2(6.66667, 0)
 texture = ExtResource("2_simp5")
 hframes = 4
+
+[node name="Shadow" parent="Sprite2D" instance=ExtResource("shadow")]
 
 [node name="Weapon" parent="." unique_id=611806919 instance=ExtResource("6_rqbhh")]
 position = Vector2(16.6667, 5)

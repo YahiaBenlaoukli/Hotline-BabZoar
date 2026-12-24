@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Dialgue/talking_portrait.gd" id="1_script"]
+
+[node name="TalkingPortrait" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Portrait" type="Sprite2D" parent="."]
+centered = false
+
+[node name="Mouth" type="Sprite2D" parent="Portrait"]
+visible = false
+position = Vector2(28, 36)
+centered = false
+region_enabled = true
+region_rect = Rect2(28, 36, 6, 5)

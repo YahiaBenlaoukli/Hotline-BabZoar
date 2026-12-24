@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://il1wt7154x35"]
 
+[ext_resource type="PackedScene" path="res://Scenes/shadow.tscn" id="shadow"]
 [ext_resource type="Script" uid="uid://bd36qygmffagp" path="res://Scripts/manquin.gd" id="1_d4ijq"]
 [ext_resource type="Texture2D" uid="uid://dl1r04kjl0c02" path="res://Assets/Enemies/Enemie1/enemy1-Idle.png" id="2_sf52t"]
 [ext_resource type="Texture2D" uid="uid://dssglxwkbwvnl" path="res://Assets/Mc/main_character-Idle-Sheet.png" id="3_rnhgt"]
@@ -216,6 +217,8 @@ material = SubResource("ShaderMaterial_8uf12")
 position = Vector2(6.66667, 0)
 texture = ExtResource("3_rnhgt")
 hframes = 4
+
+[node name="Shadow" parent="Sprite2D" instance=ExtResource("shadow")]
 
 [node name="shoottimer" type="Timer" parent="." unique_id=731090639]
 one_shot = true

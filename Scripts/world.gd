@@ -7,9 +7,10 @@ extends Node2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	Globals.play_song("level")
 	ammo_status.visible = false
 	randomize()
-	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
+	Input.set_mouse_mode(Input.MOUSE_MODE_CONFINED_HIDDEN)  # it has to stay in the window for aiming
 	
 
 

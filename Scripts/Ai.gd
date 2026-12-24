@@ -1,10 +1,11 @@
 extends Node2D
 
-enum State { PATROL, ENGAGE, FOLLOW, SEARCH, STUNNED }
+enum State { PATROL, ENGAGE, FOLLOW, SEARCH, STUNNED, TRACK }
 
 # Movement
 const PATROL_SPEED := 130.0
 const CHASE_SPEED := 230.0
+const TRACK_SPEED := 200.0  # following blood
 const RUSH_SPEED := 290.0  # chase speed of melee enemies
 const STRAFE_SPEED := 110.0
 const ACCELERATION := 900.0
@@ -13,6 +14,8 @@ const TURN_SPEED := 9.0
 const VIEW_HALF_ANGLE := deg_to_rad(80)  # only limits calm enemies
 const CLOSE_RANGE := 130.0               # noticed from any direction
 const HEARING_RANGE := 600.0
+const BLOOD_RANGE := 200.0               # sees the drops of a bleeding player
+const BLOOD_CHECK_TIME := 0.25
 # Combat
 const REACTION_TIME := 0.3
 const LOSE_SIGHT_DELAY := 0.5
@@ -22,6 +25,7 @@ const SWING_RANGE := 75.0
 # Durations
 const SEARCH_TIME := 7.0
 const STUN_TIME := 3.0
+const STAGGER_TIME := 0.7  # a heavy who loses his helmet
 const STUCK_TIME := 0.8
 
 @onready var animation_player = $"../AnimationPlayer"
@@ -41,6 +45,8 @@ var in_follow_zone := false
 var can_see_player := false
 var unseen_time := 0.0
 var last_known := Vector2.ZERO
+var followed_blood := 0  # when the last drop he went to fell
+var blood_check := randf() * BLOOD_CHECK_TIME  # not all guards in the same frame
 
 var origin := Vector2.ZERO
 var destination := Vector2.INF
@@ -79,6 +85,8 @@ func _physics_process(delta):
 
 	if can_see_player and current_state not in [State.ENGAGE, State.STUNNED]:
 		set_state(State.ENGAGE)
+	if current_state in [State.PATROL, State.SEARCH, State.TRACK]:
+		look_for_blood(delta)
 
 	var desired := Vector2.ZERO
 	match current_state:
@@ -87,6 +95,7 @@ func _physics_process(delta):
 		State.FOLLOW: desired = follow(delta)
 		State.SEARCH: desired = search(delta)
 		State.STUNNED: stunned()
+		State.TRACK: desired = track(delta)
 
 	var swinging: bool = weapon.type == Globals.WeaponType.MELEE and weapon.is_swinging()
 	if swinging:
@@ -130,6 +139,13 @@ func follow(delta) -> Vector2:
 		wait_time = 1.0
 	return velocity
 
+## From drop to drop, look_for_blood() moves last_known on to newer ones
+func track(delta) -> Vector2:
+	var velocity := walk_to(last_known, TRACK_SPEED, delta)
+	if velocity == Vector2.ZERO:
+		set_state(State.SEARCH)
+	return velocity
+
 func engage(delta) -> Vector2:
 	if unseen_time > LOSE_SIGHT_DELAY or not is_instance_valid(target):
 		set_state(State.FOLLOW)
@@ -169,7 +185,7 @@ func stunned() -> void:
 		weapon.cancel()
 	actor.velocity = Vector2.ZERO
 	actor.apply_stun_effect()
-	if state_time < STUN_TIME:
+	if state_time < (STAGGER_TIME if actor.heavy else STUN_TIME):
 		return
 	var player = get_tree().get_first_node_in_group("player")
 	if player:
@@ -237,7 +253,7 @@ func update_stuck(desired: Vector2, delta) -> void:
 	stuck_time = 0.0
 	match current_state:
 		State.PATROL, State.SEARCH: pause()
-		State.FOLLOW: set_state(State.SEARCH)
+		State.FOLLOW, State.TRACK: set_state(State.SEARCH)
 		State.ENGAGE: strafe_time = 0.0
 
 func _on_navigation_agent_2d_velocity_computed(safe_velocity: Vector2) -> void:
@@ -259,6 +275,36 @@ func check_vision() -> bool:
 	vision_ray.target_position = vision_ray.to_local(target.global_position)
 	vision_ray.force_raycast_update()
 	return vision_ray.get_collider() == target
+
+## Goes for the newest drop in sight, never back to older ones
+func look_for_blood(delta) -> void:
+	blood_check -= delta
+	if blood_check > 0.0:
+		return
+	blood_check = BLOOD_CHECK_TIME
+	var drops := get_tree().get_nodes_in_group("drips")
+	drops.reverse()  # newest first
+	for drop: Node2D in drops:
+		if drop.get_meta("time") <= followed_blood:
+			return
+		if actor.global_position.distance_to(drop.global_position) > BLOOD_RANGE:
+			continue
+		var wall_check := PhysicsRayQueryParameters2D.create(actor.global_position, drop.global_position, 1)
+		if get_world_2d().direct_space_state.intersect_ray(wall_check).is_empty():
+			followed_blood = drop.get_meta("time")
+			last_known = drop.global_position
+			set_state(State.TRACK)
+			return
+
+## By a dash or a thrown gun. A heavy only gets angry
+func stun() -> void:
+	if not actor.heavy:
+		Globals.play("hit", actor.global_position)
+		set_state(State.STUNNED)
+		return
+	Globals.play("clang", actor.global_position)
+	if is_instance_valid(Globals.player):
+		hear_noise(Globals.player.global_position, Globals.player.get_team())
 
 ## Called on the "hearing" group whenever a gun is fired
 func hear_noise(location: Vector2, noise_team: int) -> void:
@@ -291,12 +337,12 @@ func _on_followzone_body_exited(body: Node2D) -> void:
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.has_method("can_stun") and body.can_stun():
-		Globals.play("hit", actor.global_position)
 		if body.weapon_type == Globals.WeaponType.MELEE:
+			Globals.play("hit", actor.global_position)
 			body.linear_velocity *= body.collision_speed_reduction  # one kill per throw
 			actor.handle_hit(body.global_position, true)
 		else:
-			set_state(State.STUNNED)
+			stun()
 #endregion
 
 func timer_duration(gun: Weapon) -> float:

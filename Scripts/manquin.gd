@@ -10,6 +10,7 @@ var stun_material: ShaderMaterial
 var original_material: Material
 
 
+const Effects = preload("res://Scripts/effects.gd")
 var pistol_pickup_scene = preload("res://Scenes/pick_up_pistol.tscn")
 var assulat_pickup_scene = preload("res://Scenes/pick_up_assualt.tscn")
 var stun_shader = preload("res://Assets/Shaders/sprite.gdshader")  # Adjust path
@@ -41,9 +42,11 @@ func get_team() -> int:
 
 func _process(delta):
 	move_and_slide()
-func handle_hit(_bullet_position : Vector2, _by_crowbar := false):
+func handle_hit(bullet_position : Vector2, by_crowbar := false):
 	if is_queued_for_deletion():
 		return  # two bullets in the same frame
+	var from: Vector2 = Globals.player.global_position if Globals.player else bullet_position
+	Effects.leave_body(self, (Effects.HEADLESS if by_crowbar else Effects.DEAD).instantiate(), global_position.angle_to_point(from))
 	actor_death()
 func rotate_toward(location : Vector2):
 	rotation = lerp(rotation,global_position.direction_to(location).angle(),0.1)

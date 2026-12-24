@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bwqyjlh2kydkr"]
 
+[ext_resource type="PackedScene" path="res://Scenes/shadow.tscn" id="shadow"]
 [ext_resource type="Texture2D" path="res://Assets/Mc/MC_melee-Idle.png" id="melee_i"]
 [ext_resource type="Texture2D" path="res://Assets/Mc/MC_melee-Walking.png" id="melee_w"]
 [ext_resource type="Texture2D" path="res://Assets/Mc/MC_melee-Attack.png" id="melee_a"]
@@ -13,54 +14,6 @@
 [ext_resource type="Texture2D" path="res://Assets/Mc/MC_rifle-Walking.png" id="7_8d3sq"]
 [ext_resource type="PackedScene" uid="uid://dghnqjdpgn521" path="res://Scenes/team.tscn" id="8_rxpwf"]
 [ext_resource type="PackedScene" uid="uid://b3utbucko082w" path="res://Scenes/Cursor.tscn" id="9_uqcwg"]
-
-[sub_resource type="Shader" id="Shader_8njy4"]
-code = "// NOTE: Shader automatically converted from Godot Engine 4.3.stable's CanvasItemMaterial.
-
-shader_type canvas_item;
-render_mode blend_mix;
-uniform int particles_anim_h_frames;
-uniform int particles_anim_v_frames;
-uniform bool particles_anim_loop;
-
-void vertex() {
-	float h_frames = float(particles_anim_h_frames);
-	float v_frames = float(particles_anim_v_frames);
-	VERTEX.xy /= vec2(h_frames, v_frames);
-	float particle_total_frames = float(particles_anim_h_frames * particles_anim_v_frames);
-	float particle_frame = floor(INSTANCE_CUSTOM.z * float(particle_total_frames));
-	if (!particles_anim_loop) {
-		particle_frame = clamp(particle_frame, 0.0, particle_total_frames - 1.0);
-	} else {
-		particle_frame = mod(particle_frame, particle_total_frames);
-	}	UV /= vec2(h_frames, v_frames);
-	UV += vec2(mod(particle_frame, h_frames) / h_frames, floor((particle_frame + 0.5) / h_frames) / v_frames);
-}
-"
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_1rgax"]
-shader = SubResource("Shader_8njy4")
-shader_parameter/particles_anim_h_frames = 9
-shader_parameter/particles_anim_v_frames = 1
-shader_parameter/particles_anim_loop = false
-
-[sub_resource type="Curve" id="Curve_ldm3i"]
-_data = [Vector2(0, 0.501887), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
-point_count = 2
-
-[sub_resource type="CurveTexture" id="CurveTexture_8rjjw"]
-curve = SubResource("Curve_ldm3i")
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_wg8p5"]
-particle_flag_disable_z = true
-gravity = Vector3(0, 0, 0)
-scale_min = 3.0
-scale_max = 3.0
-alpha_curve = SubResource("CurveTexture_8rjjw")
-hue_variation_min = -2.23517e-08
-hue_variation_max = -2.23517e-08
-anim_speed_min = 1.0
-anim_speed_max = 1.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_stqxa"]
 size = Vector2(9.5, 18)
@@ -615,12 +568,23 @@ collision_layer = 2
 collision_mask = 7
 script = ExtResource("1_8ox1u")
 
-[node name="DashParticles" type="GPUParticles2D" parent="." unique_id=127277156]
-material = SubResource("ShaderMaterial_1rgax")
-position = Vector2(6.333, 0)
-texture = ExtResource("3_jfqs5")
-lifetime = 0.5
-process_material = SubResource("ParticleProcessMaterial_wg8p5")
+[node name="DashSmoke" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 26
+lifetime = 0.45
+one_shot = true
+explosiveness = 0.9
+emission_shape = 1
+emission_sphere_radius = 7.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 10.0
+initial_velocity_max = 45.0
+damping_min = 40.0
+damping_max = 80.0
+scale_amount_min = 1.0
+scale_amount_max = 4.0
+color = Color(0.06, 0.05, 0.1, 0.8)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=610380370]
 shape = SubResource("RectangleShape2D_stqxa")
@@ -636,6 +600,8 @@ speed_scale = 0.3
 position = Vector2(6.33333, 0)
 texture = ExtResource("2_0k3q3")
 hframes = 4
+
+[node name="Shadow" parent="Sprite2D" instance=ExtResource("shadow")]
 
 [node name="Team" parent="." unique_id=1812557048 instance=ExtResource("8_rxpwf")]
 metadata/_edit_lock_ = true

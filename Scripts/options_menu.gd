@@ -9,6 +9,7 @@ const RESOLUTIONS: Array[Vector2i] = [
 
 @onready var window_mode: OptionButton = $WindowMode/OptionButton
 @onready var resolution: OptionButton = $Resolution/OptionButton
+@onready var flashing: Button = $Flashing/Button
 
 func _ready() -> void:
 	window_mode.add_item("Windowed")
@@ -18,6 +19,7 @@ func _ready() -> void:
 		button.get_popup().add_theme_font_override("font", button.get_theme_font("font"))
 		button.get_popup().add_theme_font_size_override("font_size", 24)
 	update_resolutions()
+	show_flashing()
 	for bus in Globals.volumes:
 		var slider: HSlider = get_node(bus + "/Slider")
 		slider.value = Globals.volumes[bus]
@@ -47,6 +49,14 @@ func _on_window_mode_selected(index: int) -> void:
 
 func _on_resolution_selected(index: int) -> void:
 	Globals.set_display(false, resolution.get_item_metadata(index))
+
+func show_flashing() -> void:
+	flashing.text = "On" if Globals.flashing else "Off"
+
+func _on_flashing_pressed() -> void:
+	Globals.flashing = not Globals.flashing
+	Globals.save_settings()
+	show_flashing()
 
 func _on_volume_changed(volume: float, bus: String) -> void:
 	Globals.set_volume(bus, volume)
