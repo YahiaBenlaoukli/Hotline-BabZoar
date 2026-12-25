@@ -1,4 +1,4 @@
 Narrator (Boss): ahhhm as i was saying
-Narrator (Boss2): you can click scroolwheel button to lock on a moving target to end it quickly
+Narrator (Boss2): you can use {Globals.keys.lock} to lock on a moving target to end it quickly
 Narrator (boss3): no messing around this time OKAY???
 [signal arg="leftside2_ended"]

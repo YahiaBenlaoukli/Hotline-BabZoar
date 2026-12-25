@@ -31,6 +31,7 @@ var practice := false  # the tutorial counts combos too once it has taught them
 @onready var title: Label = $EndScreen/Box/Title
 @onready var results: Label = $EndScreen/Box/Results
 @onready var buttons: VBoxContainer = $EndScreen/Box/Buttons
+@onready var other_exam: Button = $EndScreen/Box/Buttons/OtherExam
 
 var time := 0.0
 var score := 0
@@ -46,21 +47,26 @@ var grade := ""  # once the level is cleared
 var new_best_score := false
 var new_best_time := false
 var bus: Node2D = null  # set once the level is cleared and it is waiting
+var lecture: Node2D = null  # still to be taken after the last kill
 
 func _ready() -> void:
 	stats.visible = show_score
 	Globals.enemy_killed.connect(_on_enemy_killed)
 	Globals.adrenaline_burst.connect(_on_adrenaline_burst)
+	Globals.lecture_taken.connect(_on_lecture_taken)
 	Globals.player_died.connect(end_level.bind("YOU DIED", Color(0.85, 0.1, 0.1), "death"))
 
 func _process(delta: float) -> void:
 	if bus:
 		point_to_bus()
 	elif not ended and Globals.player and Globals.player.visible:  # not while still on the bus
-		time += delta
+		if Globals.player.can_process():  # he holds still while people talk
+			time += delta
 		combo_left = maxf(combo_left - delta, 0.0)
 		if combo_left == 0.0:
 			combo = 0
+	if is_instance_valid(lecture):
+		point_to(lecture.global_position, "TAKE THE LECTURE")
 	time_label.text = Globals.format_time(time)
 	score_label.text = str(score)
 	combo_label.visible = combo > 1
@@ -99,7 +105,7 @@ func show_blood_only() -> void:
 func show_blood(filled: float) -> void:
 	blood_fill.scale.x = move_toward(blood_fill.scale.x, filled, 0.04)
 	var ready_to_dash := filled >= 1.0
-	blood_label.text = "DASH READY  [E]" if ready_to_dash else "BLOOD"
+	blood_label.text = "DASH READY  [%s]" % Globals.keys.dash if ready_to_dash else "BLOOD"
 	var bright := ready_to_dash and Time.get_ticks_msec() % 500 < 250
 	blood_fill.color = Color(1, 0.25, 0.2) if bright else Color(0.7, 0.05, 0.08)
 
@@ -130,13 +136,25 @@ func _on_enemy_killed(location: Vector2) -> void:
 		punch(adrenaline_label, 1.8)
 	punch(score_label, 1.4)
 	punch(combo_label, 1.6)
-	if show_score and get_tree().get_nodes_in_group("enemies").all(func(enemy): return enemy.is_queued_for_deletion()):
-		save_result()
-		for parked in get_tree().get_nodes_in_group("bus"):
-			if parked.next_level:
-				send_to_bus(parked)
-				return
-		end_level("LEVEL CLEARED", Color(0.45, 0.85, 1.0), "clear")
+	check_cleared()
+
+func _on_lecture_taken(location: Vector2) -> void:
+	show_popup(location, "LECTURE %d / %d" % [Globals.LEVELS.find(get_tree().current_scene.scene_file_path) + 1, Globals.LEVELS.size()], 44, Color(1, 0.85, 0.2))
+	check_cleared()
+
+## Everyone is dead and the lecture is taken, in any order
+func check_cleared() -> void:
+	if ended or not show_score or not get_tree().get_nodes_in_group("enemies").all(func(enemy): return enemy.is_queued_for_deletion()):
+		return
+	lecture = get_tree().get_first_node_in_group("lectures")
+	if lecture:
+		return
+	save_result()
+	for parked in get_tree().get_nodes_in_group("bus"):
+		if parked.next_level:
+			send_to_bus(parked)
+			return
+	end_level("LEVEL CLEARED", Color(0.45, 0.85, 1.0), "clear")
 
 func _on_adrenaline_burst(location: Vector2) -> void:
 	combo = 0
@@ -190,15 +208,18 @@ func send_to_bus(waiting_bus: Node2D) -> void:
 	Globals.ride_grade = grade
 	Globals.play("clear")
 
-## The arrow circles the middle of the screen until the bus is close
 func point_to_bus() -> void:
+	point_to(bus.door_position(), "GET ON THE BUS" if bus.waiting else "LEVEL CLEARED! HERE COMES THE BUS")
+
+## The arrow circles the middle of the screen until the target is close
+func point_to(target: Vector2, text: String) -> void:
 	var middle := get_viewport().get_visible_rect().size / 2
-	var to_door: Vector2 = get_viewport().get_canvas_transform() * bus.door_position() - middle
+	var to_target: Vector2 = get_viewport().get_canvas_transform() * target - middle
 	goal.visible = not ended and Globals.player and Globals.player.visible
-	goal.text = "GET ON THE BUS" if bus.waiting else "LEVEL CLEARED! HERE COMES THE BUS"
-	arrow.visible = goal.visible and to_door.length() > 260.0
-	arrow.position = middle + to_door.normalized() * 220.0
-	arrow.rotation = to_door.angle()
+	goal.text = text
+	arrow.visible = goal.visible and to_target.length() > 260.0
+	arrow.position = middle + to_target.normalized() * 220.0
+	arrow.rotation = to_target.angle()
 
 func score_note() -> String:
 	var best: int = Globals.best(get_tree().current_scene.scene_file_path, "score", 0)
@@ -241,10 +262,11 @@ func end_level(text: String, color: Color, sound: String) -> void:
 	title.text = text
 	title.add_theme_color_override("font_color", color)
 	results.visible = show_score
-	results.text = ("Grade  %s\n" % grade if grade else "") + result_text() + "\n\nPress T to restart"
+	results.text = ("Grade  %s\n" % grade if grade else "") + result_text() + ("" if Globals.touch else "\n\nPress T to restart")
 
 	var tween := create_tween()
 	tween.tween_interval(0.9)
+	tween.tween_callback(wait_for_talk.bind(tween))
 	tween.tween_callback(open_end_screen)
 	tween.tween_callback(Globals.play.bind(sound))
 	tween.tween_property(dim, "modulate:a", 1.0, 0.4)
@@ -253,8 +275,16 @@ func end_level(text: String, color: Color, sound: String) -> void:
 	tween.tween_property(results, "modulate:a", 1.0, 0.3)
 	tween.tween_property(buttons, "modulate:a", 1.0, 0.3)
 
+## The professor has the last word before the end screen
+func wait_for_talk(tween: Tween) -> void:
+	if Dialogic.current_timeline != null:
+		tween.pause()
+		Dialogic.timeline_ended.connect(tween.play, CONNECT_ONE_SHOT)
+
 func open_end_screen() -> void:
 	stats.hide()
+	other_exam.visible = get_tree().get_first_node_in_group("professor") != null
+	other_exam.text = "Try the normal exam" if Globals.easy_professor else "Try the EASY exam"
 	end_screen.show()
 	for item in [dim, title, results, buttons]:
 		item.modulate.a = 0.0
@@ -263,6 +293,12 @@ func open_end_screen() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	if Globals.player:
 		Globals.player.process_mode = Node.PROCESS_MODE_DISABLED  # no shooting while clicking buttons
+
+## Only in the level of the professor: restarts with the other difficulty
+func _on_other_exam_pressed() -> void:
+	Globals.easy_professor = not Globals.easy_professor
+	Globals.save_settings()
+	Globals.restart_level()
 
 func _on_restart_pressed() -> void:
 	Globals.restart_level()

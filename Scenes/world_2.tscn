@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" path="res://Scenes/bus.tscn" id="bus"]
 [ext_resource type="PackedScene" path="res://Scenes/gate.tscn" id="gate"]
+[ext_resource type="PackedScene" path="res://Scenes/lecture.tscn" id="lecture"]
 [ext_resource type="PackedScene" path="res://Scenes/enemy_melee.tscn" id="enemy_melee"]
 [ext_resource type="PackedScene" path="res://Scenes/enemy_heavy.tscn" id="enemy_heavy"]
 [ext_resource type="PackedScene" path="res://Scenes/pick_up_crowbar.tscn" id="crowbar"]
@@ -2653,6 +2654,8 @@ sources/0 = SubResource("TileSetAtlasSource_iusbj")
 
 [node name="World" type="Node2D"]
 script = ExtResource("1_8tvin")
+story = "story_2"
+song = "level_2"
 
 [node name="TileMapLayer" type="TileMapLayer" parent="."]
 z_index = -2
@@ -2713,6 +2716,9 @@ position = Vector2(994, 1593)
 [node name="Enemy16" parent="." instance=ExtResource("4_16cdu")]
 position = Vector2(2194, 1593)
 
+[node name="Lecture" parent="." instance=ExtResource("lecture")]
+position = Vector2(2770, 345)
+
 [node name="Gate" parent="." instance=ExtResource("gate")]
 position = Vector2(274, 897)
 
@@ -2726,7 +2732,7 @@ rotation = -1.5707964
 
 [node name="Bus" parent="." node_paths=PackedStringArray("pickup_spot") instance=ExtResource("bus")]
 position = Vector2(300, 897)
-next_level = "res://Scenes/main_screen.tscn"
+next_level = "res://Scenes/world_3.tscn"
 pickup_spot = NodePath("../PickupSpot")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]

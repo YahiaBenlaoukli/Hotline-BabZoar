@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" path="res://Scenes/bus.tscn" id="bus"]
 [ext_resource type="PackedScene" path="res://Scenes/gate.tscn" id="gate"]
+[ext_resource type="PackedScene" path="res://Scenes/lecture.tscn" id="lecture"]
 [ext_resource type="PackedScene" path="res://Scenes/enemy_melee.tscn" id="enemy_melee"]
 [ext_resource type="PackedScene" path="res://Scenes/pick_up_crowbar.tscn" id="crowbar"]
 [ext_resource type="PackedScene" path="res://Scenes/hud.tscn" id="hud"]
@@ -2652,6 +2653,7 @@ sources/0 = SubResource("TileSetAtlasSource_iusbj")
 
 [node name="World" type="Node2D" unique_id=1912676218]
 script = ExtResource("1_8tvin")
+story = "story_1"
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=351555167]
 z_index = -2
@@ -2699,6 +2701,9 @@ position = Vector2(2674, 1545)
 
 [node name="Enemy12" parent="." instance=ExtResource("4_16cdu")]
 position = Vector2(3010, 1209)
+
+[node name="Lecture" parent="." instance=ExtResource("lecture")]
+position = Vector2(2770, 1545)
 
 [node name="Gate" parent="." instance=ExtResource("gate")]
 position = Vector2(274, 897)

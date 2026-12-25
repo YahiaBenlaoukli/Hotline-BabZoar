@@ -102,14 +102,14 @@ func _physics_process(delta):
 		if current_target and is_instance_valid(current_target):
 			target_pos = current_target.global_position
 		else:
-			target_pos = get_global_mouse_position()
+			target_pos = Globals.aim_position()
 		weapon.shoot(target_pos)
 	
 	var target_angle: float
 	if current_target and is_instance_valid(current_target):
 		target_angle = (current_target.global_position - global_position).angle()
 	else:
-		target_angle = (get_global_mouse_position() - global_position).angle()
+		target_angle = (Globals.aim_position() - global_position).angle()
 	rotation = lerp_angle(rotation, target_angle, 0.5)
 	animation_update()
 	move_and_slide()
@@ -131,7 +131,7 @@ func _input(event):
 		if current_target and is_instance_valid(current_target):
 			target_pos = current_target.global_position
 		else:
-			target_pos = get_global_mouse_position()
+			target_pos = Globals.aim_position()
 		weapon.shoot(target_pos)
 	
 	if event.is_action_pressed("Shoot") and can_shoot() and weapon.current_ammo == 0 and weapon.type != Globals.WeaponType.MELEE:
@@ -146,7 +146,7 @@ func _input(event):
 			if current_target and is_instance_valid(current_target):
 				target_pos = current_target.global_position
 			else:
-				target_pos = get_global_mouse_position()
+				target_pos = Globals.aim_position()
 			var thrown = pistol_pickup_scene.instantiate()
 			thrown.weapon_type = weapon.type
 			thrown.weapon_ammo = weapon.current_ammo

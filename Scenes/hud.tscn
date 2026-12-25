@@ -217,10 +217,17 @@ custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 text = "Restart"
 
+[node name="OtherExam" type="Button" parent="EndScreen/Box/Buttons"]
+visible = false
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+text = "Try the EASY exam"
+
 [node name="MainMenu" type="Button" parent="EndScreen/Box/Buttons"]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 text = "Main Menu"
 
 [connection signal="pressed" from="EndScreen/Box/Buttons/Restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="EndScreen/Box/Buttons/OtherExam" to="." method="_on_other_exam_pressed"]
 [connection signal="pressed" from="EndScreen/Box/Buttons/MainMenu" to="." method="_on_main_menu_pressed"]

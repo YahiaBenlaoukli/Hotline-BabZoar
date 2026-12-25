@@ -1,5 +1,5 @@
 Narrator (Boss): Nice shot rookie. But a gun screams, and everyone in the building hears it.
 Narrator (Boss2): So meet the crowbar. No bullets, no noise, one good swing and the head is gone.
-Narrator (Boss): Take it with right click and show that dummy who runs this place.
+Narrator (Boss): Take it with {Globals.keys.grab} and show that dummy who runs this place.
 [signal arg="lesson"]
 [end_timeline]

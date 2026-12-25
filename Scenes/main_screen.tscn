@@ -90,37 +90,43 @@ size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
 [node name="Continue" type="Button" parent="BoxContainer/VBoxContainer"]
-custom_minimum_size = Vector2(0, 74)
+custom_minimum_size = Vector2(0, 62)
 layout_mode = 2
 theme = ExtResource("1_p8vjv")
 text = "Continue"
 
 [node name="StartGame" type="Button" parent="BoxContainer/VBoxContainer" unique_id=1262114126]
-custom_minimum_size = Vector2(0, 74)
+custom_minimum_size = Vector2(0, 62)
 layout_mode = 2
 theme = ExtResource("1_p8vjv")
 text = "Start Game"
 
 [node name="Levels" type="Button" parent="BoxContainer/VBoxContainer"]
-custom_minimum_size = Vector2(0, 74)
+custom_minimum_size = Vector2(0, 62)
 layout_mode = 2
 theme = ExtResource("1_p8vjv")
 text = "Levels"
 
 [node name="Tutorial" type="Button" parent="BoxContainer/VBoxContainer" unique_id=107501743]
-custom_minimum_size = Vector2(0, 74)
+custom_minimum_size = Vector2(0, 62)
 layout_mode = 2
 theme = ExtResource("1_p8vjv")
 text = "Tutorial"
 
 [node name="Options" type="Button" parent="BoxContainer/VBoxContainer"]
-custom_minimum_size = Vector2(0, 74)
+custom_minimum_size = Vector2(0, 62)
 layout_mode = 2
 theme = ExtResource("1_p8vjv")
 text = "Options"
 
+[node name="Credits" type="Button" parent="BoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 62)
+layout_mode = 2
+theme = ExtResource("1_p8vjv")
+text = "Credits"
+
 [node name="Quit" type="Button" parent="BoxContainer/VBoxContainer" unique_id=1783459249]
-custom_minimum_size = Vector2(0, 74)
+custom_minimum_size = Vector2(0, 62)
 layout_mode = 2
 theme = ExtResource("1_p8vjv")
 text = "Quit"
@@ -139,5 +145,6 @@ layout_mode = 1
 [connection signal="pressed" from="BoxContainer/VBoxContainer/StartGame" to="." method="_on_start_game_pressed"]
 [connection signal="pressed" from="BoxContainer/VBoxContainer/Tutorial" to="." method="_on_tutorial_pressed"]
 [connection signal="pressed" from="BoxContainer/VBoxContainer/Options" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="BoxContainer/VBoxContainer/Credits" to="." method="_on_credits_pressed"]
 [connection signal="pressed" from="BoxContainer/VBoxContainer/Quit" to="." method="_on_quit_pressed"]
 [connection signal="closed" from="OptionsMenu" to="." method="_on_options_menu_closed"]

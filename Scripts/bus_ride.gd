@@ -22,6 +22,8 @@ func _ready() -> void:
 	ResourceLoader.load_threaded_request(Globals.next_level)
 	if Globals.next_level.ends_with("main_screen.tscn"):
 		$CanvasLayer/Title.text = "GOING HOME..."
+	elif Globals.next_level.ends_with("ending.tscn"):
+		$CanvasLayer/Title.text = "THE NEXT MORNING..."
 	Globals.play("bus_ride")
 	var middle := bus.position.x
 	bus.position.x = middle + 900.0

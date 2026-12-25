@@ -15,7 +15,7 @@ func _ready():
 func _process(delta):
 	if Player_node:
 		if looking_at_mouse:
-			var mouse_pos = get_global_mouse_position()
+			var mouse_pos = Globals.aim_position()
 			var offset = mouse_pos - Player_node.global_position
 			var distance = offset.length()
 

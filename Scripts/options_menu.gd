@@ -12,6 +12,8 @@ const RESOLUTIONS: Array[Vector2i] = [
 @onready var flashing: Button = $Flashing/Button
 
 func _ready() -> void:
+	$WindowMode.visible = Globals.touch == null
+	$Resolution.visible = Globals.touch == null
 	window_mode.add_item("Windowed")
 	window_mode.add_item("Fullscreen")
 	window_mode.select(1 if Globals.fullscreen else 0)

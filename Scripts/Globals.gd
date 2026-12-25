@@ -2,6 +2,7 @@ extends Node2D
 
 signal enemy_killed(location: Vector2)
 signal player_died
+signal lecture_taken(location: Vector2)
 signal adrenaline_burst(location: Vector2)  # survived a hit, which costs the combo
 
 enum WeaponType{
@@ -24,12 +25,17 @@ const LOOK_DISTANCE := Vector2(480, 240)  # how far the camera looks ahead
 const LOOK_EDGE := 0.7  # starts this far from the middle of the screen to its edge
 const LOOK_SPEED := 6.0
 var look := Vector2.ZERO
+
+## What the tutorial calls the controls, also used in its dialogues
+var keys := {"move": "WASD", "shoot": "Left Click", "grab": "Right Click", "lock": "Scroll Wheel Click", "dash": "E"}
+const TOUCH_KEYS := {"move": "left stick", "shoot": "Push the right stick to its edge", "grab": "GRAB", "lock": "LOCK", "dash": "DASH"}
+var touch: CanvasLayer = null  # only on phones
 var next_level := ""     # where the bus is going
 var arrive_by_bus := true  # not when restarting, that has to be quick
 var ride_results: Array[Dictionary] = []  # counted up during the ride
 var ride_grade := ""
 
-const LEVELS: Array[String] = ["res://Scenes/world.tscn", "res://Scenes/world_2.tscn"]  # in order, for the menu
+const LEVELS: Array[String] = ["res://Scenes/world.tscn", "res://Scenes/world_2.tscn", "res://Scenes/world_3.tscn", "res://Scenes/world_4.tscn"]  # in order, for the menu
 const RANKS := "CBASP"  # worst to best, P is for S in everything
 const GRADE_COLORS := {"P": Color(1, 0.85, 0.2), "S": Color(1, 0.15, 0.15), "A": Color(1, 0.5, 0.1), "B": Color(1, 0.9, 0.35), "C": Color(0.4, 0.85, 0.4)}
 const PROGRESS_PATH := "user://progress.cfg"
@@ -42,11 +48,14 @@ var sounds := {}
 
 ## Beats: where the song really ends and loops, the files have silence after that. Volume: in dB, evens them out
 const SONGS := {
-	"menu": {"file": "861789__loudkevin__warmth-140bpmloop.mp3", "beats": 240, "volume": 3.0},
-	"tutorial": {"file": "857237__loudkevin__home-140bpmloop.mp3", "beats": 192, "volume": -5.0},
-	"level": {"file": "866845__loudkevin__oncoming-loop140bpm.wav", "beats": 160, "volume": -8.0},
+	"menu": {"file": "861789__loudkevin__warmth-140bpmloop.mp3", "bpm": 140.0, "beats": 240, "volume": 3.0},
+	"tutorial": {"file": "857237__loudkevin__home-140bpmloop.mp3", "bpm": 140.0, "beats": 192, "volume": -5.0},
+	"level": {"file": "866845__loudkevin__oncoming-loop140bpm.wav", "bpm": 140.0, "beats": 160, "volume": -8.0},
+	"level_2": {"file": "852688__loudkevin__beat-6.mp3", "bpm": 150.0, "beats": 128, "volume": 2.0},
+	"level_3": {"file": "857237__loudkevin__home-140bpmloop.mp3", "bpm": 140.0, "beats": 192, "volume": -1.0},  # the tutorial song, as loud as the other levels
+	"boss": {"file": "852291__loudkevin__pls_20-140bpmloop.mp3", "bpm": 140.0, "beats": 176, "volume": -6.0},
+	"ending": {"file": "857030__loudkevin__vibing.mp3", "bpm": 90.0, "beats": 96, "volume": -2.0},
 }
-const SONG_BPM := 140.0
 const SONG_FADE := 1.0
 var song := ""
 var music: AudioStreamPlayer = null
@@ -56,12 +65,17 @@ const BASE_SIZE := Vector2i(1152, 648)  # the size every scene is designed for
 var fullscreen := false
 var resolution := BASE_SIZE
 var flashing := true  # screen shake, flashes and pulsing, some players cannot stand them
+var easy_professor := false
 var volumes := {"Music": 0.8, "Effects": 0.8}  # per audio bus, 0 to 1
 
 func _enter_tree() -> void:
 	get_tree().node_added.connect(_on_node_added)
 
 func _ready() -> void:
+	if OS.has_feature("mobile"):
+		touch = preload("res://Scripts/touch_controls.gd").new()
+		add_child(touch)
+		keys = TOUCH_KEYS
 	# Scale the picture to any window; other aspect ratios get black bars
 	var window := get_window()
 	window.content_scale_size = BASE_SIZE
@@ -73,6 +87,7 @@ func _ready() -> void:
 		fullscreen = config.get_value("display", "fullscreen", fullscreen)
 		resolution = config.get_value("display", "resolution", resolution)
 		flashing = config.get_value("display", "flashing", flashing)
+		easy_professor = config.get_value("game", "easy_professor", easy_professor)
 		for bus in volumes:
 			volumes[bus] = config.get_value("audio", bus, volumes[bus])
 	apply_display()
@@ -101,6 +116,7 @@ func save_settings() -> void:
 	config.set_value("display", "fullscreen", fullscreen)
 	config.set_value("display", "resolution", resolution)
 	config.set_value("display", "flashing", flashing)
+	config.set_value("game", "easy_professor", easy_professor)
 	for bus in volumes:
 		config.set_value("audio", bus, volumes[bus])
 	config.save(SETTINGS_PATH)
@@ -158,10 +174,10 @@ func play_song(new_song: String) -> void:
 	var stream: AudioStream = load("res://Assets/Sounds/freesounds/" + info.file)
 	if stream is AudioStreamWAV:
 		stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
-		stream.loop_end = int(info.beats * 60.0 / SONG_BPM * stream.mix_rate)
+		stream.loop_end = int(info.beats * 60.0 / info.bpm * stream.mix_rate)
 	else:
 		stream.loop = true
-		stream.bpm = SONG_BPM
+		stream.bpm = info.bpm
 		stream.beat_count = info.beats
 	music = AudioStreamPlayer.new()
 	music.stream = stream
@@ -179,8 +195,8 @@ func _on_node_added(node: Node) -> void:
 		node.mouse_entered.connect(func(): if not node.disabled: play("hover"))
 
 func apply_display() -> void:
-	if Engine.is_embedded_in_editor():
-		return  # the editor's Game tab controls the window there
+	if Engine.is_embedded_in_editor() or touch:
+		return  # the editor's Game tab or the phone controls the window there
 	var window := get_window()
 	window.mode = Window.MODE_FULLSCREEN if fullscreen else Window.MODE_WINDOWED
 	if not fullscreen:
@@ -202,12 +218,16 @@ func _process(delta: float) -> void:
 	shake_strength = move_toward(shake_strength, 0.0, 40.0 * delta)
 	camera.offset = look + Vector2(randf_range(-1, 1), randf_range(-1, 1)) * shake_strength
 
+## In the level: where the mouse is, or the stick on phones
+func aim_position() -> Vector2:
+	return touch.aim_point if touch else get_viewport().get_canvas_transform().affine_inverse() * get_viewport().get_mouse_position()
+
 ## With the cursor at the edge of the screen the camera looks further that way
 func look_target(camera: Camera2D) -> Vector2:
 	if player == null or not player.can_process() or not player.cursor.looking_at_mouse:
 		return Vector2.ZERO
 	var screen := get_viewport().get_visible_rect().size
-	var mouse := (get_viewport().get_mouse_position() / screen * 2.0 - Vector2.ONE).clampf(-1.0, 1.0)
+	var mouse := (get_viewport().get_canvas_transform() * aim_position() / screen * 2.0 - Vector2.ONE).clampf(-1.0, 1.0)
 	var target := Vector2(smoothstep(LOOK_EDGE, 1.0, absf(mouse.x)), smoothstep(LOOK_EDGE, 1.0, absf(mouse.y))) * mouse.sign() * LOOK_DISTANCE
 	var ground := get_tree().get_first_node_in_group("navigation_source") as TileMapLayer
 	if ground == null:

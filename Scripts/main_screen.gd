@@ -74,5 +74,9 @@ func _on_options_menu_closed() -> void:
 	show_page(menu)
 
 
+func _on_credits_pressed() -> void:
+	get_tree().change_scene_to_file("res://Scenes/credits.tscn")
+
+
 func _on_quit_pressed() -> void:
 	get_tree().quit()

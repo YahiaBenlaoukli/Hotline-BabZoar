@@ -13,16 +13,22 @@ config_version=5
 config/name="HotlineBabZoar"
 run/main_scene="uid://qspml1qdogj8"
 config/features=PackedStringArray("4.8", "Mobile")
-config/icon="res://icon.svg"
+config/icon="res://icon.png"
+config/windows_native_icon="res://icon.ico"
 
 [autoload]
 
 Globals="*res://Scripts/Globals.gd"
 Dialogic="*res://addons/dialogic/Core/DialogicGameHandler.gd"
 
+[display]
+
+window/handheld/orientation=4
+
 [dialogic]
 
 directories/dch_directory={
+"Chief": "res://Dialgue/Chief.dch",
 "Narrator": "res://Dialgue/Narrator.dch",
 "unit_test_character": "res://Tests/Resources/unit_test_character.dch"
 }
@@ -34,13 +40,22 @@ directories/dtl_directory={
 "crowbar": "res://Dialgue/crowbar.dtl",
 "dash": "res://Dialgue/dash.dtl",
 "easteregg": "res://Dialgue/easteregg.dtl",
+"ending_exam": "res://Dialgue/ending_exam.dtl",
+"ending_failed": "res://Dialgue/ending_failed.dtl",
 "ending_tuto": "res://Dialgue/ending_tuto.dtl",
 "heavy": "res://Dialgue/heavy.dtl",
 "leftside": "res://Dialgue/leftside.dtl",
 "leftside2": "res://Dialgue/leftside2.dtl",
 "pickup": "res://Dialgue/pickup.dtl",
+"professor": "res://Dialgue/professor.dtl",
+"professor_beaten": "res://Dialgue/professor_beaten.dtl",
+"professor_win": "res://Dialgue/professor_win.dtl",
 "revolver": "res://Dialgue/revolver.dtl",
 "rightside": "res://Dialgue/rightside.dtl",
+"story_1": "res://Dialgue/story_1.dtl",
+"story_2": "res://Dialgue/story_2.dtl",
+"story_3": "res://Dialgue/story_3.dtl",
+"story_4": "res://Dialgue/story_4.dtl",
 "strike": "res://Dialgue/strike.dtl",
 "upside": "res://Dialgue/upside.dtl"
 }
@@ -392,3 +407,4 @@ locale/test="en"
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0
+textures/vram_compression/import_etc2_astc=true

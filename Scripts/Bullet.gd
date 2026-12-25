@@ -1,13 +1,13 @@
 extends Area2D
 
 const Effects = preload("res://Scripts/effects.gd")
-const SPEED = 2000
+@export var speed := 2000.0
 var dir : Vector2
 var team : int = -1
 var piercing := false
 
 func _physics_process(delta):
-	position += SPEED * dir * delta
+	position += speed * dir * delta
 
 
 func _on_kill_timer_timeout():

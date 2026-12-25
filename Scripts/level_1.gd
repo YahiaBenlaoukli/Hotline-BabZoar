@@ -46,12 +46,12 @@ var pickup_scene: PackedScene = preload("res://Scenes/pick_up_pistol.tscn")
 # Lessons in the right room after the first dummy: Boss talks, then the goal starts
 const TRAINING: Array[Dictionary] = [
 	{"dialogue": "crowbar", "weapon": Globals.WeaponType.MELEE, "pickup": preload("res://Scenes/pick_up_crowbar.tscn"),
-		"hint": "Right Click: take the crowbar\nLeft Click: swing it at the dummy"},
+		"hint": "{grab}: take the crowbar\n{shoot}: swing it at the dummy"},
 	{"dialogue": "revolver", "weapon": Globals.WeaponType.REVOLVER, "pickup": preload("res://Scenes/pick_up_pis.tscn"),
-		"hint": "Right Click on the revolver to swap weapons\nThen shoot the dummy"},
-	{"dialogue": "dash", "hint": "Press E while moving to dash"},
+		"hint": "{grab} on the revolver to swap weapons\nThen shoot the dummy"},
+	{"dialogue": "dash", "hint": "Press {dash} while moving to dash"},
 	{"dialogue": "strike", "weapon": Globals.WeaponType.MELEE, "pickup": preload("res://Scenes/pick_up_crowbar.tscn"),
-		"hint": "Hold the crowbar and aim at the dummy\nScroll Wheel Click: lock on, then press E"},
+		"hint": "Hold the crowbar and aim at the dummy\n{lock}: lock on, then press {dash}"},
 	{"dialogue": "adrenaline", "weapon": Globals.WeaponType.MELEE, "pickup": preload("res://Scenes/pick_up_crowbar.tscn"),
 		"targets": [Vector2(1960, 800), Vector2(2100, 900), Vector2(1960, 1000)],
 		"hint": "Kill all 3 dummies quickly, one after the other\nThen let the gun on the wall hit you"},
@@ -108,6 +108,13 @@ func _setup_ui() -> void:
 	ui_container_2.visible = false
 	ui_container_3.visible = false
 	ammo_status_label.visible = false
+	if Globals.touch:
+		for container in [ui_container_1, ui_container_2, ui_container_3]:
+			for picture in container.find_children("*", "Sprite2D"):
+				picture.hide()
+		ui_container_1.get_node("Label").text = "Use the left stick"
+		ui_container_2.get_node("Label").text += " GRAB"
+		ui_container_3.get_node("Label").text = "Aim at someone and press LOCK"
 
 func _connect_signals() -> void:
 	Dialogic.signal_event.connect(_on_dialogic_signal)
@@ -246,7 +253,7 @@ func _next_step() -> void:
 func _start_step() -> void:
 	var lesson := TRAINING[step]
 	step_active = true
-	hint.text = lesson.hint
+	hint.text = lesson.hint.format(Globals.keys)
 	hint.show()
 	if not lesson.has("weapon"):
 		Globals.is_dash_unlocked = true

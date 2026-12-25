@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/lecture.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://Assets/Wrold/Lecture.png" id="2_lecture"]
+
+[sub_resource type="CircleShape2D" id="shape"]
+radius = 40.0
+
+[node name="Lecture" type="Area2D" groups=["lectures"]]
+z_index = 1
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_script")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(3, 3)
+texture = ExtResource("2_lecture")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("shape")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
