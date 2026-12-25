@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://dljwpqdd7x1k6"]
+[gd_scene format=3 uid="uid://dljwpqdd7x1k6"]
 
 [ext_resource type="Script" uid="uid://bamvd3o67pjl2" path="res://Scripts/Bullet.gd" id="1_hkexp"]
 [ext_resource type="Texture2D" uid="uid://bx1xofyqulh15" path="res://Assets/Bullets/All_Fire_Bullet_Pixel_16x16_00.png" id="2_k2uq2"]
@@ -163,33 +163,31 @@ _data = {
 &"Shoot": SubResource("Animation_8llyn")
 }
 
-[node name="Bullet" type="Area2D"]
+[node name="Bullet" type="Area2D" unique_id=511827710]
 scale = Vector2(2, 2)
 collision_layer = 4
 collision_mask = 7
 script = ExtResource("1_hkexp")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1710063320]
 texture = ExtResource("2_k2uq2")
 hframes = 4
 region_enabled = true
 region_rect = Rect2(256, 128, 64, 16)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=760190589]
 position = Vector2(5.25, 0.5)
 shape = SubResource("RectangleShape2D_xol70")
 
-[node name="KillTimer" type="Timer" parent="."]
+[node name="KillTimer" type="Timer" parent="." unique_id=1358548128]
 wait_time = 2.0
 autostart = true
 
-[node name="ReloadTimer" type="Timer" parent="."]
+[node name="ReloadTimer" type="Timer" parent="." unique_id=1166421225]
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_5eps6")
-}
-autoplay = "Shoot"
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=564558144]
+libraries/ = SubResource("AnimationLibrary_5eps6")
+autoplay = &"Shoot"
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="timeout" from="KillTimer" to="." method="_on_kill_timer_timeout"]

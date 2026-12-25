@@ -1,12 +1,13 @@
-[gd_scene load_steps=11 format=3 uid="uid://dqqs3gfbosohv"]
+[gd_scene format=3 uid="uid://dqqs3gfbosohv"]
 
-[ext_resource type="Script" uid="uid://cno5pdhpre7qr" path="res://addons/dialogic/Modules/Character/node_portrait_container.gd" id="1_4jxq7"]
+[ext_resource type="Script" uid="uid://d0ptqnbudhkyj" path="res://addons/dialogic/Modules/Character/node_portrait_container.gd" id="1_4jxq7"]
 [ext_resource type="Script" uid="uid://bo3g2llbove6y" path="res://Dialgue/TextboxWithPortrait/speaker_portrait_textbox_layer.gd" id="1_7jt4d"]
 [ext_resource type="Shader" uid="uid://di3l3io6gaj5b" path="res://Dialgue/TextboxWithPortrait/custom_textbox_with_portrait_.gdshader" id="1_oamb1"]
-[ext_resource type="Script" uid="uid://c4fxgdgsjr24i" path="res://addons/dialogic/Modules/Text/node_name_label.gd" id="2_y0h34"]
-[ext_resource type="Script" uid="uid://dknt6ou5uta72" path="res://addons/dialogic/Modules/Text/node_dialog_text.gd" id="3_11puy"]
-[ext_resource type="Script" uid="uid://bplpryihpqj7e" path="res://addons/dialogic/Modules/Text/node_type_sound.gd" id="5_sr2qw"]
-[ext_resource type="Texture2D" uid="uid://cx8pu7rd1gy60" path="res://Assets/Wrold/textholder.png" id="6_er8yu"]
+[ext_resource type="Script" uid="uid://bak74s0kcr0ao" path="res://addons/dialogic/Modules/Text/node_name_label.gd" id="2_y0h34"]
+[ext_resource type="Script" uid="uid://drhfq6rmdeuri" path="res://addons/dialogic/Modules/Text/node_dialog_text.gd" id="3_11puy"]
+[ext_resource type="Script" uid="uid://dpv2dfiv5dhmr" path="res://addons/dialogic/Modules/Text/node_type_sound.gd" id="5_sr2qw"]
+[ext_resource type="AudioStream" path="res://Assets/Sounds/voice.wav" id="7_voice"]
+[ext_resource type="Texture2D" uid="uid://cx8pu7rd1gy60" path="res://Assets/UI/textholder.png" id="6_er8yu"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_51jiy"]
 shader = ExtResource("1_oamb1")
@@ -19,7 +20,7 @@ bg_color = Color(1, 0.0689989, 0.84539, 1)
 shader = ExtResource("1_oamb1")
 shader_parameter/feather_amount = 0.2
 
-[node name="TextboxWithSpeakerPortrait" type="Control"]
+[node name="TextboxWithSpeakerPortrait" type="Control" unique_id=435042535]
 material = SubResource("ShaderMaterial_51jiy")
 layout_mode = 3
 anchors_preset = 15
@@ -31,7 +32,7 @@ mouse_filter = 2
 script = ExtResource("1_7jt4d")
 box_panel = "res://addons/dialogic/Modules/DefaultLayoutParts/Layer_SpeakerPortraitTextbox/default_stylebox.tres"
 
-[node name="Anchor" type="Control" parent="."]
+[node name="Anchor" type="Control" parent="." unique_id=118402267]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -42,7 +43,7 @@ grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 2
 
-[node name="Panel" type="PanelContainer" parent="Anchor"]
+[node name="Panel" type="PanelContainer" parent="Anchor" unique_id=1498168328]
 unique_name_in_owner = true
 self_modulate = Color(0.533333, 0.376471, 0.176471, 0)
 layout_mode = 1
@@ -59,12 +60,12 @@ grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 2
 
-[node name="HBox" type="HBoxContainer" parent="Anchor/Panel"]
+[node name="HBox" type="HBoxContainer" parent="Anchor/Panel" unique_id=1062438908]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 15
 
-[node name="PortraitPanel" type="Panel" parent="Anchor/Panel/HBox"]
+[node name="PortraitPanel" type="Panel" parent="Anchor/Panel/HBox" unique_id=1810924906]
 unique_name_in_owner = true
 clip_children = 1
 layout_mode = 2
@@ -73,7 +74,7 @@ size_flags_stretch_ratio = 0.3
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_31lvh")
 
-[node name="PortraitBackgroundColor" type="ColorRect" parent="Anchor/Panel/HBox/PortraitPanel"]
+[node name="PortraitBackgroundColor" type="ColorRect" parent="Anchor/Panel/HBox/PortraitPanel" unique_id=935919714]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -88,7 +89,7 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 0.231373)
 
-[node name="DialogicNode_PortraitContainer" type="Control" parent="Anchor/Panel/HBox/PortraitPanel/PortraitBackgroundColor"]
+[node name="DialogicNode_PortraitContainer" type="Control" parent="Anchor/Panel/HBox/PortraitPanel/PortraitBackgroundColor" unique_id=474119747]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -102,19 +103,19 @@ mode = 1
 container_ids = PackedStringArray("1")
 debug_character_portrait = "speaker"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Anchor/Panel/HBox"]
+[node name="VBoxContainer" type="VBoxContainer" parent="Anchor/Panel/HBox" unique_id=1894820071]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
 
-[node name="DialogicNode_NameLabel" type="Label" parent="Anchor/Panel/HBox/VBoxContainer"]
+[node name="DialogicNode_NameLabel" type="Label" parent="Anchor/Panel/HBox/VBoxContainer" unique_id=2039682402]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 8
 text = "Name"
 script = ExtResource("2_y0h34")
 
-[node name="DialogicNode_DialogText" type="RichTextLabel" parent="Anchor/Panel/HBox/VBoxContainer" node_paths=PackedStringArray("textbox_root")]
+[node name="DialogicNode_DialogText" type="RichTextLabel" parent="Anchor/Panel/HBox/VBoxContainer" unique_id=952710347 node_paths=PackedStringArray("textbox_root")]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
@@ -126,10 +127,15 @@ visible_characters_behavior = 1
 script = ExtResource("3_11puy")
 textbox_root = NodePath("../../..")
 
-[node name="DialogicNode_TypeSounds" type="AudioStreamPlayer" parent="Anchor/Panel/HBox/VBoxContainer/DialogicNode_DialogText"]
+[node name="DialogicNode_TypeSounds" type="AudioStreamPlayer" parent="Anchor/Panel/HBox/VBoxContainer/DialogicNode_DialogText" unique_id=1724272407]
+bus = &"Effects"
 script = ExtResource("5_sr2qw")
+sounds = Array[AudioStream]([ExtResource("7_voice")])
+play_every_character = 4
+pitch_variance = 0.08
+ignore_characters = " .,!?'"
 
-[node name="NinePatchRect" type="NinePatchRect" parent="Anchor/Panel"]
+[node name="NinePatchRect" type="NinePatchRect" parent="Anchor/Panel" unique_id=1683173425]
 z_index = -1
 layout_mode = 2
 texture = ExtResource("6_er8yu")
@@ -139,7 +145,7 @@ patch_margin_top = 16
 patch_margin_right = 16
 patch_margin_bottom = 16
 
-[node name="ColorRect" type="ColorRect" parent="Anchor"]
+[node name="ColorRect" type="ColorRect" parent="Anchor" unique_id=869057509]
 z_index = -2
 material = SubResource("ShaderMaterial_oamb1")
 layout_mode = 0

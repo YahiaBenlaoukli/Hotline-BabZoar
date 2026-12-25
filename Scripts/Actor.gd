@@ -1,11 +1,18 @@
 extends CharacterBody2D
 
+const Effects = preload("res://Scripts/effects.gd")
+
+@export var heavy := false  # a helmet takes the first hit, and nothing stuns him
+@export var dead_body: PackedScene = Effects.DEAD
+@export var headless_body: PackedScene = Effects.HEADLESS
+
 @onready var health = $Health
 @onready var ai = $Ai
 @onready var weapon : Weapon = $Weapon
 @onready var team = $Team
 @onready var shoottimer: Timer = $shoottimer
 @onready var sprite = $Sprite2D
+@onready var has_helmet := heavy
 var is_stunned: bool = false
 var stun_material: ShaderMaterial
 var original_material: Material
@@ -13,9 +20,9 @@ var original_material: Material
 
 var pistol_pickup_scene = preload("res://Scenes/pick_up_pistol.tscn")
 var assulat_pickup_scene = preload("res://Scenes/pick_up_assualt.tscn")
-var stun_shader = preload("res://sprite.gdshader")  # Adjust path
-var blood_stain_scene = preload("res://Scenes/blood_stain.tscn")
-var actor_death_scene = preload("res://Scenes/enemy_death.tscn")
+var crowbar_pickup_scene = preload("res://Scenes/pick_up_crowbar.tscn")
+var stun_shader = preload("res://Assets/Shaders/sprite.gdshader")  # Adjust path
+
 func _ready():
 	ai.initialize(self,weapon,team.team)
 	weapon.initialize(team.team,10)
@@ -43,40 +50,39 @@ func shoot_at_target(target: CharacterBody2D,wait_time : float):
 func get_team() -> int:
 	return team.team
 
-func _process(delta):
+func _physics_process(_delta):
 	move_and_slide()
 
-func handle_hit(bullet_position : Vector2):
-	var blood_stain = blood_stain_scene.instantiate()
-	blood_stain.global_position = global_position
-	var actor_dead = actor_death_scene.instantiate()
-	actor_dead.global_position = global_position
-	
-	# Calculate the direction from the actor to the bullet source
-	var hit_direction: Vector2
-	if Globals.player:
-		hit_direction = -(global_position - Globals.player.global_position).normalized()
-	else:
-		hit_direction = -(global_position - bullet_position).normalized()
-	
-	# Set rotation based on hit direction (body falls away from impact)
-	var rotation_angle = hit_direction.angle()
-	blood_stain.rotation = rotation_angle
-	actor_dead.rotation = rotation_angle
-	
-	get_tree().current_scene.add_child(blood_stain)
-	get_tree().current_scene.add_child(actor_dead)
+func handle_hit(bullet_position : Vector2, by_crowbar := false):
+	if is_queued_for_deletion():
+		return  # two bullets in the same frame
+	if has_helmet:
+		lose_helmet(bullet_position)
+		return
+	var from: Vector2 = Globals.player.global_position if Globals.player else bullet_position
+	Effects.leave_body(self, (headless_body if by_crowbar else dead_body).instantiate(), global_position.angle_to_point(from))
 	actor_death()
-func rotate_toward(location : Vector2):
-	rotation = lerp(rotation,global_position.direction_to(location).angle(),0.1)
-	
+	if by_crowbar:
+		Globals.shake(16.0)
+
+func lose_helmet(hit_from: Vector2) -> void:
+	has_helmet = false
+	var helmet: Sprite2D = sprite.get_node("Helmet")
+	var away := hit_from.direction_to(global_position)
+	Effects.toss(get_tree().current_scene, helmet.texture, helmet.global_position, away.rotated(randf_range(-0.6, 0.6)) * 130.0).scale = helmet.global_scale
+	helmet.queue_free()
+	Effects.sparks.call_deferred(get_tree().current_scene, global_position, -away)
+	Globals.play("clang", global_position)
+	Globals.shake(12.0)
+	ai.set_state(ai.State.STUNNED)
+
 func actor_death() -> void:
-	if weapon.type == Globals.WeaponType.PISTOL:
-		var pickup = pistol_pickup_scene.instantiate()
+	if weapon.type in [Globals.WeaponType.PISTOL, Globals.WeaponType.MELEE]:
+		var pickup = (pistol_pickup_scene if weapon.type == Globals.WeaponType.PISTOL else crowbar_pickup_scene).instantiate()
 		pickup.position = global_position
-		get_tree().current_scene.add_child(pickup)
-	print(weapon.type)
+		get_tree().current_scene.add_child.call_deferred(pickup)
 	queue_free()
+	Globals.enemy_killed.emit(global_position)
 
 func apply_stun_effect():
 	# Only apply to this specific enemy instance

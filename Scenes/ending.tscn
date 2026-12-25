@@ -1,0 +1,260 @@
+[gd_scene format=3 uid="uid://fxlnie8y1bsp"]
+
+[ext_resource type="Texture2D" uid="uid://nv3oma2ls5wg" path="res://Assets/Ending/Classmates.png" id="class"]
+[ext_resource type="Texture2D" uid="uid://o2pmcn3k25l1" path="res://Assets/Ending/Drop.png" id="drop"]
+[ext_resource type="FontFile" uid="uid://c0vt2ssmjad0v" path="res://Assets/Fonts/Minecraft.ttf" id="font"]
+[ext_resource type="Texture2D" uid="uid://bir7bpflwl8sm" path="res://Assets/Mc/MC_weapon _holding-Idlet.png" id="mc"]
+[ext_resource type="Texture2D" uid="uid://ci5fio6s384r6" path="res://Assets/Enemies/Professor-Idle.png" id="professor"]
+[ext_resource type="Texture2D" uid="uid://bt2fvcn1o8v55" path="res://Assets/Ending/Amphi.png" id="room"]
+[ext_resource type="Script" uid="uid://dfjdokv8ovkv8" path="res://Scripts/ending.gd" id="script"]
+[ext_resource type="Texture2D" uid="uid://ygkj4nlkfdt3" path="res://Assets/Ending/Sheet.png" id="sheet"]
+
+[node name="Ending" type="Control" unique_id=1858788887]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("script")
+
+[node name="Amphi" type="Sprite2D" parent="." unique_id=2113865791]
+scale = Vector2(5, 5)
+texture = ExtResource("room")
+centered = false
+
+[node name="People" type="Node2D" parent="." unique_id=1439136405]
+
+[node name="Classmate1" type="Sprite2D" parent="People" unique_id=1808587747]
+position = Vector2(457, 196)
+rotation = 0.4542
+scale = Vector2(5, 5)
+texture = ExtResource("class")
+hframes = 4
+vframes = 7
+frame = 8
+
+[node name="Classmate2" type="Sprite2D" parent="People" unique_id=563972913]
+position = Vector2(457, 404)
+rotation = -0.4542
+scale = Vector2(5, 5)
+texture = ExtResource("class")
+hframes = 4
+vframes = 7
+frame = 12
+
+[node name="Classmate3" type="Sprite2D" parent="People" unique_id=1219761482]
+position = Vector2(555, 508)
+rotation = -1.0653
+scale = Vector2(5, 5)
+texture = ExtResource("class")
+hframes = 4
+vframes = 7
+frame = 4
+
+[node name="Classmate4" type="Sprite2D" parent="People" unique_id=1280808929]
+position = Vector2(288, 189)
+rotation = 0.2822
+scale = Vector2(5, 5)
+texture = ExtResource("class")
+hframes = 4
+vframes = 7
+frame = 12
+
+[node name="Classmate5" type="Sprite2D" parent="People" unique_id=184055613]
+position = Vector2(272, 300)
+scale = Vector2(5, 5)
+texture = ExtResource("class")
+hframes = 4
+vframes = 7
+frame = 24
+
+[node name="Classmate6" type="Sprite2D" parent="People" unique_id=93127589]
+position = Vector2(288, 411)
+rotation = -0.2822
+scale = Vector2(5, 5)
+texture = ExtResource("class")
+hframes = 4
+vframes = 7
+frame = 8
+
+[node name="Classmate7" type="Sprite2D" parent="People" unique_id=1368340211]
+position = Vector2(334, 513)
+rotation = -0.5644
+scale = Vector2(5, 5)
+texture = ExtResource("class")
+hframes = 4
+vframes = 7
+frame = 20
+
+[node name="Classmate8" type="Sprite2D" parent="People" unique_id=1880480883]
+position = Vector2(438, 623)
+rotation = -0.9482
+scale = Vector2(5, 5)
+texture = ExtResource("class")
+hframes = 4
+vframes = 7
+frame = 24
+
+[node name="Classmate9" type="Sprite2D" parent="People" unique_id=1340188967]
+position = Vector2(124, 187)
+rotation = 0.205
+scale = Vector2(5, 5)
+texture = ExtResource("class")
+hframes = 4
+vframes = 7
+frame = 4
+
+[node name="Classmate10" type="Sprite2D" parent="People" unique_id=1258241270]
+position = Vector2(112, 300)
+scale = Vector2(5, 5)
+texture = ExtResource("class")
+hframes = 4
+vframes = 7
+frame = 8
+
+[node name="Classmate11" type="Sprite2D" parent="People" unique_id=1825507912]
+position = Vector2(159, 522)
+rotation = -0.4099
+scale = Vector2(5, 5)
+texture = ExtResource("class")
+hframes = 4
+vframes = 7
+frame = 16
+
+[node name="Classmate12" type="Sprite2D" parent="People" unique_id=1699892170]
+position = Vector2(215, 622)
+rotation = -0.6149
+scale = Vector2(5, 5)
+texture = ExtResource("class")
+hframes = 4
+vframes = 7
+frame = 4
+
+[node name="Classmate13" type="Sprite2D" parent="People" unique_id=1029520059]
+position = Vector2(35, 633)
+rotation = -0.4829
+scale = Vector2(5, 5)
+texture = ExtResource("class")
+hframes = 4
+vframes = 7
+frame = 20
+
+[node name="Student" type="Sprite2D" parent="People" unique_id=1827689729]
+position = Vector2(432, 300)
+scale = Vector2(5, 5)
+texture = ExtResource("mc")
+hframes = 4
+
+[node name="Professor" type="Sprite2D" parent="People" unique_id=1431051364]
+position = Vector2(645, 300)
+rotation = 3.1415927
+scale = Vector2(5, 5)
+texture = ExtResource("professor")
+hframes = 4
+
+[node name="Drops" type="Node2D" parent="." unique_id=1841202614]
+
+[node name="Drop0" type="Sprite2D" parent="Drops" unique_id=885033433]
+position = Vector2(410, 235)
+scale = Vector2(5, 5)
+texture = ExtResource("drop")
+
+[node name="Drop1" type="Sprite2D" parent="Drops" unique_id=883684287]
+position = Vector2(380, 350)
+scale = Vector2(5, 5)
+texture = ExtResource("drop")
+
+[node name="Sheet" type="Node2D" parent="." unique_id=1160986842]
+position = Vector2(846, 24)
+
+[node name="Paper" type="Sprite2D" parent="Sheet" unique_id=645881983]
+scale = Vector2(5, 5)
+texture = ExtResource("sheet")
+centered = false
+
+[node name="Title" type="Label" parent="Sheet" unique_id=1628007524]
+offset_left = 6.0
+offset_top = 24.0
+offset_right = 250.0
+offset_bottom = 70.0
+theme_override_colors/font_color = Color(0.14, 0.1, 0.2, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 30
+text = "FINAL EXAM"
+horizontal_alignment = 1
+
+[node name="Question" type="Label" parent="Sheet" unique_id=1299927489]
+offset_left = 20.0
+offset_top = 92.0
+offset_right = 284.0
+offset_bottom = 204.0
+theme_override_colors/font_color = Color(0.14, 0.1, 0.2, 1)
+theme_override_constants/line_spacing = 16
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+text = "Question 1 (20 pts)
+Write the full name
+of your professor."
+
+[node name="Answer" type="Label" parent="Sheet" unique_id=470074282]
+offset_left = 20.0
+offset_top = 236.0
+offset_right = 284.0
+offset_bottom = 270.0
+theme_override_colors/font_color = Color(0.16, 0.28, 0.75, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+text = "Vladimir Lenin ?"
+
+[node name="Mark" type="Label" parent="Sheet" unique_id=1264014947]
+offset_left = 40.0
+offset_top = 280.0
+offset_right = 250.0
+offset_bottom = 378.0
+rotation = -0.14
+pivot_offset = Vector2(105, 49)
+theme_override_colors/font_color = Color(0.82, 0.12, 0.18, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 80
+text = "0/20"
+horizontal_alignment = 1
+
+[node name="Flash" type="ColorRect" parent="." unique_id=1144158703]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+
+[node name="Card" type="ColorRect" parent="." unique_id=816354513]
+visible = false
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.03, 0.01, 0.06, 1)
+
+[node name="Rattrapage" type="Label" parent="Card" unique_id=1013058631]
+layout_mode = 0
+offset_top = 220.0
+offset_right = 1152.0
+offset_bottom = 360.0
+pivot_offset = Vector2(576, 70)
+theme_override_colors/font_color = Color(0.82, 0.12, 0.18, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 110
+text = "RATTRAPAGE"
+horizontal_alignment = 1
+
+[node name="Continued" type="Label" parent="Card" unique_id=1254764641]
+layout_mode = 0
+offset_top = 390.0
+offset_right = 1152.0
+offset_bottom = 430.0
+theme_override_colors/font_color = Color(1, 0.72, 0.2, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 28
+text = "To be continued in the next part..."
+horizontal_alignment = 1

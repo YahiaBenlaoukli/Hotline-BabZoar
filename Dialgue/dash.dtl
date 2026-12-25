@@ -1,0 +1,6 @@
+Narrator (Boss): Good. Now something they do not teach in school. See the red bar down there? That is blood.
+Narrator (Boss2): Every kill fills it, and walking through the blood they leave fills it a bit more.
+Narrator (Boss): When it is full press {Globals.keys.dash} to dash. Bullets miss you, and everyone you run through gets knocked out.
+Narrator (Boss2): I filled it for you, just this once. Try it.
+[signal arg="lesson"]
+[end_timeline]

@@ -17,27 +17,30 @@
 &"portraits": {
 "Boss": {
 "export_overrides": {
-"image": "\"res://Assets/Characters/boss1.png\""
+"image": "\"res://Assets/Characters/boss1.png\"",
+"other_mouth": "\"res://Assets/Characters/boss2.png\""
 },
 "mirror": false,
 "offset": Vector2(0, 0),
 "scale": 1,
-"scene": "res://addons/dialogic/Modules/Character/default_portrait.tscn",
+"scene": "",
 "sound_mood": "Mood 1"
 },
 "Boss2": {
 "export_overrides": {
-"image": "\"res://Assets/Characters/boss2.png\""
+"image": "\"res://Assets/Characters/boss2.png\"",
+"other_mouth": "\"res://Assets/Characters/boss1.png\""
 },
 "mirror": false,
 "offset": Vector2(0, 0),
 "scale": 1,
-"scene": "res://addons/dialogic/Modules/Character/default_portrait.tscn",
+"scene": "",
 "sound_mood": "Mood 1"
 },
 "boss3": {
 "export_overrides": {
-"image": "\"res://Assets/Characters/boss3.png\""
+"image": "\"res://Assets/Characters/boss3.png\"",
+"other_mouth": "\"res://Assets/Characters/boss2.png\""
 },
 "mirror": false,
 "offset": Vector2(0, 0),
@@ -47,7 +50,8 @@
 },
 "boss4": {
 "export_overrides": {
-"image": "\"res://Assets/Characters/boss4.png\""
+"image": "\"res://Assets/Characters/boss4.png\"",
+"other_mouth": "\"res://Assets/Characters/boss1.png\""
 },
 "mirror": false,
 "offset": Vector2(0, 0),

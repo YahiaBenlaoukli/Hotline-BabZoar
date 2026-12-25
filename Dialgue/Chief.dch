@@ -1,0 +1,64 @@
+{
+"@path": "res://addons/dialogic/Resources/character.gd",
+"@subpath": NodePath(""),
+&"_translation_id": "",
+&"color": Color(1, 1, 1, 1),
+&"custom_info": {
+"sound_mood_default": "",
+"sound_moods": {},
+"style": "Style1"
+},
+&"default_portrait": "Chief",
+&"description": "",
+&"display_name": "Professor",
+&"mirror": false,
+&"nicknames": [],
+&"offset": Vector2(0, 0),
+&"portraits": {
+"Chief": {
+"export_overrides": {
+"image": "\"res://Assets/Characters/chief1.png\"",
+"other_mouth": "\"res://Assets/Characters/chief2.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": "",
+"sound_mood": "Mood 1"
+},
+"Chief2": {
+"export_overrides": {
+"image": "\"res://Assets/Characters/chief2.png\"",
+"other_mouth": "\"res://Assets/Characters/chief1.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": "",
+"sound_mood": "Mood 1"
+},
+"Chief3": {
+"export_overrides": {
+"image": "\"res://Assets/Characters/chief3.png\"",
+"other_mouth": "\"res://Assets/Characters/chief2.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": "",
+"sound_mood": "Mood 1"
+},
+"Chief4": {
+"export_overrides": {
+"image": "\"res://Assets/Characters/chief4.png\"",
+"other_mouth": "\"res://Assets/Characters/chief1.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": "",
+"sound_mood": "Mood 1"
+}
+},
+&"scale": 1.0
+}

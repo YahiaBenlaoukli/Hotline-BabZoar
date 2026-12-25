@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://nphk7o8xmys5" path="res://Scenes/pick_up_pis.tscn" id="1_base"]
+[ext_resource type="Texture2D" path="res://Assets/Guns/Crowbar.png" id="2_crowbar"]
+
+[node name="Pick_up_crowbar" instance=ExtResource("1_base")]
+weapon_type = 5
+
+[node name="Sprite2D" parent="." index="1"]
+texture = ExtResource("2_crowbar")

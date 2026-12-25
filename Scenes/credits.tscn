@@ -1,0 +1,65 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/credits.gd" id="script"]
+[ext_resource type="FontFile" uid="uid://c0vt2ssmjad0v" path="res://Assets/Fonts/Minecraft.ttf" id="font"]
+
+[node name="Credits" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("script")
+
+[node name="Background" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.05, 0.01, 0.12, 1)
+
+[node name="Text" type="Label" parent="."]
+offset_left = 0.0
+offset_top = 220.0
+offset_right = 1152.0
+offset_bottom = 1600.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.72, 0.2, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 36
+text = "HOTLINE BABZOAR
+
+
+Developed by
+yahia.lk
+
+
+
+Music
+LoudKevin
+\"Warmth\", \"Home\", \"Oncoming\"
+\"Beat 6\", \"Pls\", \"Vibing\"
+
+
+Sounds from freesound.org
+movingplaid   woodmoose
+MinecraftGamerLR   SuperPhat
+mahecic   dersinnsspace
+tonsil5   Nightflame
+kretopi   falcospizaetus
+
+Music, movingplaid and woodmoose: CC BY 4.0
+MinecraftGamerLR: CC BY-NC 4.0
+Trimmed and volume-adjusted for this game
+
+
+Made with
+Godot Engine and Dialogic
+
+
+
+Haya chabab, thanks for playing!
+See you at the rattrapage"
+horizontal_alignment = 1

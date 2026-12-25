@@ -1,0 +1,91 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://bj2llr1tmp1vi" path="res://Scenes/enemy.tscn" id="base"]
+[ext_resource type="Script" path="res://Scripts/professor.gd" id="script"]
+[ext_resource type="FontFile" uid="uid://c0vt2ssmjad0v" path="res://Assets/Fonts/Minecraft.ttf" id="font"]
+[ext_resource type="Theme" uid="uid://k28mxdd2m3w8" path="res://Assets/UI/theme.tres" id="theme"]
+
+[node name="Professor" groups=["professor"] instance=ExtResource("base")]
+script = ExtResource("script")
+heavy = true
+
+[node name="Sprite2D" parent="." index="4"]
+scale = Vector2(1.25, 1.25)
+
+[node name="DetectionZone" parent="Ai" index="1"]
+scale = Vector2(2.2, 2.2)
+
+[node name="Followzone" parent="Ai" index="2"]
+scale = Vector2(4, 4)
+
+[node name="BossBar" type="CanvasLayer" parent="."]
+layer = 45
+visible = false
+
+[node name="Back" type="ColorRect" parent="BossBar"]
+offset_left = 326.0
+offset_top = 596.0
+offset_right = 826.0
+offset_bottom = 624.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.8)
+
+[node name="Fill" type="ColorRect" parent="BossBar/Back"]
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 496.0
+offset_bottom = 24.0
+mouse_filter = 2
+color = Color(0.25, 0.45, 0.85, 1)
+
+[node name="Name" type="Label" parent="BossBar/Back"]
+offset_top = -40.0
+offset_right = 500.0
+offset_bottom = -4.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 28
+text = "THE PROFESSOR"
+horizontal_alignment = 1
+
+[node name="Choice" type="CanvasLayer" parent="."]
+layer = 55
+visible = false
+
+[node name="Dim" type="ColorRect" parent="Choice"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.03, 0.01, 0.06, 0.75)
+
+[node name="Title" type="Label" parent="Choice"]
+offset_top = 130.0
+offset_right = 1152.0
+offset_bottom = 210.0
+theme_override_colors/font_color = Color(1, 0.72, 0.2, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 60
+text = "CHOOSE YOUR EXAM"
+horizontal_alignment = 1
+
+[node name="Normal" type="Button" parent="Choice"]
+offset_left = 196.0
+offset_top = 250.0
+offset_right = 556.0
+offset_bottom = 450.0
+theme = ExtResource("theme")
+text = "NORMAL EXAM\n\n9 hits, fast papers\n5 assistants"
+
+[node name="Easy" type="Button" parent="Choice"]
+offset_left = 596.0
+offset_top = 250.0
+offset_right = 956.0
+offset_bottom = 450.0
+theme = ExtResource("theme")
+text = "EASY EXAM\n\n6 hits, slow papers\n1 assistant"
+
+[connection signal="pressed" from="Choice/Normal" to="." method="emit_signal" binds= [&"exam_chosen", false]]
+[connection signal="pressed" from="Choice/Easy" to="." method="emit_signal" binds= [&"exam_chosen", true]]

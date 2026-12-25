@@ -1,0 +1,6 @@
+Narrator (Boss): Pretty easy huh well i didnt expect less from you rookie
+Narrator (Boss2): now for the real deal. 3 intruders just walked in through the front door, go to the left room and finish them
+Narrator (Boss): One of them is a big guy with a helmet. You know what to do
+Narrator (Boss2): you can use {Globals.keys.lock} to lock on a moving target to end it quickly
+Narrator (Boss): good luck rookie dont dispoint
+[signal arg="leftside_eded"]

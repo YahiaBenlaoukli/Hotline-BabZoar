@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Wrold/Bus.png" id="1_bus"]
+[ext_resource type="Script" path="res://Scripts/bus.gd" id="2_script"]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(396, 144)
+
+[sub_resource type="RectangleShape2D" id="door"]
+size = Vector2(84, 70)
+
+[node name="Bus" type="StaticBody2D" groups=["bus"]]
+z_index = 1
+script = ExtResource("2_script")
+
+[node name="Smoke" type="CPUParticles2D" parent="."]
+position = Vector2(205, 45)
+emitting = false
+amount = 24
+lifetime = 0.9
+direction = Vector2(1, 0)
+spread = 25.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 40.0
+initial_velocity_max = 120.0
+scale_amount_min = 6.0
+scale_amount_max = 14.0
+color = Color(0.35, 0.35, 0.38, 0.55)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(3, 3)
+texture = ExtResource("1_bus")
+vframes = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("body")
+
+[node name="Door" type="Area2D" parent="."]
+position = Vector2(124, -100)
+collision_layer = 0
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Door"]
+shape = SubResource("door")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="Fade" type="ColorRect" parent="CanvasLayer"]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)

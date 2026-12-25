@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/melee.gd" id="1_script"]
+
+[node name="Melee" type="Node2D"]
+script = ExtResource("1_script")
+type = 5
+
+[node name="AttackCooldown" type="Timer" parent="."]
+wait_time = 0.4
+one_shot = true
+
+[node name="Sprite2D" type="Sprite2D" parent="."]

@@ -1,24 +1,25 @@
-[gd_scene load_steps=19 format=3 uid="uid://bj2llr1tmp1vi"]
+[gd_scene format=3 uid="uid://bj2llr1tmp1vi"]
 
-[ext_resource type="Shader" uid="uid://cak0a06jik7rg" path="res://sprite.gdshader" id="1_8uf12"]
+[ext_resource type="PackedScene" path="res://Scenes/shadow.tscn" id="shadow"]
+[ext_resource type="Shader" uid="uid://cak0a06jik7rg" path="res://Assets/Shaders/sprite.gdshader" id="1_8uf12"]
 [ext_resource type="Script" uid="uid://mgne7pn6ecbh" path="res://Scripts/Actor.gd" id="1_cfqk8"]
 [ext_resource type="Texture2D" uid="uid://dssglxwkbwvnl" path="res://Assets/Mc/main_character-Idle-Sheet.png" id="2_simp5"]
-[ext_resource type="Texture2D" uid="uid://dl1r04kjl0c02" path="res://Assets/Enemies/Enemie1/enemy1-Idle.png" id="3_fkugd"]
-[ext_resource type="Texture2D" uid="uid://cpleceuf1teoq" path="res://Assets/Enemies/Enemie1/enemy1-Walking.png" id="4_kxqf5"]
+[ext_resource type="Texture2D" path="res://Assets/Enemies/Enemie1/enemy_pistol-Idle.png" id="3_fkugd"]
+[ext_resource type="Texture2D" path="res://Assets/Enemies/Enemie1/enemy_pistol-Walking.png" id="4_kxqf5"]
 [ext_resource type="PackedScene" uid="uid://y630bbxl1ck7" path="res://Scenes/health.tscn" id="5_odhf1"]
 [ext_resource type="PackedScene" uid="uid://xblrh5kcyqgk" path="res://Scenes/weapon.tscn" id="6_rqbhh"]
 [ext_resource type="Script" uid="uid://cmy18uy8fp262" path="res://Scripts/Ai.gd" id="7_7pemp"]
 [ext_resource type="PackedScene" uid="uid://dghnqjdpgn521" path="res://Scenes/team.tscn" id="8_riio2"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_stqxa"]
-size = Vector2(9.5, 17)
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 8.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_auwsv"]
 radius = 13.6829
 
 [sub_resource type="Animation" id="Animation_pk8a6"]
 resource_name = "Idle"
-length = 0.3
+length = 0.4
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -63,10 +64,10 @@ tracks/3/path = NodePath("Sprite2D:frame")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
-"values": [0, 1, 2]
+"values": [0, 1, 2, 3]
 }
 
 [sub_resource type="Animation" id="Animation_bqf08"]
@@ -122,7 +123,7 @@ tracks/3/keys = {
 
 [sub_resource type="Animation" id="Animation_qclg4"]
 resource_name = "Walking"
-length = 0.8
+length = 0.9
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -167,10 +168,10 @@ tracks/3/path = NodePath("Sprite2D:frame")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [0, 1, 2, 3, 4, 5, 6, 7]
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_a3mvm"]
@@ -193,7 +194,7 @@ radius = 86.0233
 [sub_resource type="CircleShape2D" id="CircleShape2D_103xr"]
 radius = 145.713
 
-[node name="Enemy" type="CharacterBody2D" groups=["enemies"]]
+[node name="Enemy" type="CharacterBody2D" unique_id=1170699862 groups=["enemies"]]
 scale = Vector2(3, 3)
 collision_layer = 4
 collision_mask = 7
@@ -201,96 +202,72 @@ motion_mode = 1
 wall_min_slide_angle = 0.610865
 script = ExtResource("1_cfqk8")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2032233303]
 position = Vector2(0, 0.166667)
-shape = SubResource("RectangleShape2D_stqxa")
+shape = SubResource("CircleShape2D_body")
 
-[node name="Area2D" type="Area2D" parent="."]
+[node name="Area2D" type="Area2D" parent="." unique_id=1476115410]
 collision_layer = 4
 collision_mask = 8
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2070676782]
 shape = SubResource("CircleShape2D_auwsv")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_a3mvm")
-}
-autoplay = "Idle"
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1993143889]
+libraries/ = SubResource("AnimationLibrary_a3mvm")
+autoplay = &"Idle"
 speed_scale = 0.3
 
-[node name="Health" parent="." instance=ExtResource("5_odhf1")]
+[node name="Health" parent="." unique_id=1278710337 instance=ExtResource("5_odhf1")]
 
-[node name="Weapon" parent="." instance=ExtResource("6_rqbhh")]
-position = Vector2(15.6667, 6)
-type = 1
-
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1442756483]
 material = SubResource("ShaderMaterial_8uf12")
 position = Vector2(6.66667, 0)
 texture = ExtResource("2_simp5")
 hframes = 4
 
-[node name="shoottimer" type="Timer" parent="."]
+[node name="Shadow" parent="Sprite2D" instance=ExtResource("shadow")]
+
+[node name="Weapon" parent="." unique_id=611806919 instance=ExtResource("6_rqbhh")]
+position = Vector2(16.6667, 5)
+type = 1
+
+[node name="shoottimer" type="Timer" parent="." unique_id=472589915]
 one_shot = true
 
-[node name="Ai" type="Node2D" parent="."]
+[node name="Ai" type="Node2D" parent="." unique_id=2009659393]
 script = ExtResource("7_7pemp")
 
-[node name="NavigationAgent2D" type="NavigationAgent2D" parent="Ai"]
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="Ai" unique_id=1828270846]
+path_desired_distance = 12.0
 avoidance_enabled = true
-radius = 40.0
+radius = 30.0
 avoidance_layers = 2
 avoidance_mask = 3
 
-[node name="DetectionZone" type="Area2D" parent="Ai"]
+[node name="DetectionZone" type="Area2D" parent="Ai" unique_id=657634131]
 collision_layer = 2
 collision_mask = 3
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ai/DetectionZone"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ai/DetectionZone" unique_id=533857692]
 shape = SubResource("CircleShape2D_vippo")
 
-[node name="PatrolTimer" type="Timer" parent="Ai"]
-wait_time = 3.0
-one_shot = true
-
-[node name="Followzone" type="Area2D" parent="Ai"]
+[node name="Followzone" type="Area2D" parent="Ai" unique_id=1087046247]
 collision_layer = 2
 collision_mask = 3
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ai/Followzone"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ai/Followzone" unique_id=1736292814]
 shape = SubResource("CircleShape2D_103xr")
 
-[node name="ReturnTimer" type="Timer" parent="Ai"]
-wait_time = 2.0
-one_shot = true
-
-[node name="FollowTimer" type="Timer" parent="Ai"]
-wait_time = 0.8
-one_shot = true
-
-[node name="VisionRayCast2D" type="RayCast2D" parent="Ai"]
+[node name="VisionRayCast2D" type="RayCast2D" parent="Ai" unique_id=994818719]
 collision_mask = 3
 
-[node name="VisionTimer" type="Timer" parent="Ai"]
-wait_time = 0.2
-autostart = true
-
-[node name="Stunnedtimer" type="Timer" parent="Ai"]
-wait_time = 3.0
-one_shot = true
-
-[node name="Team" parent="." instance=ExtResource("8_riio2")]
+[node name="Team" parent="." unique_id=315587650 instance=ExtResource("8_riio2")]
 team = 1
 
 [connection signal="body_entered" from="Area2D" to="Ai" method="_on_area_2d_body_entered"]
 [connection signal="velocity_computed" from="Ai/NavigationAgent2D" to="Ai" method="_on_navigation_agent_2d_velocity_computed"]
 [connection signal="body_entered" from="Ai/DetectionZone" to="Ai" method="_on_detection_zone_body_entered"]
 [connection signal="body_exited" from="Ai/DetectionZone" to="Ai" method="_on_detection_zone_body_exited"]
-[connection signal="timeout" from="Ai/PatrolTimer" to="Ai" method="_on_patrol_timer_timeout"]
 [connection signal="body_entered" from="Ai/Followzone" to="Ai" method="_on_followzone_body_entered"]
 [connection signal="body_exited" from="Ai/Followzone" to="Ai" method="_on_followzone_body_exited"]
-[connection signal="timeout" from="Ai/ReturnTimer" to="Ai" method="_on_return_timer_timeout"]
-[connection signal="timeout" from="Ai/FollowTimer" to="Ai" method="_on_follow_timer_timeout"]
-[connection signal="timeout" from="Ai/VisionTimer" to="Ai" method="_on_vision_timer_timeout"]
-[connection signal="timeout" from="Ai/Stunnedtimer" to="Ai" method="_on_stunnedtimer_timeout"]

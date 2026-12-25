@@ -1,0 +1,58 @@
+[gd_resource type="Resource" script_class="DialogicStyle" format=3 uid="uid://d3l1q4w0ac3pp"]
+
+[ext_resource type="Script" uid="uid://bwg6yncmh2cml" path="res://addons/dialogic/Resources/dialogic_style_layer.gd" id="1_nvv5j"]
+[ext_resource type="PackedScene" uid="uid://c1k5m0w3r40xf" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_FullBackground/full_background_layer.tscn" id="2_ii1d7"]
+[ext_resource type="PackedScene" uid="uid://cn674foxwedqu" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_Input/full_advance_input_layer.tscn" id="3_13k12"]
+[ext_resource type="PackedScene" uid="uid://by6waso0mjpjp" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_SpeakerPortraitTextbox/textbox_with_speaker_portrait.tscn" id="4_fpvvt"]
+[ext_resource type="PackedScene" uid="uid://dsbwnp5hegnu3" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_Glossary/glossary_popup_layer.tscn" id="5_drpu4"]
+[ext_resource type="PackedScene" uid="uid://dhk6j6eb6e3q" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_VN_Choices/vn_choice_layer.tscn" id="6_buuhd"]
+[ext_resource type="PackedScene" uid="uid://cvgf4c6gg0tsy" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_TextInput/text_input_layer.tscn" id="7_fywsm"]
+[ext_resource type="PackedScene" uid="uid://lx24i8fl6uo" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_History/history_layer.tscn" id="8_8oppw"]
+[ext_resource type="Script" uid="uid://dv08k6ljua6fm" path="res://addons/dialogic/Resources/dialogic_style.gd" id="9_3fxti"]
+
+[sub_resource type="Resource" id="Resource_njo6r"]
+script = ExtResource("1_nvv5j")
+
+[sub_resource type="Resource" id="Resource_phet1"]
+script = ExtResource("1_nvv5j")
+scene = ExtResource("2_ii1d7")
+
+[sub_resource type="Resource" id="Resource_s4yhm"]
+script = ExtResource("1_nvv5j")
+scene = ExtResource("3_13k12")
+
+[sub_resource type="Resource" id="Resource_k8ecy"]
+script = ExtResource("1_nvv5j")
+scene = ExtResource("4_fpvvt")
+
+[sub_resource type="Resource" id="Resource_h1c52"]
+script = ExtResource("1_nvv5j")
+scene = ExtResource("5_drpu4")
+
+[sub_resource type="Resource" id="Resource_3m7ck"]
+script = ExtResource("1_nvv5j")
+scene = ExtResource("6_buuhd")
+
+[sub_resource type="Resource" id="Resource_53f6r"]
+script = ExtResource("1_nvv5j")
+scene = ExtResource("7_fywsm")
+
+[sub_resource type="Resource" id="Resource_fu20t"]
+script = ExtResource("1_nvv5j")
+scene = ExtResource("8_8oppw")
+
+[resource]
+script = ExtResource("9_3fxti")
+name = "style2"
+layer_list = Array[String](["10", "11", "12", "13", "14", "15", "16"])
+layer_info = {
+"": SubResource("Resource_njo6r"),
+"10": SubResource("Resource_phet1"),
+"11": SubResource("Resource_s4yhm"),
+"12": SubResource("Resource_k8ecy"),
+"13": SubResource("Resource_h1c52"),
+"14": SubResource("Resource_3m7ck"),
+"15": SubResource("Resource_53f6r"),
+"16": SubResource("Resource_fu20t")
+}
+metadata/_latest_layer = "12"

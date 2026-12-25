@@ -1,0 +1,6 @@
+Narrator (Boss2): Still standing! But the adrenaline is used up, and now you bleed until the job is done.
+Narrator (Boss): Guards follow blood, so keep moving.
+Narrator (Boss2): Last lesson. Purple coat, steel helmet, very bad mood. Nothing stuns him, not your dash and not a thrown gun.
+Narrator (Boss): The first hit knocks off the helmet. The second one is for the head.
+[signal arg="lesson"]
+[end_timeline]
